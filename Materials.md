@@ -39,7 +39,7 @@
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the texture
 ```
 # Using nvcompress
-For generating outerra friendly dds textures its highly recommended to use nvcompress, which can be found here.
+For generating outerra friendly dds textures its highly recommended to use nvcompress, which can be found [here](https://developer.nvidia.com/legacy-texture-tools).
 
 Slot	|   Compression
 ---     | ---
@@ -104,6 +104,13 @@ Crystal    |    0.111111111
 Diamond    |    0.171968833
 Skin       |    0.028
 
+# Useful links (mandatory reading)
+* [https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/](https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/)
+* [https://seblagarde.wordpress.com/2012/04/30/dontnod-specular-and-glossiness-chart/](https://seblagarde.wordpress.com/2012/04/30/dontnod-specular-and-glossiness-chart/)
+* [http://www.crytek.com/download/fmx2013_c3_art_tech_donzallaz_sousa.pdf](http://www.crytek.com/download/fmx2013_c3_art_tech_donzallaz_sousa.pdf)
+* [https://www.marmoset.co/posts/pbr-texture-conversion/](https://www.marmoset.co/posts/pbr-texture-conversion/)
+* [https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.1.pdf](https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.1.pdf)
+* [https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.2.pdf](https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.2.pdf)
 
 
 

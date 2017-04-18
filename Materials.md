@@ -61,6 +61,36 @@ Else use this:
 
 # Material parameters
 ## Albedo
-Defines material diffuse color. Final albedo value is computed by:
+Defines the diffuse color of the material. The final albedo value is computed by:
+>![Albedo](http://chart.apis.google.com/chart?cht=tx&chl=albedo_{final}=color*texture_{albedo})
+
+## Roughness
+Defines the roughness of the material. The final roughness value is computed by:
+>![Roughness](http://chart.apis.google.com/chart?cht=tx&chl=roughness_{final}=roughness*texture_{roughness})
+
+## F0 (reflectance) coefficient
+F0 defines material characteristics, basically it means how much light is reflected from the material and how much light is reflected as diffuse. For standard dielectric materials it's usually 0.04 (4%) and it means 4% light is reflected from the material if we are looking at surface perpendicularly.
+
+Final F0 value is computed by equation:
+>![Reflectance](http://chart.apis.google.com/chart?cht=tx&chl=F0_{final}=f0*texture_{reflectance})
+
+Reflectance map is used if two very different materials are needed in one texture for example leather book cover with gold lettering. This approach is much easier than splitting mesh. Values greater than 0.4 will create metallic appearance.
+
+Example F0 values:
+
+Material | f0 
+--- | --- 
+Quartz     |    0.045593921
+Ice        |    0.017908907
+Water      |    0.020373188
+Alcohol    |    0.01995505
+Glass      |    0.08
+Milk       |    0.022181983
+Ruby       |    0.077271957
+Crystal    |    0.111111111
+Diamond    |    0.171968833
+Skin       |    0.028
+
+
 
 

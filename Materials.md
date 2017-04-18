@@ -38,3 +38,29 @@
 "tex_environment" : "",                          // Local environment map (not used yet) must be in DXT1 format
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the texture
 ```
+# Texture notes
+If texture is not defined it's replaced by small texture with default values:
+```
+albedo: 255,255,255 / 1.0,1.0,1.0
+normal: 127,127 / 0.5,0.5
+roughness: 255 / 1.0
+opacity: 255 / 1.0
+reflectance: 255 / 1.0
+emissive: 255 / 1.0
+```
+## Color space sRGB/Linear
+Albedo textures have to be in sRGB space, on GPU it's converted to linear space automatically. Other textures are expected in linear space it's very important for visual quality.
+
+The transformation for the resulting sRGB-Channels can be achieved by the following formulas. If the linear channel value is smaller than 0.04045 use this:
+
+>![sRGB-Transformation](http://chart.apis.google.com/chart?cht=tx&chl=channel_{sRGB}=\frac{channel_{linear}}{12.92})
+
+Else use this:
+
+>![sRGB-Transformation](http://chart.apis.google.com/chart?cht=tx&chl=channel_{sRGB}=(\frac{channel_{linear}%2B0.055}{1.055})^{2.4})
+
+# Material parameters
+## Albedo
+Defines material diffuse color. Final albedo value is computed by:
+
+

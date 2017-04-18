@@ -38,6 +38,19 @@
 "tex_environment" : "",                          // Local environment map (not used yet) must be in DXT1 format
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the texture
 ```
+# Using nvcompress
+For generating outerra friendly dds textures its highly recommended to use nvcompress, which can be found here.
+
+Slot	|   Compression
+---     | ---
+albedo	  |   -bc1
+normal	 |     -bc5
+roughness   |	  -bc2
+opacity	    |    -bc1 or -bc2 or -bc3
+reflectance	   |   -bc2
+emissive	|   -bc2
+environment	 |   ?
+
 # Texture notes
 If texture is not defined it's replaced by small texture with default values:
 ```

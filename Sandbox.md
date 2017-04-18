@@ -13,7 +13,7 @@
 
 # Code Blocks
 ```
-c++
+cpp
 glm::quat set_heading_pitch_roll( const double3& pos, const float3& hpr )
 {
     double3 up = glm::normalize(pos);

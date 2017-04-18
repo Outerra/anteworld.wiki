@@ -12,10 +12,12 @@
 # Lists
 
 # Code Blocks
-`glm::quat set_heading_pitch_roll( const double3& pos, const float3& hpr )
+```
+c++
+glm::quat set_heading_pitch_roll( const double3& pos, const float3& hpr )
 {
     double3 up = glm::normalize(pos);
-	
+ 
     quat qu = glm::to_quat(glm::make_quat_zy_align_up(double3(0,0,1), up));
     float3 xup = qu * float3(0,1,0);
 
@@ -30,4 +32,7 @@
     quat qr = glm::make_quat(-hpr.z, xfwd) * qp;
 
     return qr;
-}`
+}
+
+```
+

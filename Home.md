@@ -8,4 +8,4 @@ Welcome to the Anteworld wiki!
 * [JSB](https://github.com/Outerra/anteworld/wiki/JSB)
 ## Materials
 * [Materials](https://github.com/Outerra/anteworld/wiki/Materials)
-* [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance Painter)
+* [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance%20Painter)

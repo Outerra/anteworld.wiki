@@ -45,7 +45,7 @@ Slot	|   Compression
 ---     | ---
 albedo	  |   -bc1
 normal	 |     -bc5
-roughness   |	  -bc2
+roughness   |	  -bc4
 opacity	    |    -bc1 or -bc2 or -bc3
 reflectance	   |   -bc2
 emissive	|   -bc2

@@ -37,7 +37,7 @@ foreach ($file in $files_rgh)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc2 $file.FullName $target_path\$out_file) | Out-Null
+    (nvcompress -bc4 $file.FullName $target_path\$out_file) | Out-Null
 }
 
 #reflectance

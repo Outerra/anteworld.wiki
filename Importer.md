@@ -61,7 +61,7 @@ Pivot point has to be in the center of the cone base. Radius is computed from AA
 
 ![ Cone shape example](https://i.imgur.com/vqTdLlG.png)
 
-### Cone shape - COL_WHEEL
+### Cylinder shape for wheel - COL_WHEEL
 
 The basic geometric shape is the same as COL_CYLINDER, with the difference that the wheel collision geometry is not colliding with the terrain. It has to be the child of the wheel bone!
 

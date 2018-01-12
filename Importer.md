@@ -41,6 +41,8 @@ Pivot point has to be in sphere center. Radius is computed from AABB’s half ve
 
 Pivot point has to be in the box center. Shape is defined from AABB’s half vector.
 
+![Box shape example](https://i.imgur.com/2uqofLm.png)
+
 ### Cylinder shape - COL_CYLINDER
 
 Pivot point has to be in the center of the cylinder. Radius is computed from AABB’s half vector along the X axis, and the central axis is aligned with Z axis.

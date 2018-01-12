@@ -9,7 +9,7 @@ Collision shapes are used for collision detection in Outerra engine. Collision s
 
 Collision geometry is created from meshes that are specifically named. The shape type is determined by the node name prefix. The prefix is filtered out from the resulting node name.
 
-Supported types:
+**Supported types:**
 1. COL_CONVEX (convex hull)
 1. COL_SPHERE
 1. COL_BOX
@@ -29,4 +29,39 @@ There is no check if the mesh is really convex! Convex hull is created from mesh
 
 Note it’s preferable to use the parametric shapes instead of the convex mesh when possible, as they are faster.
 
+![Covex hull example](https://i.imgur.com/eRaHqqS.png)
+
+### Sphere shape - COL_SPHERE
+
+Pivot point has to be in sphere center. Radius is computed from AABB’s half vector and its X component.
+
+![Sphere shape example](https://i.imgur.com/P1rnLRG.png)
+
+### Box shape - COL_BOX
+
+Pivot point has to be in the box center. Shape is defined from AABB’s half vector.
+
+### Cylinder shape - COL_CYLINDER
+
+Pivot point has to be in the center of the cylinder. Radius is computed from AABB’s half vector along the X axis, and the central axis is aligned with Z axis.
+
+![Cylinder shape example](https://i.imgur.com/G8PtnPj.png)
+
+### Capsule shape - COL_CAPSULE
+
+Pivot point has to be in the capsule center. Shape is defined by the AABB’s half vector. Radius and central axis are detected automaticaly.
+
+### Cone shape - COL_CONE
+
+Pivot point has to be in the center of the cone base. Radius is computed from AABB’s half vector along the X axis, and the height along the Z axis.
+
+![ Cone shape example](https://i.imgur.com/vqTdLlG.png)
+
+### Cone shape - COL_WHEEL
+
+The basic geometric shape is the same as COL_CYLINDER, with the difference that the wheel collision geometry is not colliding with the terrain. It has to be the child of the wheel bone!
+
+## Characters
+
+Character collision shapes are generated automatically from bone hierarchy and character height (in future we can add additional coefficients to control shape generation). 
 

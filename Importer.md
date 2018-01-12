@@ -51,7 +51,9 @@ Pivot point has to be in the center of the cylinder. Radius is computed from AAB
 
 ### Capsule shape - COL_CAPSULE
 
-Pivot point has to be in the capsule center. Shape is defined by the AABB’s half vector. Radius and central axis are detected automaticaly.
+Pivot point has to be in the capsule center. Shape is defined by the AABB’s half vector. Radius and central axis are detected automatically.
+
+![Capsule shape example](https://i.imgur.com/TCV7Ggs.png)
 
 ### Cone shape - COL_CONE
 

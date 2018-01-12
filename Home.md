@@ -1,6 +1,8 @@
 Welcome to the Anteworld wiki!
 
 # Documentation
+## Importer
+* [Importer](https://github.com/Outerra/anteworld/wiki/Importer)
 ## Vehicles
 * [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle)
 * [Vehicle Parameters](https://github.com/Outerra/anteworld/wiki/Vehicle%20Parameters)

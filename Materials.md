@@ -39,7 +39,7 @@
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the texture
 ```
 # Using nvcompress
-For generating outerra friendly dds textures its highly recommended to use `nvcompress.exe`, which can be found inside the `bin` folder in your outerra folder or downloaded [here](https://developer.nvidia.com/legacy-texture-tools).
+For generating outerra friendly dds textures its highly recommended to use `nvcompress.exe`, which can be found inside the `bin` folder.
 
 Texture     | Compression | Additional switch
 ---         | ---         | ---
@@ -50,7 +50,7 @@ opacity     | -bc4        | -linear
 reflectance | -bc4        | -linear
 emissive    | -bc1        | 
 
-NOTE: albedo and emissive texture must be sRGB, which is default (=> no additional switch)
+**NOTE:** albedo and emissive texture must be sRGB, which is default (=> no additional switch)
 
 The compression determines which channels are stored and their resolution. Detailed info can be found [here](https://msdn.microsoft.com/en-us/library/windows/desktop/bb694531(v=vs.85).aspx).
 ![](https://i.imgur.com/NKwb6nY.png)

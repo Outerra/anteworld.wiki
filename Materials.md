@@ -17,13 +17,13 @@
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the texture
 ```
 
-NOTE: Outerra uses neither `metal-rough` nor `spec-gloss` PBR workflow.
+--Outerra uses neither `metal-rough` nor `spec-gloss` PBR workflow.
 
-IMPORTANT: Please do not forget that `color`, `roughness` and `f0` are just multipliers to their respective textures (`tex_albedo`, `tex_roughness` and `tex_reflectance`)!
+--Please do not forget that `color`, `roughness` and `f0` are just multipliers to their respective textures (`tex_albedo`, `tex_roughness` and `tex_reflectance`). This is common source of errors/confusion.
 
 # Textures
 ## Using nvcompress
-For generating outerra friendly dds textures its highly recommended to use `nvcompress.exe` that can be found inside the `bin` folder.
+For generating outerra friendly dds textures it is highly recommended to use `nvcompress.exe` that can be found inside the `bin` folder.
 
 Texture     | Compression | Additional switch
 ---         | ---         | ---
@@ -41,7 +41,7 @@ The compression determines which channels are stored and their resolution. Detai
 ![](https://i.imgur.com/0Fk8fLH.png)
 
 ## Default textures
-If texture is not defined it's replaced by small texture with default values:
+If texture is not defined it is replaced by a small texture with following default values:
 
 Texture     | Default value
 ---         | ---
@@ -56,22 +56,24 @@ emissive    | 255
 
 ![](https://i.imgur.com/yN8kbRU.png)
 
-These conversions are done internally in the engine. You just need to make sure that you store albedo and emissive textures in sRGB and all others in the linear space. If you use Substance Painter you can verify this by checking your texture set settings:
+These conversions are done internally in the engine. You just need to make sure that you store albedo and emissive textures in the sRGB and all others in the linear space. If you use Substance Painter you can verify this by checking your texture set settings:
 
 ![](https://i.imgur.com/RvNJqTE.png)
 
-# Outerra`s PBR textures
+# Outerra's PBR textures
 ### Albedo
 Defines the base color of the material. The final albedo value is computed by:
 >![Albedo](http://chart.apis.google.com/chart?cht=tx&chl=albedo_{final}=color*tex_{albedo})
-Note: this is like in metal-rough workflow
+
+--This texture has the same meaning in the metal-rough workflow
 
 ### Roughness
 Defines the roughness of the material. The final roughness value is computed by:
 >![Roughness](http://chart.apis.google.com/chart?cht=tx&chl=roughness_{final}=roughness*tex_{roughness})
 
-Note: this is like in metal-rough workflow
-Note2: Roughness can be obtained by inverting glosiness map (from spec-gloss workflow).
+--This texture has the same meaning in the metal-rough workflow
+
+--Roughness can be obtained by inverting glosiness map (from spec-gloss workflow).
 
 ### F0 (reflectance) coefficient
 F0 defines material characteristics, basically it means how much light is reflected from the material and how much light is reflected as diffuse. For standard dielectric materials it's usually 0.04 (4%) and it means 4% light is reflected from the material if we are looking at surface perpendicularly.
@@ -96,7 +98,7 @@ Crystal    |    0.111111111
 Diamond    |    0.171968833
 Skin       |    0.028
 
-Note: this is similar to specular texture from spec-gloss workflow, but it has only 1 channel. Metallic materials in spec-gloss workflow have black (0,0,0) diffuse color and the actual color is stored in the specular texture. In outerra, we have the color always stored in the albedo and therefore this is just singe-channel texture. 
+--This texture is similar to specular texture from spec-gloss workflow, but it has only 1 channel. Metallic materials in spec-gloss workflow have black (0,0,0) diffuse color and the actual color is stored in the specular texture. In outerra, we have the color always stored in the albedo and therefore this is just grayscale texture. 
 
 # Useful links (mandatory reading)
 * [https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/](https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/)

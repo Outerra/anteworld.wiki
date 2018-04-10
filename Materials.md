@@ -99,6 +99,7 @@ Diamond    |    0.171968833
 Skin       |    0.028
 
 --This texture is similar to specular texture from spec-gloss workflow, but it has only 1 channel. Metallic materials in spec-gloss workflow have black (0,0,0) diffuse color and the actual color is stored in the specular texture. In outerra, we have the color always stored in the albedo and therefore this is just grayscale texture.
+
 --In substance painter this is called f0 map. Note: SP calculates f0 map from Metallic map.
 
 # Useful links (mandatory reading)

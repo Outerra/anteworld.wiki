@@ -39,16 +39,18 @@
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the texture
 ```
 # Using nvcompress
-For generating outerra friendly dds textures its highly recommended to use nvcompress, which can be found inside the `bin` folder in your outerra folder or [here](https://developer.nvidia.com/legacy-texture-tools).
+For generating outerra friendly dds textures its highly recommended to use `nvcompress.exe`, which can be found inside the `bin` folder in your outerra folder or downloaded [here](https://developer.nvidia.com/legacy-texture-tools).
 
-Texture     | Compression
----         | ---
-albedo      | -bc1
-normal      | -bc5
-roughness   | -bc4
-opacity     | -bc4
-reflectance | -bc4
-emissive    | -bc1
+Texture     | Compression | Additional switch
+---         | ---         | ---
+albedo      | -bc1        |
+normal      | -bc5        | -normal
+roughness   | -bc4        | -linear
+opacity     | -bc4        | -linear
+reflectance | -bc4        | -linear
+emissive    | -bc1        | 
+
+NOTE: albedo and emissive texture must be sRGB, which is default (=> no additional switch)
 
 The compression determines which channels are stored and their resolution. Detailed info can be found [here](https://msdn.microsoft.com/en-us/library/windows/desktop/bb694531(v=vs.85).aspx).
 ![](https://i.imgur.com/NKwb6nY.png)
@@ -63,19 +65,7 @@ opacity: 255 / 1.0
 reflectance: 255 / 1.0
 emissive: 255 / 1.0
 ```
-## Color space sRGB/Linear
-Textures are expected in following spaces. It's very important for visual quality.
-
-Texture     | space
----         | ---
-albedo      | sRGB
-normal      | linear
-roughness   | linear
-opacity     | linear
-reflectance | linear
-emissive    | sRGB
-
-sRGB <-> linear transformations:
+## Color space sRGB <-> Linear transformations
 
 ![](https://i.imgur.com/uoWj5KY.png)
 

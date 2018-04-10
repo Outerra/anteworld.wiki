@@ -109,9 +109,11 @@ Skin       |    0.028
 --In substance painter this is called f0 map. Note: SP calculates f0 map from Metallic map.
 
 ### Emissive
-Defines color of the light that material emits.
+Defines color of the light that the material emits.
 
 --Must be stored in sRGB
+
+--Do not forget to set the bool `emissive` to true and `emissive_color` multiplier for emission to work
 
 # Useful links (mandatory reading)
 * [https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/](https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/)

@@ -41,15 +41,17 @@
 # Using nvcompress
 For generating outerra friendly dds textures its highly recommended to use nvcompress, which can be found inside the `bin` folder in your outerra folder or [here](https://developer.nvidia.com/legacy-texture-tools).
 
-Slot	|   Compression
----     | ---
-albedo	  |   -bc1
-normal	 |     -bc5
-roughness   |	  -bc4
-opacity	    |    -bc4
-reflectance	   |   -bc4
-emissive	|   -bc1
-environment	 |   ?
+Texture     | Compression
+---         | ---
+albedo      | -bc1
+normal      | -bc5
+roughness   | -bc4
+opacity     | -bc4
+reflectance | -bc4
+emissive    | -bc1
+
+The compression determines which channels are stored and their resolution. Detailed info can be found [here](https://msdn.microsoft.com/en-us/library/windows/desktop/bb694531(v=vs.85).aspx).
+![](https://i.imgur.com/NKwb6nY.png)
 
 # Texture notes
 If texture is not defined it's replaced by small texture with default values:
@@ -62,15 +64,50 @@ reflectance: 255 / 1.0
 emissive: 255 / 1.0
 ```
 ## Color space sRGB/Linear
-Albedo textures have to be in sRGB space, on GPU it's converted to linear space automatically. Other textures are expected in linear space it's very important for visual quality.
+Textures are expected in following spaces. It's very important for visual quality.
 
-The transformation for the resulting sRGB-Channels can be achieved by the following formulas. If the linear channel value is smaller than 0.04045 use this:
+Texture     | space
+---         | ---
+albedo      | sRGB
+normal      | linear
+roughness   | linear
+opacity     | linear
+reflectance | linear
+emissive    | sRGB
 
->![sRGB-Transformation](http://chart.apis.google.com/chart?cht=tx&chl=channel_{sRGB}=\frac{channel_{linear}}{12.92})
+sRGB <-> linear transformations:
 
-Else use this:
+![](https://i.imgur.com/uoWj5KY.png)
 
->![sRGB-Transformation](http://chart.apis.google.com/chart?cht=tx&chl=channel_{sRGB}=(\frac{channel_{linear}%2B0.055}{1.055})^{2.4})
+example implementation:
+```
+vec3 srgb_to_linear(vec3 in_color)
+{    
+    vec3 out_color;
+    for (int i = 0; i < 3; i++)
+    {
+        if (in_color[i] <= 0.04045f)
+            out_color[i] = in_color[i] / 12.92f;
+        else
+            out_color[i] = pow((in_color[i] + 0.055f) / (1.055f), 2.4f);
+    }
+    return out_color;
+}
+
+
+vec3 linear_to_srgb(vec3 in_color)
+{
+    vec3 out_color;
+    for(int i = 0; i < 3; i++)
+    {
+        if (in_color[i] <= 0.0031308f)
+            out_color[i] = 12.92f * in_color[i];
+        else
+            out_color[i] = 1.055f * pow(in_color[i], 1.f/2.4f) - 0.055f;
+    }
+    return out_color;
+}
+```
 
 # Material parameters
 ## Albedo

@@ -39,7 +39,7 @@
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the texture
 ```
 # Using nvcompress
-For generating outerra friendly dds textures its highly recommended to use nvcompress, which can be found [here](https://developer.nvidia.com/legacy-texture-tools).
+For generating outerra friendly dds textures its highly recommended to use nvcompress, which can be found in the bin folder or [here](https://developer.nvidia.com/legacy-texture-tools).
 
 Slot	|   Compression
 ---     | ---

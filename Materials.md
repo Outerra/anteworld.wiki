@@ -19,7 +19,7 @@
 
 --Outerra uses neither `metal-rough` nor `spec-gloss` PBR workflow.
 
---Please do not forget that `color`, `roughness` and `f0` are just multipliers of their respective texture (`tex_albedo`, `tex_roughness` and `tex_reflectance`).
+--Please do not forget that `color`, `roughness`, `f0` and `emissive_color` are just multipliers of their respective texture (`tex_albedo`, `tex_roughness`, `tex_reflectance` and `tex_emissive`).
 
 # Textures
 ## Using nvcompress
@@ -67,15 +67,19 @@ Defines the base color of the material. The final albedo value is computed by:
 
 --This texture has the same meaning in the metal-rough workflow
 
+-- Must be stored in sRGB space
+
 ### Roughness
 Defines the roughness of the material. The final roughness value is computed by:
 >![Roughness](http://chart.apis.google.com/chart?cht=tx&chl=roughness_{final}=roughness*tex_{roughness})
 
 --This texture has the same meaning in the metal-rough workflow
 
---Roughness can be obtained by inverting glosiness map (from spec-gloss workflow).
+-- Must be stored in linear space
 
-### F0 (reflectance) coefficient
+--Roughness can be obtained by inverting glosiness map (from spec-gloss workflow)
+
+### Reflectance (f0)
 F0 defines material characteristics, basically it means how much light is reflected from the material and how much light is reflected as diffuse. For standard dielectric materials it's usually 0.04 (4%) and it means 4% light is reflected from the material if we are looking at surface perpendicularly.
 
 Final F0 value is computed by equation:
@@ -100,7 +104,15 @@ Skin       |    0.028
 
 --This texture is similar to specular texture from spec-gloss workflow, but it has only 1 channel. Metallic materials in spec-gloss workflow have black (0,0,0) diffuse color and the actual color is stored in the specular texture. In outerra, we have the color always stored in the albedo and therefore this is just grayscale texture.
 
+--Must be stored in linear space
+
 --In substance painter this is called f0 map. Note: SP calculates f0 map from Metallic map.
+
+### Emissive
+Defines color of the light that material emits.
+>![Emissive](http://chart.apis.google.com/chart?cht=tx&chl=emissive_{final}=emissive_color*tex_{emissive})
+
+--Must be stored in sRGB
 
 # Useful links (mandatory reading)
 * [https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/](https://seblagarde.wordpress.com/2011/08/17/feeding-a-physical-based-lighting-mode/)

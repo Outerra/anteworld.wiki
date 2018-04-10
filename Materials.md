@@ -19,7 +19,7 @@
 
 --Outerra uses neither `metal-rough` nor `spec-gloss` PBR workflow.
 
---Please do not forget that `color`, `roughness` and `f0` are just multipliers to their respective textures (`tex_albedo`, `tex_roughness` and `tex_reflectance`). This is common source of errors/confusion.
+--Please do not forget that `color`, `roughness` and `f0` are just multipliers of their respective texture (`tex_albedo`, `tex_roughness` and `tex_reflectance`).
 
 # Textures
 ## Using nvcompress

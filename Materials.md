@@ -67,7 +67,7 @@ Defines the base color of the material. The final albedo value is computed by:
 
 --This texture has the same meaning in the metal-rough workflow
 
--- Must be stored in sRGB space
+--Must be stored in sRGB space
 
 ### Roughness
 Defines the roughness of the material. The final roughness value is computed by:
@@ -75,7 +75,7 @@ Defines the roughness of the material. The final roughness value is computed by:
 
 --This texture has the same meaning in the metal-rough workflow
 
--- Must be stored in linear space
+--Must be stored in linear space
 
 --Roughness can be obtained by inverting glosiness map (from spec-gloss workflow)
 
@@ -110,7 +110,6 @@ Skin       |    0.028
 
 ### Emissive
 Defines color of the light that material emits.
->![Emissive](http://chart.apis.google.com/chart?cht=tx&chl=emissive_{final}=emissive_color*tex_{emissive})
 
 --Must be stored in sRGB
 

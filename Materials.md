@@ -46,9 +46,9 @@ Slot	|   Compression
 albedo	  |   -bc1
 normal	 |     -bc5
 roughness   |	  -bc4
-opacity	    |    -bc1 or -bc2 or -bc3
-reflectance	   |   -bc2
-emissive	|   -bc2
+opacity	    |    -bc4
+reflectance	   |   -bc4
+emissive	|   -bc1
 environment	 |   ?
 
 # Texture notes

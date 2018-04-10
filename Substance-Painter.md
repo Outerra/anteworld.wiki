@@ -46,7 +46,7 @@ foreach ($file in $files_ref)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc2 $file.FullName $target_path\$out_file) | Out-Null
+    (nvcompress -bc4 $file.FullName $target_path\$out_file) | Out-Null
 }
 
 #opactiy
@@ -55,7 +55,7 @@ foreach ($file in $files_opa)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc2 $file.FullName $target_path\$out_file) | Out-Null
+    (nvcompress -bc4 $file.FullName $target_path\$out_file) | Out-Null
 }
 
 #emissive
@@ -64,7 +64,7 @@ foreach ($file in $files_emi)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc2 $file.FullName $target_path\$out_file) | out-null
+    (nvcompress -bc1 $file.FullName $target_path\$out_file) | out-null
 }
 
 Write-Host ((Get-Date).ToLongTimeString() + ": " + "Job finished") -foregroundcolor "yellow"

@@ -1,3 +1,4 @@
+**STILL WIP !**
 This page describes how to set up a vehicle model so that Outerra can put a procedurally animated driver inside.
 
 ***

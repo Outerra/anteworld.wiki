@@ -107,8 +107,4 @@ Skin       |    0.028
 * [https://seblagarde.wordpress.com/2012/04/30/dontnod-specular-and-glossiness-chart/](https://seblagarde.wordpress.com/2012/04/30/dontnod-specular-and-glossiness-chart/)
 * [http://www.crytek.com/download/fmx2013_c3_art_tech_donzallaz_sousa.pdf](http://www.crytek.com/download/fmx2013_c3_art_tech_donzallaz_sousa.pdf)
 * [https://www.marmoset.co/posts/pbr-texture-conversion/](https://www.marmoset.co/posts/pbr-texture-conversion/)
-* [https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.1.pdf](https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.1.pdf)
-* [https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.2.pdf](https://www.allegorithmic.com/static/static/pages/PBR_Guide/PBR_Guide_Vol.2.pdf)
-
-
-
+* [https://www.allegorithmic.com/pbr-guide](https://www.allegorithmic.com/pbr-guide)

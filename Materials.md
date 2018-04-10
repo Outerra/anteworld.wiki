@@ -2,7 +2,7 @@
 ```
 "name" : "example",                              // Material name 
 "color" : "1.0,1.0,1.0,1.0",                     // Albedo multiplier (in linear space not sRGB)
-"f0" : ".04",                                    // F0 reflection coefficient for fresnel equation, range 0-1
+"f0" : "0.04",                                    // F0 reflection coefficient for fresnel equation, range 0-1
 "roughness" : "1.0",                             // Roughness parameter range 0-1, 0 - glossy, 1 - matte
 "no_light" : false,                              // If false lights are not computed for this material
 "alpha_masked" : false,                          // True means it's alpha masked geometry pixels below 0.5 are discarded

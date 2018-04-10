@@ -2,7 +2,7 @@ This page describes how to set up a vehicle model so that Outerra can put a proc
 
 ***
 
-### The driver bone
+### The bone used for placing the driver
 The scene of the model file must contain a bone on which the driver will be attached. It should have no rotation (=> its local XYZ axes should be parallel with global XYZ axes). The driver will be placed using his hip joint.
 
 ![](https://i.imgur.com/G74qg7W.png)
@@ -27,7 +27,7 @@ Moreover, the position cannot be just any point on the rotation axis, but it mus
 The bone representing the steering wheel should have the same X position as the bone used for placing the driver.
 
 ### Steering wheel mesh
-The mesh representing steering wheel should be modeled in such way, that it is facing upwards if the `steering_wheel` bone has no rotation. The global euler angle X determines the tilt of the steering wheel. Global euler angles Y and Z should always be `0`. The tilt should be between `0` and `+90` degrees.
+The mesh representing steering wheel should be modeled in such way, that it is facing upwards if its bone has no rotation. The global euler angle X determines the tilt of the steering wheel. Global euler angles Y and Z should be `0`. The tilt should be between `0` and `+90` degrees.
 
 ![](https://i.imgur.com/eBtwgi5.png)
 

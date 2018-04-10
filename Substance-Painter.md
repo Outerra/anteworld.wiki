@@ -28,7 +28,7 @@ foreach ($file in $files_nrm)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc5 $file.FullName $target_path\$out_file) | Out-Null
+    (nvcompress -bc5 -normal $file.FullName $target_path\$out_file) | Out-Null
 }
 
 #roughness
@@ -37,7 +37,7 @@ foreach ($file in $files_rgh)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc4 $file.FullName $target_path\$out_file) | Out-Null
+    (nvcompress -bc4 -linear $file.FullName $target_path\$out_file) | Out-Null
 }
 
 #reflectance
@@ -46,7 +46,7 @@ foreach ($file in $files_ref)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc4 $file.FullName $target_path\$out_file) | Out-Null
+    (nvcompress -bc4 -linear $file.FullName $target_path\$out_file) | Out-Null
 }
 
 #opactiy
@@ -55,7 +55,7 @@ foreach ($file in $files_opa)
 {
     $out_file = $file -replace $source_ext, $target_ext
     Write-Host ((Get-Date).ToLongTimeString() + ": " + "Exporting " + $out_file) -foregroundcolor "DarkYellow"
-    (nvcompress -bc4 $file.FullName $target_path\$out_file) | Out-Null
+    (nvcompress -bc4 -linear $file.FullName $target_path\$out_file) | Out-Null
 }
 
 #emissive

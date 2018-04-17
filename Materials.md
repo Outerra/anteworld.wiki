@@ -34,11 +34,25 @@ opacity     | -bc4        | -linear
 reflectance | -bc4        | -linear
 emissive    | -bc1        | 
 
-Albedo and emissive texture must be sRGB, which is default (=> no additional switch)
+Albedo and emissive texture must be sRGB, which is default (=> no additional switch).
 
 The compression determines which channels are stored and their resolution. Detailed info can be found [here](https://msdn.microsoft.com/en-us/library/windows/desktop/bb694531(v=vs.85).aspx).
 
 ![](https://i.imgur.com/0Fk8fLH.png)
+
+Example usage:
+```
+nvcompress -bc1 "input_path_al.png" "output_path_al.dds"
+nvcompress -bc5 -normal "input_path_nn.png" "output_path_nn.dds"
+nvcompress -bc4 -linear "input_path_rg.png" "output_path_rg.dds"
+nvcompress -bc4 -linear "input_path_f0.png" "output_path_f0.dds"
+```
+
+--`nvcompress.exe` depends on `nvtt.dll`. Beware: if the .dll is missing the .exe fails without any message!
+
+--if you want to be able to use nvcompress from any path, you can copy the .exe to `c:\windows\system32` and the .dll to 
+`c:\windows\SysWOW64`
+
 
 ## Default textures
 If texture is not defined it is replaced by a small texture with following default values:

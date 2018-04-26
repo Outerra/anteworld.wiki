@@ -1,6 +1,6 @@
 This page describes how interactive elements can be set up in models so that they can be used by Outerra engine.
 
-# Bone attributes
+# Bone properties
 
 The interactive elements are defined by setting custom attributes to a bone inside your 3D editor. The parameters used by Outerra are following:
 
@@ -14,6 +14,20 @@ The interactive elements are defined by setting custom attributes to a bone insi
 "single_bone_step" <integer>
 ```
 
+## How to set properties
+### Blender
+1) Select the bone you want to be defining
+2) Select object rollout
+3) Add each property you want and set its value
+### 3DS max
+1) Select the bone you want to be defining
+2) Open: Animation -> Parameter Editor...
+3) Add each property you want
+4) Close the Parameter Editor
+5) The properties are now editable from the rollout
+### Maya
+
+## Description
 ### single_bone_control_type
 must be one of the following
 ```
@@ -26,7 +40,6 @@ must be one of the following
     shaft_medium    =  7,       //< operated by three fingers
     shaft_large     =  8,       //< operated by whole hand
 ```
-
 ### single_bone_vel
 a float value representing rate of change of the value
 ### single_bone_acc

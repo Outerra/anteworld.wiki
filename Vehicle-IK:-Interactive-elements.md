@@ -54,8 +54,12 @@ maximal value of the control
 ### single_bone_step
 ??
 
-# Control types
-
+# Bone rotations
 ## Buttons:
+Bones representing buttons should have the Z axis pointing out of them. Example:
 
+![](https://i.imgur.com/rDMRw8b.png)
 ## Shafts:
+Bones representing shafts should have the Z axis pointing out of them. In case of large shafts the hand will "grab" the X axis. Example:
+
+![](https://i.imgur.com/iHXZtZc.png)

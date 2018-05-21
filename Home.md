@@ -6,6 +6,7 @@ Welcome to the Anteworld wiki!
 ## Vehicles
 * [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle)
 * [Vehicle Parameters](https://github.com/Outerra/anteworld/wiki/Vehicle%20Parameters)
+* [Vehicle IK](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
 ## Aircrafts
 * [Aircraft](https://github.com/Outerra/anteworld/wiki/Aircraft)
 * [JSB](https://github.com/Outerra/anteworld/wiki/JSB)

@@ -65,6 +65,11 @@ Pivot point has to be in the center of the cone base. Radius is computed from AA
 
 The basic geometric shape is the same as COL_CYLINDER, with the difference that the wheel collision geometry is not colliding with the terrain. It has to be the child of the wheel bone!
 
+## Terrain occluder
+
+The terrain occluders are the special types of the collision shapes, which define the interior of eg. tunnels. The terrain inside of the terrain occluder is not rendered. It also defines a volume of the interior. That means it will not provide any collision responses while it could be used for test if point is inside of given object. The terrain occluder name must contain special prefix similar to ordinary collision shape, but in the case of the terrain occluder you replace "COL" with "OCC" (eg. OCC_BOX,OCC_CYLINDER ...).  
+
+
 ## Characters
 
 Character collision shapes are generated automatically from bone hierarchy and character height (in future we can add additional coefficients to control shape generation). 

@@ -69,7 +69,7 @@ The basic geometric shape is the same as COL_CYLINDER, with the difference that 
 
 The terrain occluders are the special types of the collision shapes, which define the interior of eg. tunnels. The terrain inside of the terrain occluder is not rendered and the collisions are disabled. It also defines a volume of the interior. That means it will not provide any collision responses while it still could be used for test if point is inside of given object. The terrain occluder name must contain special prefix similar to ordinary collision shape, but in the case of the terrain occluder you replace "COL" with "OCC" (eg. OCC_BOX,OCC_CYLINDER ...).
 
-### Recommendations:
+#### Recommendations:
 
   
 

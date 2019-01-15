@@ -1,8 +1,8 @@
 
 ## Object's internal heat sources
 
-Optional 4-channel thermal map texture support in model importer
-* each channel corresponds to one internal heat source (engine, interior, exhaust, brakes ...)
+Optional thermal map texture support in model importer (preferred 3-channel BC1-compressed or 4-channel lower resolution uncompressed)
+* each channel corresponds to one internal heat source (engine, interior, exhaust ...)
 * an API function is able to set the temperature or heat flow of each internal heat source per object instance
 * texture values (0..1) specify the ratio of temperature delta that given heat source adds at given point
 * resulting temperature or heat is combined and the resulting thermal value computed in shaders
@@ -18,9 +18,11 @@ Extend material definition in mtl files by one or more thermal parameters:
 * heat conductivity
 
 Instead of using direct physical values it should be also possible to use material names there, for example to have a "thermal" value that allows for different things:
-  thermal = "glass" (assumes an average thickness)
-  thermal = "glass thickness=0.01"
-  thermal = "specific_heat=0.84 conductivity=1.05"
+```
+thermal = "glass" (assumes an average thickness)
+thermal = "glass thickness=0.01"
+thermal = "specific_heat=0.84 conductivity=1.05"
+```
 
 ## External heat source on objects
 

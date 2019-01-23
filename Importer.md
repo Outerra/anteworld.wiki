@@ -84,4 +84,5 @@ You can define the hidden meshes in the objdef file. Just add "hidden_meshes" se
 meshes.
 #### Example:
 ...
+
 "hidden_meshes": ["mesh1", "mesh2", "mesh3", ...]

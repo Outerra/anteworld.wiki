@@ -80,7 +80,8 @@ Character collision shapes are generated automatically from bone hierarchy and c
 
 ## Default hidden meshes
 
-You can define the hidden meshes in the objdef file. Just add "hidden_meshes" section which holds the array of the names of the hidden 
-meshes.
+You can define the hidden meshes in the objdef file. Just add "hidden_meshes" section which holds the array of the names of the hidden meshes.
+##### Note: 
+When you hide the collision mesh it also affects its collision shape by means of disabling the collision. 
 #### Example:
 "hidden_meshes": ["mesh1", "mesh2", "mesh3", ...]

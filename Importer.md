@@ -78,3 +78,10 @@ Keep the count of the terrain occluders as low as you can. Generally the entranc
 
 Character collision shapes are generated automatically from bone hierarchy and character height (in future we can add additional coefficients to control shape generation). 
 
+## Default hidden meshes
+
+You can define the hidden meshes in the objdef file. Just add "hidden_meshes" section which holds the array of the names of the hidden 
+meshes.
+####Example:
+...
+"hidden_meshes": ["mesh1", "mesh2", "mesh3", ...]

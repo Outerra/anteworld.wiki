@@ -82,6 +82,6 @@ Character collision shapes are generated automatically from bone hierarchy and c
 
 You can define the hidden meshes in the objdef file. Just add "hidden_meshes" section which holds the array of the names of the hidden 
 meshes.
-####Example:
+#### Example:
 ...
 "hidden_meshes": ["mesh1", "mesh2", "mesh3", ...]

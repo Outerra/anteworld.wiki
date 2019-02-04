@@ -13,6 +13,8 @@ If a material doesn't have a thermal texture, it should still be possible to uni
 
 ## Global parameters
 
+in ```defaults/thermal.cfg```
+
 * road_max_temperature - max relative increase of road's temperature caused by sun 
 * dirt_max_temperature - max relative increase of dirt's temperature caused by sun 
 * sensor_min_temperature - temperature map to black
@@ -24,15 +26,25 @@ If a material doesn't have a thermal texture, it should still be possible to uni
 
 ## Thermal material parameters
 
-Extend material definition in mtl files by one or more thermal parameters:
-* specific heat [J/kg/C] or energy needed to heat by one degree [J/C] 
-* heat conductivity
+Extend material definition in mtl files by thermal parameters:
+* sun_lag - Sun lag
+* max_temperature_black - Max temperature increase of black material sun can cause, color is taken from albedo texture
+* max_temperature_white - same as max_temperature_black, but for white material
 
 Instead of using direct physical values it should be also possible to use material names there, for example to have a "thermal" value that allows for different things:
 ```
-thermal = "glass" (assumes an average thickness)
-thermal = "glass thickness=0.01"
-thermal = "specific_heat=0.84 conductivity=1.05"
+"thermal" : "glass"
+```
+
+The template materials can be found in ```defaults/thermal_mats.cfg```. Example:
+
+```
+materials = [ (material) {
+	name = "glass",
+	sun_lag = 0.1,
+	max_temperature_black = 45,
+	max_temperature_white = 15
+}]
 ```
 
 ## External heat source on objects

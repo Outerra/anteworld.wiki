@@ -59,3 +59,60 @@ It may be also desirable to be able to suppress the external heating effect on g
 ## Terrain thermal rendering
 
 Similar to the definition of material parameters for objects, except that it's used internally by terrain generator.
+
+## Formulas
+
+There are for different shaders, each with its own formula to compute temperature of a surface - ```t```. ```t``` is then further processed to get the color on screen.
+
+### Grass
+
+Grass is actively trying to keep temperature in ideal range (```ideal_grass_temperature```), e.g. cool itself down by evaporation. 
+
+```t = ideal_grass_temperature * (1 - leaves_temperature_deviation) + air_temperature * leaves_temperature_deviation```
+
+### Trees
+
+Trees are the same as grass except trunk and leaves use different constants.
+
+```deviation = leaves_temperature_deviation or trunk_temperature_deviation```
+
+```t = ideal_tree_temperature * (1 - leaves_temperature_deviation) + air_temperature * leaves_temperature_deviation```
+
+### Terrain
+
+Green parts of terrain are handled as grass. Road and dirt use following formula:
+
+```max_sun_t = road_max_temperature or dirt_max_temperature```
+
+```sun_lag = road_sun_lag or dirt_sun_lag```
+
+```sun_t_0 = angle between sunlight and surface```
+
+```sun_t_1 = sun_t_0 * sun_occlusion```
+
+```sun_t_2 = sun_t_1 * forest_coef```
+
+```sun_t_3 = sun_t_2 * atmosphere_attenuation```
+
+```
+t = sun_t_3 + road_temperature_offset for roads
+    sun_t_3 for dirt
+```
+
+### Objects
+
+```max_sun_t = max_temperature_black * (1 - luminance) + max_temperature_white * luminance```
+
+```sun_t_0 = max_sun_t * angle between sunlight and surface```
+
+```sun_t_1 = sun_t_0 * sun_occlusion```
+
+```sun_t_2 = sun_t_1 * atmosphere_attenuation```
+
+```t_0 = max(internal_heat, air_temperature) + sun_t_2```
+
+```t = t_0 * surface view angle```
+
+### Output
+
+```grayscale_color = (t - sensor_min_temperature) / (sensor_max_temperature - sensor_min_temperature)```

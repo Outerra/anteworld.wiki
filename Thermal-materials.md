@@ -23,11 +23,14 @@ in ```defaults/thermal.cfg```
 * ideal_tree_temperature - ideal temperature of trees
 * trunk_temperature_deviation - blend between ideal_tree_temperature and current air temperature (0 == ideal temp, 1 = air temp)
 * leaves_temperature_deviation - same as trunk_temperature_deviation, but for leaves
+* road_sun_lag - how much is virtual Sun behind the actual Sun, defined in part of day, e.g. 0.1 means 1/10th of a day == 2.4 hours. This can be used to fake heat accumulation. Applied for roads.
+* dirt_sun_lag - same as road_sun_lag, but for dirt
+* road_temperature_offset - fixed amount added to road's temperature
 
 ## Thermal material parameters
 
 Extend material definition in mtl files by thermal parameters:
-* sun_lag - how much is virtual Sun behind the actual Sun, defined in part of day, e.g. 0.1 means 1/10th of a day == 2.4 hours. This can be used to fake heat accumulation.
+* sun_lag - see road_sun_lag.
 * max_temperature_black - Max temperature increase of black material sun can cause, color is taken from albedo texture
 * max_temperature_white - same as max_temperature_black, but for white material
 

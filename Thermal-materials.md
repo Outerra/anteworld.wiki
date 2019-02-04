@@ -11,6 +11,17 @@ For example, if the engine temperature channel is set to 90°C, and hood/bonnet 
 
 If a material doesn't have a thermal texture, it should still be possible to uniformly apply an internal heating, it's assumed the heating coefficients are 1.0 on the entire body using given material.
 
+## Global parameters
+
+* road_max_temperature - max relative increase of road's temperature caused by sun 
+* dirt_max_temperature - max relative increase of dirt's temperature caused by sun 
+* sensor_min_temperature - temperature map to black
+* sensor_max_temperature - temperature map to white
+* ideal_grass_temperature - ideal temperature of grass
+* ideal_tree_temperature - ideal temperature of trees
+* trunk_temperature_deviation - blend between ideal_tree_temperature and current air temperature (0 == ideal temp, 1 = air temp)
+* leaves_temperature_deviation - same as trunk_temperature_deviation, but for leaves
+
 ## Thermal material parameters
 
 Extend material definition in mtl files by one or more thermal parameters:

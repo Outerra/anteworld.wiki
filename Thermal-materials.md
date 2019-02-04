@@ -27,7 +27,7 @@ in ```defaults/thermal.cfg```
 ## Thermal material parameters
 
 Extend material definition in mtl files by thermal parameters:
-* sun_lag - Sun lag
+* sun_lag - how much is virtual Sun behind the actual Sun, defined in part of day, e.g. 0.1 means 1/10th of a day == 2.4 hours. This can be used to fake heat accumulation.
 * max_temperature_black - Max temperature increase of black material sun can cause, color is taken from albedo texture
 * max_temperature_white - same as max_temperature_black, but for white material
 

@@ -17,8 +17,6 @@ in ```defaults/thermal.cfg```
 
 * road_max_temperature - max relative increase of road's temperature caused by sun 
 * dirt_max_temperature - max relative increase of dirt's temperature caused by sun 
-* sensor_min_temperature - temperature map to black
-* sensor_max_temperature - temperature map to white
 * ideal_grass_temperature - ideal temperature of grass
 * ideal_tree_temperature - ideal temperature of trees
 * trunk_temperature_deviation - blend between ideal_tree_temperature and current air temperature (0 == ideal temp, 1 = air temp)
@@ -26,6 +24,12 @@ in ```defaults/thermal.cfg```
 * road_sun_lag - how much is virtual Sun behind the actual Sun, defined in part of day, e.g. 0.1 means 1/10th of a day == 2.4 hours. This can be used to fake heat accumulation. Applied for roads.
 * dirt_sun_lag - same as road_sun_lag, but for dirt
 * road_temperature_offset - fixed amount added to road's temperature
+
+runtime
+
+* sensor_min_temperature - temperature map to black
+* sensor_max_temperature - temperature map to white
+* air_temperature - ambient temperature of environment
 
 ## Thermal material parameters
 

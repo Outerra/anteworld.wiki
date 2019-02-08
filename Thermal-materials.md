@@ -25,7 +25,7 @@ in ```defaults/thermal.cfg```
 * dirt_sun_lag - same as road_sun_lag, but for dirt
 * road_temperature_offset - fixed amount added to road's temperature
 
-runtime
+runtime (API in framebuffer::set_thermal_params)
 
 * sensor_min_temperature - temperature map to black
 * sensor_max_temperature - temperature map to white

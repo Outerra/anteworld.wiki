@@ -27,8 +27,8 @@ in ```defaults/thermal.cfg```
 
 runtime (API in framebuffer::set_thermal_params)
 
-* sensor_min_temperature - temperature map to black
-* sensor_max_temperature - temperature map to white
+* sensor_temperature_black - temperature map to black
+* sensor_temperature_white - temperature map to white
 * air_temperature - ambient temperature of environment
 
 ## Thermal material parameters
@@ -119,4 +119,4 @@ t = sun_t_3 + road_temperature_offset for roads
 
 ### Output
 
-```grayscale_color = (t - sensor_min_temperature) / (sensor_max_temperature - sensor_min_temperature)```
+```grayscale_color = (t - sensor_temperature_black) / (sensor_temperature_white- sensor_temperature_black)```

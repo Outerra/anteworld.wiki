@@ -64,6 +64,12 @@ It may be also desirable to be able to suppress the external heating effect on g
 
 Similar to the definition of material parameters for objects, except that it's used internally by terrain generator.
 
+## Autogain
+
+If autogain is enabled ```sensor_temperature_black = avg_temperature - 10``` and ```sensor_temperature_white = avg_temperature + 20```. Average temperature is use a few frames of data, so it does not change too much from frame to frame.
+
+If autogain is disabled API (e.g. to simulate different sensors with different parameters) can be used to query the most recent average temperature ```framebuffer::get_average_temperature``` and set thermal parameters as required ```framebuffer::set_thermal_params```
+
 ## Formulas
 
 There are for different shaders, each with its own formula to compute temperature of a surface - ```t```. ```t``` is then further processed to get the color on screen.

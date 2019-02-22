@@ -30,6 +30,14 @@ runtime (API in framebuffer::set_thermal_params)
 * sensor_temperature_black - temperature map to black
 * sensor_temperature_white - temperature map to white
 * air_temperature - ambient temperature of environment
+* water_temperature  
+
+Example how to set thermal params from console:
+
+```
+.bind f fb
+f.set_thermal_params(-10, 50, 20, 10)
+```
 
 ## Thermal material parameters
 

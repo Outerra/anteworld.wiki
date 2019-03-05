@@ -27,10 +27,20 @@ in ```defaults/thermal.cfg```
 
 runtime (API in framebuffer::set_thermal_params)
 
-* sensor_temperature_black - temperature map to black
-* sensor_temperature_white - temperature map to white
+* sensor_temperature_black - temperature map to black (ignored if autogain is enabled)
+* sensor_temperature_white - temperature map to white (ignored if autogain is enabled)
 * air_temperature - ambient temperature of environment
 * water_temperature  
+
+runtime (API in framebuffer::set_ir_params)
+
+* contrast
+* amplify
+* noise
+
+```
+color = srcColor * amplify + random_value * noise + contrast;
+```
 
 Example how to set thermal params from console:
 
@@ -77,6 +87,8 @@ Similar to the definition of material parameters for objects, except that it's u
 If autogain is enabled ```sensor_temperature_black = avg_temperature + 20``` and ```sensor_temperature_white = avg_temperature - 10```. Average temperature use a few last frames of data, so it does not change too much from frame to frame.
 
 If autogain is disabled (e.g. to simulate different sensors with different parameters) API can be used to query the most recent average temperature ```framebuffer::get_average_temperature``` and set thermal parameters as required ```framebuffer::set_thermal_params```
+
+Can be turned on/off with ```framebuffer::enable_thermal_autogain```
 
 ## Formulas
 

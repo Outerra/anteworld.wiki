@@ -15,22 +15,22 @@ If a material doesn't have a thermal texture, it should still be possible to uni
 
 in ```defaults/thermal.cfg```
 
-* road_max_temperature - max relative increase of road's temperature caused by sun 
-* dirt_max_temperature - max relative increase of dirt's temperature caused by sun 
-* ideal_grass_temperature - ideal temperature of grass
-* ideal_tree_temperature - ideal temperature of trees
-* trunk_temperature_deviation - blend between ideal_tree_temperature and current air temperature (0 == ideal temp, 1 = air temp)
-* leaves_temperature_deviation - same as trunk_temperature_deviation, but for leaves
-* road_sun_lag - how much is virtual Sun behind the actual Sun, defined in part of day, e.g. 0.1 means 1/10th of a day == 2.4 hours. This can be used to fake heat accumulation. Applied for roads.
-* dirt_sun_lag - same as road_sun_lag, but for dirt
-* road_temperature_offset - fixed amount added to road's temperature
+* ```road_max_temperature``` - max relative increase of road's temperature caused by sun 
+* ```dirt_max_temperature``` - max relative increase of dirt's temperature caused by sun 
+* ```ideal_grass_temperature``` - ideal temperature of grass
+* ```ideal_tree_temperature``` - ideal temperature of trees
+* ```trunk_temperature_deviation``` - blend between ideal_tree_temperature and current air temperature (0 == ideal temp, 1 = air temp)
+* ```leaves_temperature_deviation``` - same as trunk_temperature_deviation, but for leaves
+* ```road_sun_lag``` - how much is virtual Sun behind the actual Sun, defined in part of day, e.g. 0.1 means 1/10th of a day == 2.4 hours. This can be used to fake heat accumulation. Applied for roads.
+* ```dirt_sun_lag``` - same as road_sun_lag, but for dirt
+* ```road_temperature_offset``` - fixed amount added to road's temperature
 
 runtime (API in framebuffer::set_thermal_params)
 
-* sensor_temperature_black - temperature map to black (ignored if autogain is enabled)
-* sensor_temperature_white - temperature map to white (ignored if autogain is enabled)
-* air_temperature - ambient temperature of environment
-* water_temperature  
+* ```sensor_temperature_black``` - temperature map to black (ignored if autogain is enabled)
+* ```sensor_temperature_white``` - temperature map to white (ignored if autogain is enabled)
+* ```air_temperature``` - ambient temperature of environment
+* ```water_temperature```  
 
 runtime (API in framebuffer::set_ir_params)
 

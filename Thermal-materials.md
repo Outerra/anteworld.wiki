@@ -49,6 +49,15 @@ Example how to set thermal params from console:
 f.set_thermal_params(-10, 50, 20, 10)
 ```
 
+### Scientific mode
+
+Scientific mode uses RGB colors to display thermal information. It can be enabled/disabled with ```framebuffer::enable_thermal_scientific_mode```
+
+```
+.bind f fb
+f.enable_thermal_scientific_mode(true)
+```
+
 ## Thermal material parameters
 
 Extend material definition in mtl files by thermal parameters:

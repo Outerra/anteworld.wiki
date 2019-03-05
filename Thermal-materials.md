@@ -32,6 +32,15 @@ runtime (API in framebuffer::set_thermal_params)
 * ```air_temperature``` - ambient temperature of environment
 * ```water_temperature```  
 
+console:
+
+```
+.bind f fb
+f.enable_thermal_autogain(false)
+f.set_thermal_params(10, 60, 10, 5) <- this is white-hot
+f.set_thermal_params(60, 10, 10, 5) <- this is black-hot
+```
+
 runtime (API in framebuffer::set_ir_params)
 
 * contrast

@@ -107,7 +107,7 @@ Can be turned on/off with ```framebuffer::enable_thermal_autogain```
 
 ## Formulas
 
-There are for different shaders, each with its own formula to compute temperature of a surface - ```t```. ```t``` is then further processed to get the color on screen.
+There are four different shaders, each with its own formula to compute temperature of a surface - ```t```. ```t``` is then further processed to get the color on screen.
 
 ### Grass
 

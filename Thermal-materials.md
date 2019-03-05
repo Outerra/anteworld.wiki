@@ -160,4 +160,8 @@ t = sun_t_3 + road_temperature_offset for roads
 
 ### Output
 
-```grayscale_color = (t - sensor_temperature_black) / (sensor_temperature_white- sensor_temperature_black)```
+Nonscientific mode:
+
+```grayscale_color = (t - sensor_temperature_black) / (sensor_temperature_white - sensor_temperature_black)```
+
+Scientific mode formula is a bit more complicated and output is RGB. 

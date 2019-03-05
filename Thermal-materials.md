@@ -93,7 +93,13 @@ Similar to the definition of material parameters for objects, except that it's u
 
 ## Autogain
 
-If autogain is enabled ```sensor_temperature_black = avg_temperature + 20``` and ```sensor_temperature_white = avg_temperature - 10```. Average temperature use a few last frames of data, so it does not change too much from frame to frame.
+If autogain is enabled it uses following formulas to compute sensor settings:
+
+```
+        t = air_temperature + dot(sun_dir, up) * 10;
+        sensor_white = t + 60;
+        sensor_black = min(sensor_white - 1, 0);
+```
 
 If autogain is disabled (e.g. to simulate different sensors with different parameters) API can be used to query the most recent average temperature ```framebuffer::get_average_temperature``` and set thermal parameters as required ```framebuffer::set_thermal_params```
 

@@ -11,6 +11,19 @@ For example, if the engine temperature channel is set to 90°C, and hood/bonnet 
 
 If a material doesn't have a thermal texture, it should still be possible to uniformly apply an internal heating, it's assumed the heating coefficients are 1.0 on the entire body using given material.
 
+Setting internal temperatures from console:
+
+1. Spawn a vehicle and do not exit it
+2. Open console (alt + c)
+3. type 
+```
+.current c
+g = c.get_geomob(0)
+g.set_internal_temperatures(0, 32)
+```
+4. channel 0 (red) has been set to 32 degrees
+5. you can exit vehicle now
+
 ## Global parameters
 
 in ```defaults/thermal.cfg```

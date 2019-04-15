@@ -108,15 +108,10 @@ Similar to the definition of material parameters for objects, except that it's u
 
 ## Autogain
 
-If autogain is enabled it uses following formulas to compute sensor settings:
+If autogain is enabled it uses temperature histogram to compute sensor settings.
 
-```
-        t = air_temperature + dot(sun_dir, up) * 10;
-        sensor_white = t + 60;
-        sensor_black = min(sensor_white - 1, 0);
-```
 
-If autogain is disabled (e.g. to simulate different sensors with different parameters) API can be used to query the most recent average temperature ```framebuffer::get_average_temperature``` and set thermal parameters as required ```framebuffer::set_thermal_params```
+If autogain is disabled (e.g. to simulate different sensors with different parameters) API can be used to query the most recent temperature histogram ```framebuffer::get_temperature_histogram``` and set thermal parameters as required ```framebuffer::set_thermal_params```
 
 Can be turned on/off with ```framebuffer::enable_thermal_autogain```
 

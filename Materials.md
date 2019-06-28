@@ -1,11 +1,12 @@
 # Material Definition
 ```
-"name" : "example",                              // Material name 
+"name" : "example",                              // Material name
+"shader" : "alpha_masked",                       // Add this line to use alpha masked geometry. Pixels below 0.75 are discarded
 "color" : "1.0,1.0,1.0,1.0",                     // Albedo multiplier (in linear space not sRGB)
 "f0" : "0.04",                                   // F0 reflection coefficient for fresnel equation, range 0-1
 "roughness" : "1.0",                             // Roughness parameter range 0-1, 0 - glossy, 1 - matte
 "no_light" : false,                              // If false lights are not computed for this material
-"alpha_masked" : false,                          // True means it's alpha masked geometry pixels below 0.5 are discarded
+"alpha_masked" : false,                          // Deprecated
 "emissive" : false,                              // True means that the material will be emissive if tex_emissive and emissive_color are configured properly
 "emissive_color" : "1.0,1.0,1.0,0.0",            // Emissive multiplier (in linear space or uchar (255, 255, 255, 255))
 "tex_albedo" : "example_tex_albedo.dds",         // Albedo texture must be DXT1 format

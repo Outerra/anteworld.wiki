@@ -26,14 +26,15 @@
 ## Using nvcompress
 For generating outerra friendly dds textures it is highly recommended to use `nvcompress.exe` that can be found inside the `bin` folder.
 
-Texture     | Compression | Additional switch
----         | ---         | ---
-albedo      | -bc1        |
-normal      | -bc5        | -normal
-roughness   | -bc4        | -linear
-opacity     | -bc4        | -linear
-reflectance | -bc4        | -linear
-emissive    | -bc1        | 
+Texture                   | Compression | Additional switch
+---                       | ---         | ---
+albedo                    | -bc1        |
+normal                    | -bc5        | -normal
+roughness                 | -bc4        | -linear
+opacity (alpha blending)  | -bc4        | -linear
+opacity (alpha masking)   | -bc4        | -linear
+reflectance               | -bc4        | -linear
+emissive                  | -bc1        | 
 
 Albedo and emissive texture must be sRGB, which is default (=> no additional switch).
 

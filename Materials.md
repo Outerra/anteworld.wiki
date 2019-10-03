@@ -1,7 +1,8 @@
 # Material Definition
 ```
 "name" : "example",                              // Material name
-"shader" : "alpha_masked",                       // Add this line to use alpha masked geometry. Pixels below 0.75 are discarded
+"shader" : "alpha_masked",                       // Add this line to use alpha masked geometry (single-sided faces).
+                                                    Pixels below 0.75 are discarded
 "color" : "1.0,1.0,1.0,1.0",                     // Albedo multiplier (in linear space not sRGB)
 "f0" : "0.04",                                   // F0 reflection coefficient for fresnel equation, range 0-1
 "roughness" : "1.0",                             // Roughness parameter range 0-1, 0 - glossy, 1 - matte

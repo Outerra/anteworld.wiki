@@ -33,7 +33,7 @@ normal                    | -bc5        | -normal
 roughness                 | -bc4        | -linear
 opacity (alpha blending)  | -bc4        | -linear
 opacity (alpha masking)   | -bc4        | -linear -coverage 0.75 0 // This last enhance mip-maps levels,
-                                                                      for better visibility at distance.
+                          |             |                             for better visibility at distance.
 reflectance               | -bc4        | -linear
 emissive                  | -bc1        | 
 

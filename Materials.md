@@ -45,10 +45,12 @@ The compression determines which channels are stored and their resolution. Detai
 
 Example usage:
 ```
-nvcompress -bc1 "input_path_al.png" "output_path_al.dds"
-nvcompress -bc5 -normal "input_path_nn.png" "output_path_nn.dds"
-nvcompress -bc4 -linear "input_path_rg.png" "output_path_rg.dds"
-nvcompress -bc4 -linear "input_path_f0.png" "output_path_f0.dds"
+albedo:                   nvcompress -bc1 "input_path_al.png" "output_path_al.dds"
+normal:                   nvcompress -bc5 -normal "input_path_nn.png" "output_path_nn.dds"
+roughness:                nvcompress -bc4 -linear "input_path_rg.png" "output_path_rg.dds"
+reflectance:              nvcompress -bc4 -linear "input_path_f0.png" "output_path_f0.dds"
+opacity (alpha blending): nvcompress -bc4 -linear "input_path_op.png" "output_path_op.dds"
+opacity (alpha masking):  nvcompress -bc4 -linear -coverage 0.75 0 "input_path_op.png" "output_path_op.dds"
 ```
 
 --`nvcompress.exe` depends on `nvtt.dll`. Beware: if the .dll is missing the .exe fails without any message!

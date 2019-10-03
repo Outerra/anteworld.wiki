@@ -123,7 +123,7 @@ Skin       |    0.028
 
 --Must be stored in linear space
 
---In substance painter this is called f0 map. Note: SP calculates f0 map from Metallic map.
+--In Substance Painter this is called f0 map. Note: SP calculates f0 map from Metallic map.
 
 ### Emissive
 Defines color of the light that the material emits.

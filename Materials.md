@@ -6,7 +6,7 @@
 "f0" : "0.04",                                   // F0 reflection coefficient for fresnel equation, range 0-1
 "roughness" : "1.0",                             // Roughness parameter range 0-1, 0 - glossy, 1 - matte
 "no_light" : false,                              // If false lights are not computed for this material
-"alpha_masked" : false,                          // Deprecated
+"alpha_masked" : false,                          // DEPRECATED
 "emissive" : false,                              // True means that the material will be emissive if tex_emissive and emissive_color are configured properly
 "emissive_color" : "1.0,1.0,1.0,0.0",            // Emissive multiplier (in linear space or uchar (255, 255, 255, 255))
 "tex_albedo" : "example_tex_albedo.dds",         // Albedo texture must be DXT1 format

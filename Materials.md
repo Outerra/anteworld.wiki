@@ -32,8 +32,7 @@ albedo                    | -bc1        |
 normal                    | -bc5        | -normal
 roughness                 | -bc4        | -linear
 opacity (alpha blending)  | -bc4        | -linear
-opacity (alpha masking)   | -bc4        | -linear -coverage 0.75 0  This last switch enhance mip-maps levels,
-                          |             |                           for better visibility at distance.
+opacity (alpha masking)   | -bc4        | -linear -coverage 0.75 0 (enhance mip-maps)
 reflectance               | -bc4        | -linear
 emissive                  | -bc1        | 
 

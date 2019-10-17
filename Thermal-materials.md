@@ -45,6 +45,8 @@ runtime (API in framebuffer::set_thermal_params)
 * ```air_temperature``` - ambient temperature of environment
 * ```water_temperature```  
 
+**do not call set_thermal_params while autogain is enabled**
+
 runtime (API in framebuffer::set_ir_params)
 
 * contrast

@@ -2,7 +2,7 @@
 
 
 ## Level of detail (LOD)
-
+Rendering geometry is created from all meshes that are in imported file. By default, all meshes are imported as LOD0. To change LOD in which mesh should be rendered, substrings must be used. By default, strings LOD0, ..., LOD5 are used (can be changed during import in "Package Properties"). _Good practise could be usage of default names as prefixes followed by undescore._
 
 ## Collision shapes
 Collision shapes are used for collision detection in Outerra engine. Collision shapes have to be standalone meshes attached to the central bone hierarchy. Only the FBX Importer (Ctrl+F7) supports importing collision shapes. 

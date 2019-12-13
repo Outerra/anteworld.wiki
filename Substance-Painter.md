@@ -1,7 +1,7 @@
 # Substance Painter
 ## Export profile for Outerra
 The following configuration is recommended for exporting textures for outerra. It supports all common texture slots which outerra currently uses.
-![Export profile for Outerra](http://i.imgur.com/gFihvA2.png)
+![Export profile for Outerra](https://i.imgur.com/StTKoQw.jpg)
 ## Texture converter
 If nvcompress is installed globally or installed in System32 its possible to convert the output of substance painter automatically to dds textures. The following powershell-script generates the dds textures and copies them into the outerra package folder. Just configure the source- and target path of the textures and also the used extensions. In this example substance painter generates .tga files which are converted to .dds.
 

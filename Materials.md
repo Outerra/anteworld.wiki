@@ -33,10 +33,11 @@ albedo                    | -bc1        |
 normal                    | -bc5        | -normal
 roughness                 | -bc4        | -linear
 opacity (alpha blending)  | -bc4        | -linear
-opacity (alpha masking)   | -bc4        | -linear -coverage 0.75 0 (enhance mip-maps)
-                                          The source texture needs to be grayscale, NOT RGB.
+opacity (alpha masking)   | -bc4        | -linear -coverage 0.75 0 (enhance mip-maps) *
 reflectance               | -bc4        | -linear
 emissive                  | -bc1        | 
+
+*The source texture needs to be grayscale, NOT RGB, for the coverage to be applied properly
 
 Albedo and emissive texture must be sRGB, which is default (=> no additional switch).
 

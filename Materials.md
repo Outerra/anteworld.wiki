@@ -34,6 +34,7 @@ normal                    | -bc5        | -normal
 roughness                 | -bc4        | -linear
 opacity (alpha blending)  | -bc4        | -linear
 opacity (alpha masking)   | -bc4        | -linear -coverage 0.75 0 (enhance mip-maps)
+                                          The source texture needs to be grayscale, NOT RGB.
 reflectance               | -bc4        | -linear
 emissive                  | -bc1        | 
 

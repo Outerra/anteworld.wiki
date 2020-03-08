@@ -29,15 +29,15 @@
 ## Using nvcompress
 For generating outerra friendly dds textures it is highly recommended to use `nvcompress.exe` that can be found inside the `bin` folder.
 
-Texture                   | Compression | Additional switch
----                       | ---         | ---
-albedo                    | -bc1        |
-normal                    | -bc5        | -normal
-roughness                 | -bc4        | -linear
-opacity (alpha blending)  | -bc4        | -linear
-opacity (alpha masking)   | -bc4        | -linear -coverage 0.75 0 (enhance mip-maps) *
-reflectance               | -bc4        | -linear
-emissive                  | -bc1        | 
+Texture                   | Compression  | Additional switch
+---                       | ---          | ---
+albedo                    | -bc1         |
+normal                    | -bc5 or -bc1 | -normal (-bc5 for high quality or -bc1 for smaller size, but more artifacts)
+roughness                 | -bc4         | -linear
+opacity (alpha blending)  | -bc4         | -linear
+opacity (alpha masking)   | -bc4         | -linear -coverage 0.75 0 (enhance mip-maps) *
+reflectance               | -bc4         | -linear
+emissive                  | -bc1         | 
 
 *The source texture needs to be grayscale, NOT RGB, for the coverage to be applied properly
 

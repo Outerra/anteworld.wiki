@@ -78,7 +78,7 @@ Bone representing button should have the Y axis in direction of button movement 
 
 Example:
 
-![](https://i.imgur.com/rDMRw8b.png)
+![](https://user-images.githubusercontent.com/10100912/81835359-75812700-9542-11ea-8520-82fffb073ef3.png)
 
 ### slider
 Bone representing slider should have the Y axis in direction towards slider and Z axis in "up" direction (where fingernail should be oriented).

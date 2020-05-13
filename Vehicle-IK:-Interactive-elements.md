@@ -89,8 +89,10 @@ TODO image
 
 ### knob
 Bone representing knob should have the Y axis in direction as axis of knob rotation and Z axis "up" direction (where index and middle fingernail should be oriented).
+
 Example:
-TODO image
+
+![](https://user-images.githubusercontent.com/10100912/81834934-ef64e080-9541-11ea-81db-ca589c42e926.png)
 
 ### lever
 Bone representing lever should have the X axis in opposite direction as lever and Z axis in direction where palm should be located (Y axis then determine where fingers will be).

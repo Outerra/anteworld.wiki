@@ -22,9 +22,10 @@ The control elements are defined by setting custom attributes to a bone inside y
 
 ## How to set properties
 ### Blender
-1) Select the bone you want to be defining
+1) Select the bone you want to edit
 2) Select object rollout
 3) Add each property you want and set its value
+TODO: link to plugin for blender
 ### 3DS max
 1) Select the bone you want to be defining
 2) Open: Animation -> Parameter Editor...

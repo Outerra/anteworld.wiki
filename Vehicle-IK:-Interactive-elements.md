@@ -75,12 +75,16 @@ Value granularity, number of steps between min and max.
 ## Bone constrains by control type
 ### button
 Bone representing button should have the Y axis in direction of button movement and Z axis in "up" direction (where fingernail should be oriented).
+
 Example:
+
 ![](https://i.imgur.com/rDMRw8b.png)
 
 ### slider
 Bone representing slider should have the Y axis in direction towards slider and Z axis in "up" direction (where fingernail should be oriented).
+
 Example:
+
 TODO image
 
 ### knob
@@ -91,12 +95,16 @@ TODO image
 ### lever
 Bone representing lever should have the X axis in opposite direction as lever and Z axis in direction where palm should be located (Y axis then determine where fingers will be).
 Note: usually lever control also defines "control_handles" property, as position where hand holds lever is different as point of rotation / translation.
+
 Example:
+
 TODO image
 
 ### shaft
 Bone representing shaft should have the Z axis pointing out of them. Hand will "grab" the X axis.
+
 Example:
+
 ![](https://i.imgur.com/iHXZtZc.png)
 
 ***

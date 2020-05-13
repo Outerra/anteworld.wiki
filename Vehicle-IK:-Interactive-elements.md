@@ -1,4 +1,5 @@
 This page describes how interactive elements can be set up in models so that they can be used by Outerra engine.
+Multiple properties can be configured for proper action binding, for more info about action binding read "bin/defaults/iomap/readme.txt" located in outerra directory.
 
 # Bone properties
 
@@ -17,6 +18,8 @@ The control elements are defined by setting custom attributes to a bone inside y
 "control_channel" <integer> //< optional
 ```
 
+***
+
 ## How to set properties
 ### Blender
 1) Select the bone you want to be defining
@@ -29,17 +32,19 @@ The control elements are defined by setting custom attributes to a bone inside y
 4) Close the Parameter Editor
 5) The properties are now editable from the rollout
 ### Maya
+TODO
 
+***
 
 ## Description
 ### control_type <integer>
 One of the following
 ```
-	button    //< pressed by an index finger
-	slider    //< held by thumb and index
-	knob      //< held by thumb, index and middle finger
-	lever     //< held by whole hand
-	shaft     //< held by whole hand
+button    //< pressed by an index finger
+slider    //< held by thumb and index
+knob      //< held by thumb, index and middle finger
+lever     //< held by whole hand
+shaft     //< held by whole hand
 ```
 
 ### control_handles <string>
@@ -64,6 +69,7 @@ Maximum value of the value
 ### single_bone_step
 Value granularity, number of steps between min and max.
 
+***
 
 ## Bone constrains by control type
 ### button
@@ -91,3 +97,18 @@ TODO image
 Bone representing shaft should have the Z axis pointing out of them. Hand will "grab" the X axis.
 Example:
 ![](https://i.imgur.com/iHXZtZc.png)
+
+***
+
+## defaults
+If "control_action" is defined, {acc, vel, cen, min, max, step, channel} are necessary for action register, below is table of defaults used if some of this values are undefined.
+```
+          | acc [m/s] | vel [m/s] | cen [m/s] |    min    |    max    |   step    | channel  
+---------------------------------------------------------------------------------------------
+button    |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
+slider    |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
+knob      |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
+lever     |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
+shaft     |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
+```
+info: table was created as example, at time this was written defaults were not implemented so values are just placeholders

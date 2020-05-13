@@ -2,16 +2,19 @@ This page describes how interactive elements can be set up in models so that the
 
 # Bone properties
 
-The interactive elements are defined by setting custom attributes to a bone inside your 3D editor. The parameters used by Outerra are following:
+The control elements are defined by setting custom attributes to a bone inside your 3D editor. The parameters used by Outerra are following:
 
 ```
-"single_bone_control_type" <integer>
-"single_bone_vel" <float>
-"single_bone_acc" <float>
-"single_bone_cen" <float>
-"single_bone_min" <float>
-"single_bone_max" <float>
-"single_bone_step" <integer>
+"control_type" <integer>
+"control_handles" <string>   //< optional
+"control_action" <string>   //< optional
+"control_vel" <float>       //< optional
+"control_acc" <float>       //< optional
+"control_cen" <float>       //< optional
+"control_min" <float>       //< optional
+"control_max" <float>       //< optional
+"control_step" <integer>    //< optional
+"control_channel" <integer> //< optional
 ```
 
 ## How to set properties
@@ -28,31 +31,37 @@ The interactive elements are defined by setting custom attributes to a bone insi
 ### Maya
 
 ## Description
-### single_bone_control_type
-must be one of the following
+### control_type <integer>
+One of the following
 ```
-    leg_step_on     =  1,       //< pushed by a leg
-    leg_kick        =  2,       //< kicked by a leg
-    button          =  3,       //< pressed by an index finger
-    button_thumb    =  4,       //< pressed by thumb
-    button_fist     =  5,       //< pressed by whole hand
-    shaft_small     =  6,       //< operated just by a single finger
-    shaft_medium    =  7,       //< operated by three fingers
-    shaft_large     =  8,       //< operated by whole hand
+	button    //< pressed by an index finger
+	slider    //< held by thumb and index
+	knob      //< held by thumb and index
+	lever     //< held by whole hand
+	switch    //< held by thumb and index
 ```
-### single_bone_vel
-a float value representing rate of change of the value
-### single_bone_acc
-a float value representing rate of change of the velocity
-### single_bone_cen
-a float value representing how fast is the value returning to ???
-can be 0.
-### single_bone_min
-minimal value of the control
+
+### control_handles <string>
+Semicolon separated list of bone's names used for handling this control element.
+If is not defined, current bone is used as handle
+e.g. gear stick (handle is on top of the stick, but control bone is at it's origin)
+
+### control_action <string>
+Name of action that should be binded for this control.
+
+### control_vel <float>
+Value is representing rate of change (speed) of the value.
+### control_acc <float>
+Value is representing rate of change (acceleration) of the speed.
+### control_cen <float>
+Value is representing rate of change (speed) the value is returning to zero after binded key release.
+If value is zero, no centering will happen.
+### control_min <float>
+Minimum value of the value
 ### single_bone_max
-maximal value of the control
+Maximum value of the value
 ### single_bone_step
-??
+Value granularity, number of steps between min and max.
 
 # Bone rotations
 ## Buttons:

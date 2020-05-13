@@ -85,7 +85,7 @@ Bone representing slider should have the Y axis in direction towards slider and 
 
 Example:
 
-![](https://user-images.githubusercontent.com/10100912/81837154-c1cd6680-9544-11ea-8371-326c0e8e4ae2.png)
+![](https://user-images.githubusercontent.com/10100912/81837294-f6412280-9544-11ea-9ae5-426abf1f8f5b.png)
 
 ### knob
 Bone representing knob should have the Y axis in direction as axis of knob rotation and Z axis "up" direction (where index and middle fingernail should be oriented).

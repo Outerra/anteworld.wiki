@@ -100,7 +100,7 @@ Note: usually lever control also defines "control_handles" property, as position
 
 Example:
 
-![](https://user-images.githubusercontent.com/10100912/81906875-3f39bb00-95c7-11ea-8909-266571ff0dd3.png)
+![](https://user-images.githubusercontent.com/10100912/81931353-3e665080-95ea-11ea-9393-15c8b43e890f.png)
 
 ### shaft
 Bone representing shaft should have the Z axis pointing out of them. Hand will "grab" the X axis.

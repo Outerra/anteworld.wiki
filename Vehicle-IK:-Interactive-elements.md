@@ -114,7 +114,9 @@ Example:
 
 ***
 
-## defaults
+## Control animation
+
+### Defaults
 If "control_action" is defined, {acc, vel, cen, min, max, step, channel} are necessary for action register, below is table of defaults used if some of this values are undefined.
 ```
           | acc [m/s] | vel [m/s] | cen [m/s] |    min    |    max    |   step    | channel  

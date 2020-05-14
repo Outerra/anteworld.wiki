@@ -107,7 +107,7 @@ Bone representing shaft should have the Z axis pointing out of them. Hand will "
 
 Example:
 
-![](https://i.imgur.com/iHXZtZc.png)
+![](https://user-images.githubusercontent.com/10100912/81907365-eae30b00-95c7-11ea-8b92-44cfe111e166.png)
 
 ***
 

@@ -96,6 +96,7 @@ Example:
 
 ### lever
 Bone representing lever should have the X axis in opposite direction as lever and Z axis in direction where palm should be located (Y axis then determine where fingers will be).
+
 Note: usually lever control also defines "control_handles" property, as position where hand holds lever is different as point of rotation / translation.
 
 Example:
@@ -104,6 +105,8 @@ Example:
 
 ### shaft
 Bone representing shaft should have the Z axis pointing out of them. Hand will "grab" the X axis.
+
+Note: usually lever control also defines "control_handles" property, as position where hand holds lever is different as point of rotation / translation.
 
 Example:
 

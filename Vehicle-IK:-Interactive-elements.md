@@ -37,7 +37,7 @@ format: type;[handles]
 
 example: "lever;door_handle_out,door_handle_in"
 
-type:
+**type:**
 one of following
 ```
 button    //< pressed by an index finger
@@ -47,7 +47,7 @@ lever     //< held by whole hand
 shaft     //< held by whole hand
 ```
 
-handles <optional>:
+**handles <optional>:**
 comma separated list of bone names used as hanles for this element
 ```
 if defined: any bone defined in list can be interacted for handling current element
@@ -55,52 +55,52 @@ if not defined: current bone is used as handle
 ```
 
 ### ot_controlbone_action <string>
-format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[step count];[channel count]
+format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[steps];[channels]
 
 example: car/lights/main;5;1000;0;0;1;;
 
-action_name:
+**action_name:**
 ```
 action path from iomap definition
 ```
 
-max velocity <optional>:
+**max velocity <optional>:**
 ```
 if defined: maximum velocity of value change
 if not defined: default 1.0 is used
 ```
 
-acceleration <optional>:
+**acceleration <optional>:**
 ```
 if defined: acceleration of value change
 if not defined: default 1000.0 is used
 ```
 
-centering <optional>:
+**centering <optional>:**
 ```
 if defined: speed of value returning to 0.0
 if not defined: default 0.0 is used (do not return to center)
 ```
 
-min value <optional>:
+**min value <optional>:**
 ```
 if defined: minimum value
 if not defined: default -1.0 is used
 ```
 
-max value <optional>:
+**max value <optional>:**
 ```
 if defined: maximum value
 if not defined: default 1.0 is used
 ```
 
-step count <optional>:
+**steps <optional>:**
 ```
 if defined: value granularity, number of steps between min/max
 if not defined: default 1 is used
 ```
 
-channel count <optional>:
+**channels <optional>:**
 ```
 if defined: number of extra channels supported by the handler
 if not defined: default 0 is used
@@ -111,7 +111,7 @@ format: type;[min];[max]
 
 example: "rX;-15;15"
 
-type:
+**type:**
 one of following
 ```
 rX      //< rotation around bone's X axis
@@ -122,7 +122,7 @@ tY      //< translation in bone's Y axis
 tZ      //< translation in bone's Z axis
 ```
 
-min <optional>:
+**min <optional>:**
 amount of transformation when action value is at it's minimum
 ```
 if defined:
@@ -131,7 +131,7 @@ if defined:
 if not defined: default value by table below is used
 ```
 
-max <optional>:
+**max <optional>:**
 amount of transformation when action value is at it's maximum
 ```
 if defined:

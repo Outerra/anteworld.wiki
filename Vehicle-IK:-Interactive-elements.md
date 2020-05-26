@@ -34,6 +34,7 @@ TODO
 ## Description
 ### ot_controlbone_type <string>
 format: type;[handles]
+
 example: "lever;door_handle_out,door_handle_in"
 
 type:
@@ -55,6 +56,7 @@ if not defined: current bone is used as handle
 
 ### ot_controlbone_action <string>
 format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[step count];[channel count]
+
 example: car/lights/main;5;1000;0;0;1;;
 
 action_name:
@@ -106,6 +108,7 @@ if not defined: default 0 is used
 
 ### ot_controlbone_animation <string>
 format: type;[min];[max]
+
 example: "rX;-15;15"
 
 type:

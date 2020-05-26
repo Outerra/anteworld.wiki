@@ -3,19 +3,12 @@ Multiple properties can be configured for proper action binding, for more info a
 
 # Bone properties
 
-The control elements are defined by setting custom attributes to a bone inside your 3D editor. The parameters used by Outerra are following:
+The control elements (control bones) are defined by setting custom attributes to a bone inside your 3D editor. The parameters used by Outerra are following:
 
 ```
-"control_type" <integer>
-"control_handles" <string>  //< optional
-"control_action" <string>   //< optional
-"control_vel" <float>       //< optional
-"control_acc" <float>       //< optional
-"control_cen" <float>       //< optional
-"control_min" <float>       //< optional
-"control_max" <float>       //< optional
-"control_step" <integer>    //< optional
-"control_channel" <integer> //< optional
+"ot_controlbone_type" <string>
+"ot_controlbone_action" <string>
+"ot_controlbone_animation" <string>
 ```
 
 ***
@@ -25,7 +18,8 @@ The control elements are defined by setting custom attributes to a bone inside y
 1) Select the bone you want to edit
 2) Select object rollout
 3) Add each property you want and set its value
-TODO: link to plugin for blender
+or use blender blugin
+https://github.com/Outerra/anteworld/tree/master/blender/2.80/ot_control_bones
 ### 3DS max
 1) Select the bone you want to be defining
 2) Open: Animation -> Parameter Editor...
@@ -38,8 +32,12 @@ TODO
 ***
 
 ## Description
-### control_type <integer>
-One of the following
+### ot_controlbone_type <string>
+format: type;[handles]
+example: "lever;door_handle_out,door_handle_in"
+
+type:
+one of following
 ```
 button    //< pressed by an index finger
 slider    //< held by thumb and index
@@ -48,31 +46,100 @@ lever     //< held by whole hand
 shaft     //< held by whole hand
 ```
 
-### control_handles <string>
-Semicolon separated list of bone's names used for handling this control element.
-If is not defined, current bone is used as handle
-e.g. gear stick (handle is on top of the stick, but control bone is at it's origin)
+handles <optional>:
+comma separated list of bone names used as hanles for this element
+```
+if defined: any bone defined in list can be interacted for handling current element
+if not defined: current bone is used as handle
+```
 
-### control_action <string>
-Name of action that should be binded for this control.
+### ot_controlbone_action <string>
+format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[step count];[channel count]
+example: car/lights/main;5;1000;0;0;1;;
 
-### control_vel <float>
-Value is representing rate of change (speed) of the value.
-### control_acc <float>
-Value is representing rate of change (acceleration) of the speed.
-### control_cen <float>
-Value is representing rate of change (speed) the value is returning to zero after binded key release.
-If value is zero, no centering will happen.
-### control_min <float>
-Minimum value of the value
-### single_bone_max
-Maximum value of the value
-### single_bone_step
-Value granularity, number of steps between min and max.
+action_name:
+```
+action path from iomap definition
+```
+
+max velocity <optional>:
+```
+if defined: maximum velocity of value change
+if not defined: default 1.0 is used
+```
+
+acceleration <optional>:
+```
+if defined: acceleration of value change
+if not defined: default 1000.0 is used
+```
+
+centering <optional>:
+```
+if defined: speed of value returning to 0.0
+if not defined: default 0.0 is used (do not return to center)
+```
+
+min value <optional>:
+```
+if defined: minimum value
+if not defined: default -1.0 is used
+```
+
+max value <optional>:
+```
+if defined: maximum value
+if not defined: default 1.0 is used
+```
+
+step count <optional>:
+```
+if defined: value granularity, number of steps between min/max
+if not defined: default 1 is used
+```
+
+channel count <optional>:
+```
+if defined: number of extra channels supported by the handler
+if not defined: default 0 is used
+```
+
+### ot_controlbone_animation <string>
+format: type;[min];[max]
+example: "rX;-15;15"
+
+type:
+one of following
+```
+rX      //< rotation around bone's X axis
+rY      //< rotation around bone's Y axis
+rZ      //< rotation around bone's Z axis
+tX      //< translation in bone's X axis
+tY      //< translation in bone's Y axis
+tZ      //< translation in bone's Z axis
+```
+
+min <optional>:
+amount of transformation when action value is at it's minimum
+```
+if defined:
+        if type is rotation: value represents angle rotation in degrees
+        if type is translation: value represents movement in centimeters
+if not defined: default value by table below is used
+```
+
+max <optional>:
+amount of transformation when action value is at it's maximum
+```
+if defined:
+        if type is rotation: value represents angle rotation in degrees
+        if type is translation: value represents movement in centimeters
+if not defined: default value by table below is used
+```
 
 ***
 
-## Bone constrains by control type
+## Hand poses by control type
 ### button
 Bone representing button should have the Y axis in direction of button movement and Z axis in "up" direction (where fingernail should be oriented).
 
@@ -117,14 +184,13 @@ Example:
 ## Control animation
 
 ### Defaults
-If "control_action" is defined, {acc, vel, cen, min, max, step, channel} are necessary for action register, below is table of defaults used if some of this values are undefined.
+If "ot_controlbone_animation" is not defined, defaults by "ot_controlbone_type" are used.
 ```
-          | acc [m/s] | vel [m/s] | cen [m/s] |    min    |    max    |   step    | channel  
----------------------------------------------------------------------------------------------
-button    |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
-slider    |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
-knob      |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
-lever     |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
-shaft     |  instant  |     1     |     1     |    -1     |     1     |     3     |    0     
+          |     type      |    min    |    max    
+--------------------------------------------------
+button    |  translate Y  |      0    |     1     
+slider    |  translate X  |     -1    |     1     
+knob      |  rotate Y     |    -90    |    90     
+lever     |  rotate Z     |    -15    |    15     
+shaft     |  rotate X     |    -15    |    15     
 ```
-info: table was created as example, at time this was written defaults were not implemented so values are just placeholders

@@ -1,6 +1,6 @@
-# Short Keys
+# Shortcut Keys
 ## Various Tools
-Short Key | Description
+Shortcut | Description
 --- | ---
 `Alt+m` and `Alt+s` | Occulus Rift mode
 `Ctrl+p` | Flight path recorder

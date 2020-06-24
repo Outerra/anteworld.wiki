@@ -34,6 +34,7 @@ Texture                   | Compression  | Additional switch
 albedo                    | -bc1         |
 normal                    | -bc5 or -bc1 | -normal (-bc5 for high quality or -bc1 for smaller size, but more artifacts)
 roughness                 | -bc4         | -linear
+roughness (improved mips) | -bc4         | -linear -normal_to_roughness normalmap.png 
 opacity (alpha blending)  | -bc4         | -linear
 opacity (alpha masking)   | -bc4         | -linear -coverage 0.75 0 (enhance mip-maps) *
 reflectance               | -bc4         | -linear
@@ -55,6 +56,7 @@ nvcompress -bc4 -linear "input_path_rg.png" "output_path_rg.dds"
 nvcompress -bc4 -linear "input_path_f0.png" "output_path_f0.dds"
 nvcompress -bc4 -linear "input_path_op.png" "output_path_op.dds"
 nvcompress -bc4 -linear -coverage 0.75 0 "input_path_op.png" "output_path_op.dds"
+nvcompress -normal_to_roughness Pinus_strobus_nn.png -bc4 -linear "Pinus_strobus_rg.png" "output_rg.dds"
 ```
 
 --`nvcompress.exe` depends on `nvtt.dll`. Beware: if the .dll is missing the .exe fails without any message!

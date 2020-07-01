@@ -14,4 +14,4 @@ Welcome to the Anteworld wiki!
 * [Materials](https://github.com/Outerra/anteworld/wiki/Materials)
 * [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance%20Painter)
 ## Misc
-* [Short Keys](https://github.com/Outerra/anteworld/wiki/Short%20Keys)
+* [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)

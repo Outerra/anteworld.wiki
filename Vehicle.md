@@ -13,7 +13,7 @@ The vehicle interface defines the following methods and events:
 
 | type | name | parameters | description |
 | --- | --- | --- | --- |
-| **event** | init_chassis | string //params// - extra parameters from objdef file [[br]] returns [[vehicle_params]] structure | invoked once to define the vehicle chassis for all instances[[br]]used to define wheels and other chassis parameters[[br]]note: optional parameters come from objdef's "parameters" field, wrapped in extra {} |
+| **event** | init_chassis | string //params// - extra parameters from objdef file <br/> returns [[vehicle_params]] structure | invoked once to define the vehicle chassis for all instances[[br]]used to define wheels and other chassis parameters[[br]]note: optional parameters come from objdef's "parameters" field, wrapped in extra {} |
 | **event** | init_vehicle | | invoked when a new instance of the vehicle is created |
 | **event** | engine | bool //start// - true for engine starting, false when stopping | invoked when the engine is started or stopped |
 | **event** | update_frame | //dt// - delta time from previous frame[[br]] //engine// - engine power (-1 .. 1), gas pedal state[[br]] //brake// - brake pedal (0..1)[[br]] //steering// - steering state (-1..1) | invoked each frame to handle the internal state of the object |

@@ -18,12 +18,12 @@ The vehicle interface defines the following methods and events:
 | **event** | engine | bool *start* - true for engine starting, false when stopping | invoked when the engine is started or stopped |
 | **event** | update_frame | *dt* - delta time from previous frame <br/> *engine* - engine power (-1 .. 1), gas pedal state <br/> *brake* - brake pedal (0..1) <br/> *steering* - steering state (-1..1) | invoked each frame to handle the internal state of the object |
 | **event** | switch_seat | int *seat* - seat id to switch to | handle seat and camera switching <br/> should return false if given seat/camera id is not present |
-| method | get_geomob | *id* - id of geometry object (default 0) | returns a [[geomob|geometry object]] that can be used to animate the model joints according to the current state |
-| method | sound | | returns the corresponding [[sndgrp|sound interface]] object |
-| method | set_fps_camera_pos | float3 *pos* - position of the camera <br/> uint *joint_id* - optional joint id to attach to | set the position of the first person camera in [[modelspace|model space]] |
+| method | get_geomob | *id* - id of geometry object (default 0) | returns a [[geometry object]] that can be used to animate the model joints according to the current state |
+| method | sound | | returns the corresponding [[sound interface]] object |
+| method | set_fps_camera_pos | float3 *pos* - position of the camera <br/> uint *joint_id* - optional joint id to attach to | set the position of the first person camera in [[model space]] |
 | method | get_camera_mode | | returns current camera mode: -1 not bound, 0 FPS, 1 TPS, 2 TPS follow |
 | method | log | *text* - text for console window | print text message to outerra console <br/> recognizes error: and warning: prefixes |
-| method | add_wheel | string *wheel_pivot* - name of the wheel model joint to bind to <br/> *wheel* - [[wheel / wheel structure]] defining parameters of wheel, tire and suspension <br/> returns wheel id (incremental from 0) | adds wheel with suspension moving along the z-axis (up/down) <br/> note: can be called only from init_chassis |
+| method | add_wheel | string *wheel_pivot* - name of the wheel model joint to bind to <br/> *wheel* - [[wheel structure]] defining parameters of wheel, tire and suspension <br/> returns wheel id (incremental from 0) | adds wheel with suspension moving along the z-axis (up/down) <br/> note: can be called only from init_chassis |
 | method | add_wheel_swing | string *axle_pivot* - name of the fixed axle model joint to bind to <br/> string *wheel_pivot* - name of the wheel model joint to bind to <br/> *wheel* - [[wheel / wheel structure]] defining parameters of wheel, tire and suspension <br/> returns wheel id (incremental from 0) | adds wheel on half-axle suspension moving around the y-axis (i.e Tatra suspension) <br/> note: can be called only from init_chassis |
 | method | load_sound | string *filename* - audio file name (relative to package dir) | preload sound sample <br/> note: can be called only from init_chassis |
 | method | add_sound_emitter | string *joint* - joint (bone) name in model | create sound emitter that will be used by the vehicle <br/> note: can be called only from init_chassis |

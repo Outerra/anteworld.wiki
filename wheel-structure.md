@@ -12,7 +12,8 @@
 | slip | tire friction slip coefficient |
 | roll_influence | roll stabilization coefficient |
 | rotation | rotation direction for animation (default 1) |
-','',0),('wheel',2,1351540232446135,'cameni','92.52.4.64','# wheel structure 
+
+----
 
 | property | description |
 | --- | --- |
@@ -28,7 +29,6 @@
 | rotation | rotation direction for animation (default 1) |
 
 ----
-see [[vehicle]]','',0),('wheel',3,1351953595748209,'cameni','92.52.4.64','# wheel structure 
 
 | property | description |
 | --- | --- |
@@ -44,7 +44,6 @@ see [[vehicle]]','',0),('wheel',3,1351953595748209,'cameni','92.52.4.64','# whee
 | rotation | rotation direction for animation (default 1) |
 
 ----
-see [[vehicle]]','',0),('wheel',4,1367210255980058,'cameni','92.52.5.72','# wheel structure 
 
 | property | description |
 | --- | --- |

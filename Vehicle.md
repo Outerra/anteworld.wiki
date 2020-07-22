@@ -1,4 +1,4 @@
-== Vehicle ==
+## Vehicle
 
 Vehicle interface is used to define physics parameters and behavior for ground vehicles.
 

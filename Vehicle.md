@@ -11,7 +11,7 @@ For each frame, **update_frame** event is called. Inputs and model animation is 
 
 The vehicle interface defines the following methods and events:
 
-|= type =|= name =|= parameters =|= description =|
+| type | name | parameters | description |
 | --- | --- | --- | --- |
 | **event** | init_chassis | string //params// - extra parameters from objdef file [[br]] returns [[vehicle_params]] structure | invoked once to define the vehicle chassis for all instances[[br]]used to define wheels and other chassis parameters[[br]]note: optional parameters come from objdef's "parameters" field, wrapped in extra {} |
 | **event** | init_vehicle | | invoked when a new instance of the vehicle is created |

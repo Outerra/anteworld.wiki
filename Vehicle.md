@@ -1,4 +1,4 @@
-# Vehicle
+# Vehicle ==
 
 Vehicle interface is used to define physics parameters and behavior for ground vehicles.
 
@@ -7,11 +7,11 @@ When the vehicle is created for the first time, the engine invokes the **init_ch
 For each frame, **update_frame** event is called. Inputs and model animation is supposed to be handled here. In current version engine provides three input values - gas pedal state, brake pedal state, and steering value. These values are provided in normalized ranges, and the script is expected to produce the physical values for engine force, braking force and steering angle for each wheel.
 
 
-## Vehicle interface (vehicle)
+## Vehicle interface (vehicle) ##
 
 The vehicle interface defines the following methods and events:
 
-|= type =|= name =|= parameters =|= description =|
+| type | name | parameters | description |
 | --- | --- | --- | --- |
 | **event** | init_chassis | string //params// - extra parameters from objdef file [[br]] returns [[vehicle_params]] structure | invoked once to define the vehicle chassis for all instances[[br]]used to define wheels and other chassis parameters[[br]]note: optional parameters come from objdef's "parameters" field, wrapped in extra {} |
 | **event** | init_vehicle | | invoked when a new instance of the vehicle is created |

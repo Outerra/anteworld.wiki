@@ -9,3 +9,6 @@
 | float | intensity | light intensity |
 | float | range | effective light range |
 | float | fadeout | time to fade after turning off |
+
+If either intensity or range are specified alone, the other one is computed automatically. If neither one is specified, the intensity is taken from the color value, otherwise the colors are normalized.
+If both intensity and range are specified, the light can have shorter range to avoid leaking outside of cockpits etc.

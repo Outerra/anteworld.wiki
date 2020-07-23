@@ -6,11 +6,12 @@
 | width | tire width [m] |
 | suspension_max | max.movement up from default position [m] |
 | suspension_min | max.movement down from default position [m] |
-| suspension_stiffness | suspension stiffness coefficient |
-| damping_compression | damping coefficient for suspension compression |
-| damping_relaxation | damping coefficient for suspension relaxation |
-| slip | tire friction slip coefficient |
-| roll_influence | roll stabilization coefficient |
+| suspension_stiffness | suspension stiffness coefficient <br/>  default: 5 |
+| damping_compression | damping coefficient for suspension compression <br/>  default: 0.06 |
+| damping_relaxation | damping coefficient for suspension relaxation <br/>  default: 0.04 |
+| slip | tire friction slip coefficient <br/>  default: 0.5, higher values grip better |
+| slip_lateral_coef | proportion of the slip used for sideways direction <br/>  default: 0.5, 50% of slip |
+| roll_influence | roll stabilization coefficient (ignore, will probably go away) |
 | rotation | rotation direction for animation (default 1) |
 
 ----

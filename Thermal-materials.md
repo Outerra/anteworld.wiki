@@ -19,7 +19,7 @@ Setting internal temperatures from console:
 ```
 .current c
 g = c.get_geomob(0)
-g.set_internal_temperatures(0, 32)
+g.set_internal_temperature(0, 32)
 ```
 4. channel 0 (red) has been set to 32 degrees
 5. you can exit vehicle now

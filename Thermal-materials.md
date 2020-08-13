@@ -43,7 +43,8 @@ runtime (API in framebuffer::set_thermal_params)
 * ```sensor_temperature_black``` - temperature map to black (ignored if autogain is enabled)
 * ```sensor_temperature_white``` - temperature map to white (ignored if autogain is enabled)
 * ```air_temperature``` - ambient temperature of environment
-* ```water_temperature```  
+* ```water_temperature```
+* ```air_temperature_daytime_coef``` - intraday difference in air temperature, `current_air_temperature = air_temperature + air_temperature_daytime_coef * dot(sun_dir, up)`, default value is 5.0 
 
 runtime (API in framebuffer::set_ir_params)
 
@@ -60,8 +61,8 @@ Example how to set thermal params from console:
 ```
 .bind f fb
 f.enable_thermal_autogain(false)
-f.set_thermal_params(10, 60, 10, 5) <- this is white-hot
-f.set_thermal_params(60, 10, 10, 5) <- this is black-hot
+f.set_thermal_params(10, 60, 10, 5, 5) <- this is white-hot
+f.set_thermal_params(60, 10, 10, 5, 5) <- this is black-hot
 ```
 
 ### Scientific mode

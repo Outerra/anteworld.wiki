@@ -9,10 +9,10 @@
 "no_light" : false,                              // If false lights are not computed for this material
 "emissive" : false,                              // True means that the material will be emissive if tex_emissive and emissive_color are configured properly
 "emissive_color" : "1.0,1.0,1.0,0.0",            // Emissive multiplier (in linear space or uchar (255, 255, 255, 255))
-"sun_lag" : 0.0,                                 [[Thermal materials]]
-"max_temperature_black" : 40,                    // See [Thermal materials](https://github.com/Outerra/anteworld/wiki/Thermal-materials)
-"max_temperature_white" : 20,                    // See [Thermal materials](https://github.com/Outerra/anteworld/wiki/Thermal-materials)
-"thermal" : "",                                  // See [Thermal materials](https://github.com/Outerra/anteworld/wiki/Thermal-materials)
+"sun_lag" : 0.0,                                 // *1
+"max_temperature_black" : 40,                    // *1
+"max_temperature_white" : 20,                    // *1
+"thermal" : "",                                  // *1
 "tex_albedo" : "example_tex_albedo.dds",         // Albedo texture must be DXT1 format
 "tex_normal" : "example_tex_normal.dds",         // Normal texture must be DXT5/3dc2/ATI2 format
 "tex_roughness" : "example_tex_roughness.dds",   // Roughness texture (usually negative specular map) must be in BC4/ATI1 format

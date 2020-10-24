@@ -21,6 +21,7 @@
 "tex_environment" : "",                          // Local environment map (not used yet) must be in DXT1 format
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the material. DXT1 format.
 ```
+*1 See [[Thermal materials]]
 
 --Outerra uses neither `metal-rough` nor `spec-gloss` PBR workflow.
 

@@ -8,6 +8,7 @@ Welcome to the Anteworld wiki!
 * [Importer](https://github.com/Outerra/anteworld/wiki/Importer)
 ## Materials
 * [Materials](https://github.com/Outerra/anteworld/wiki/Materials)
+* [Thermal materials] (https://github.com/Outerra/anteworld/wiki/Thermal-materials)
 * [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance%20Painter)
 ## Vehicles
 * [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle)

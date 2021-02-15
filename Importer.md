@@ -4,6 +4,15 @@
 ## Level of detail (LOD)
 Rendering geometry is created from all meshes that are in imported file. By default, all meshes are imported as LOD0. To change LOD in which mesh should be rendered, substrings must be used. By default, strings LOD0, ..., LOD5 are used (can be changed during import in "Package Properties"). _Good practise could be usage of default names as prefixes followed by undescore._
 
+To control LOD switching there are two parameters in objdef: lod_curve and lod_curve1, with default values 850 and 300, respectively.
+These values approximately tell the radius or half-size of the object on the screen (in pixels) for LOD0 or LOD1 level rendering.
+In other words, lod_curve1 is the screen size you want the object to be when switching to LOD1. lod_curve corresponds to the screen size of the object for which it was created, where it looks best; any bigger than that (camera closer) and geometry and textures are stretching.
+
+Other levels are derived from these two numbers. The screen size for k-th LOD level is computed as:
+    lod_curve1^k^ / lod_curve^k-1^
+
+This is useful when you want to know what screen size the other LODs should be designed for.
+
 ## Collision shapes
 Collision shapes are used for collision detection in Outerra engine. Collision shapes have to be standalone meshes attached to the central bone hierarchy. Only the FBX Importer (Ctrl+F7) supports importing collision shapes. 
 

@@ -54,13 +54,13 @@ The compression determines which channels are stored and their resolution. Detai
 
 Example usage (albedo, normal, roughness, reflectance, opacity (alpha blending), opacity (alpha masked):
 ```
-nvcompress -bc1 "input_path_al.png" "output_path_al.dds"
-nvcompress -bc5 -normal "input_path_nn.png" "output_path_nn.dds"
-nvcompress -bc4 -linear "input_path_rg.png" "output_path_rg.dds"
-nvcompress -bc4 -linear "input_path_f0.png" "output_path_f0.dds"
-nvcompress -bc4 -linear "input_path_op.png" "output_path_op.dds"
-nvcompress -bc4 -linear -coverage 0.75 0 "input_path_op.png" "output_path_op.dds"
-nvcompress -normal_to_roughness Pinus_strobus_nn.png -bc4 -linear "Pinus_strobus_rg.png" "output_rg.dds"
+C:\Outerra\bin\bin\nvcompress.exe   -bc1 "input_al.png" "output_al.dds"
+C:\Outerra\bin\bin\nvcompress.exe   -bc5 -normal "input_nn.png" "output_nn.dds"
+C:\Outerra\bin\bin\nvcompress.exe   -bc4 -linear "input_rg.png" "output_rg.dds"
+C:\Outerra\bin\bin\nvcompress.exe   -bc4 -linear "input_f0.png" "output_f0.dds"
+C:\Outerra\bin\bin\nvcompress.exe   -bc4 -linear "input_op.png" "output_op.dds"
+C:\Outerra\bin\bin\nvcompress.exe   -bc4 -linear -coverage 0.75 0 "input_path_op.png" "output_path_op.dds"
+
 ```
 
 --`nvcompress.exe` depends on `nvtt.dll`. Beware: if the .dll is missing the .exe fails without any message!

@@ -17,6 +17,7 @@ The vehicle interface defines the following methods and events:
 | **event** | init_vehicle | | invoked when a new instance of the vehicle is created |
 | **event** | engine | bool *start* - true for engine starting, false when stopping | invoked when the engine is started or stopped |
 | **event** | update_frame | *dt* - delta time from previous frame <br/> *engine* - engine power (-1 .. 1), gas pedal state <br/> *brake* - brake pedal (0..1) <br/> *steering* - steering state (-1..1) | invoked each frame to handle the internal state of the object |
+| **event** | render_displays | *dt* - delta time from previous frame | invoked each frame to draw all displays |
 | **event** | switch_seat | int *seat* - seat id to switch to | handle seat and camera switching <br/> should return false if given seat/camera id is not present |
 | method | get_geomob | *id* - id of geometry object (default 0) | returns a [[geomob|geometry object]] that can be used to animate the model joints according to the current state |
 | method | sound | | returns the corresponding [[sndgrp|sound interface]] object |

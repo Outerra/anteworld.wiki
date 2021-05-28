@@ -34,7 +34,7 @@ var display_mesh_height = 0.15;
 _display_width = Math.ceil(display_mesh_width * DPI * dpi2dpm);
 _display_height = Math.ceil(display_mesh_height * DPI * dpi2dpm);
 
-var displays_names = geo.get_displays_names();
+var displays_names = this.get_displays_names();
 _display_id = this.add_display(_display_width, _display_height, displays_names[0]);
 ```
 

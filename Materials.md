@@ -20,6 +20,7 @@
 "tex_reflectance" : "",                          // F0 reflection map must be in BC4/ATI1 format
 "tex_environment" : "",                          // Local environment map (not used yet) must be in DXT1 format
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the material. DXT1 format.
+"tex_ambient_occlusion" : ""                     // Ambient occlusion texture must be in BC4/ATI1 format. 
 ```
 *1 See [[Thermal materials]]
 
@@ -43,6 +44,7 @@ opacity (alpha blending)  | -bc4         | -linear
 opacity (alpha masking)   | -bc4         | -linear -coverage 0.75 0 (enhance mip-maps) *
 reflectance               | -bc4         | -linear
 emissive                  | -bc1         | 
+ambient occlusion         | -bc4         | -linear 
 
 *The source texture needs to be grayscale, NOT RGB, for the coverage to be applied properly
 
@@ -72,14 +74,15 @@ C:\Outerra\bin\bin\nvcompress.exe   -bc4 -linear -coverage 0.75 0 "input_path_op
 ## Default textures
 If texture is not defined it is replaced by a small texture with following default values:
 
-Texture     | Default value
----         | ---
-albedo      | 255,255,255
-normal      | 127,127
-roughness   | 255
-opacity     | 255
-reflectance | 255
-emissive    | 255
+Texture           | Default value
+---               | ---
+albedo            | 255,255,255
+normal            | 127,127
+roughness         | 255
+opacity           | 255
+reflectance       | 255
+emissive          | 255
+ambient occlusion | 255
 
 ## sRGB <-> linear conversion
 

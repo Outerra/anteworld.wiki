@@ -21,6 +21,8 @@
 "tex_environment" : "",                          // Local environment map (not used yet) must be in DXT1 format
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the material. DXT1 format.
 "tex_ambient_occlusion" : ""                     // Ambient occlusion texture must be in BC4/ATI1 format. 
+"tex_ambient_occlusion_secondary" : ""           // Optional secondary ambient occlusion texture mapped on second UV channel.  
+
 ```
 *1 See [[Thermal materials]]
 

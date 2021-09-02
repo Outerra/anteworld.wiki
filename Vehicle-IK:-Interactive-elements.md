@@ -18,7 +18,7 @@ The control elements (control bones) are defined by setting custom attributes to
 1) Select the bone you want to edit
 2) Select object rollout
 3) Add each property you want and set its value
-or use blender blugin
+or use blender plugin
 https://github.com/Outerra/anteworld/tree/master/blender/2.80/ot_control_bones
 ### 3DS max
 1) Select the bone you want to be defining
@@ -48,7 +48,7 @@ shaft     //< held by whole hand
 ```
 
 **handles <optional>:**
-comma separated list of bone names used as hanles for this element
+comma separated list of bone names used as handles for this element
 ```
 if defined: any bone defined in list can be interacted for handling current element
 if not defined: current bone is used as handle

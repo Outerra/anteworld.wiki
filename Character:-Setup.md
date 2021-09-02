@@ -20,36 +20,36 @@ This file needs to be next to the package. It specifies locomotion movement valu
 
 ```
 {
-	"steering" :
-	{
-		"enable_cam_rotation" 	: true,
-		"center_speed"			: 1.0
-	},
-	
-	"animation" :
-	{
-		"graph_file"			: "anim_graph/swat.graph",
-		"use_root_motion" 		: true
-	},
+    "steering" :
+    {
+        "enable_cam_rotation" : true,  // is enabled for player to rotate camera when in vehicle
+        "center_speed"        : 1.0
+    },
 
-	//move
-	"move_acc" 				: 10.0,
+    "animation" :
+    {
+        "graph_file"          : "anim_graph/swat.graph",
+        "use_root_motion"     : true
+    },
 
-	"walk_speed" 			: 1.56412356,
-	"walk_back_speed" 		: 1.16515046,
-	"walk_strafe_speed" 	: 1.47070580,
+    //move
+    "move_acc"                : 10.0,
 
-	"run_speed" 			: 4.40730030,
-	"run_back_speed" 		: 2.88687699,
-	"run_strafe_speed" 		: 4.33515774,
+    "walk_speed"              : 1.56412356,
+    "walk_back_speed"         : 1.16515046,
+    "walk_strafe_speed"       : 1.47070580,
 
-	//rotate
-	"rot_acc" 				: 10.0,
-	"rot_speed" 			: 8.0,
+    "run_speed"               : 4.40730030,
+    "run_back_speed"          : 2.88687699,
+    "run_strafe_speed"        : 4.33515774,
 
-	//jump
-	"jump_speed" 			: 3.5,
-	"max_jumps" 			: 1
+    //rotate
+    "rot_acc"                 : 10.0,
+    "rot_speed"               : 8.0,
+
+    //jump
+    "jump_speed"              : 3.5,
+    "max_jumps"               : 1
 }
 ```
 

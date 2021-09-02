@@ -15,5 +15,8 @@ Welcome to the Anteworld wiki!
 * [Vehicle Parameters](https://github.com/Outerra/anteworld/wiki/Vehicle%20Parameters)
 * [Vehicle IK](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
 * [Displays](https://github.com/Outerra/anteworld/wiki/Displays)
+## Character
+* [Basic setup](https://github.com/Outerra/anteworld/wiki/Character:-Setup)
+* [Vehicle Interactive elements setup (Vehicle IK)](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Interactive-elements)
 ## Misc
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)

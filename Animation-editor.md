@@ -23,10 +23,17 @@ Used for simple animation playing, more then one animation can be defined, anima
   * Weight - used for weighting probabilities of animation picking 
 
 ### State Machine Node
-* Blend length - Duration of blending when switching from one state to another without transition
-* Transitions
+Regular state machine with one improvement. If children node is marked as selectable, it can be entered from any other node. This mechanism lighten transition definitions, that usually ends up as from every node to every node.
+* Blend length - Duration of blending when switching from one node to another without transition
+
+Every child node also defines these properties:
 * Condition - Expression
-* Selectable
+* Selectable - if true, node can be entered from every node.
+* List of transitions - these are primary used when exiting node
+  * Blend length - Duration of blending when switching to another node
+  * To - Node to transit to
+  * Condition - To transition be used, this expression must be true
+  * Exit time - Relative time at witch transition can be used
 
 ### Blend 1D Node
 Blending closest 2

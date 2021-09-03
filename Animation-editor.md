@@ -19,8 +19,8 @@ Used for simple animation playing, more then one animation can be defined, anima
 * Time multiplier - used for speed up or slow down animation
 * Loop - if true, animation will be played in loop
 * List of animations
-* * Animation - name of slot used
-* * Weight - used for weighting probabilities of animation picking 
+  * Animation - name of slot used
+  * Weight - used for weighting probabilities of animation picking 
 
 ### State Machine Node
 * Blend length - Duration of blending when switching from one state to another without transition

@@ -9,15 +9,24 @@ In this view, nodes can be added or removed, they can be connected via transitio
 
 ## Node
 This view shows properties of selected node for edit. Multiple node types are supported, list and detail about their functionality is listed below.
-Name, Condition, Selectable
+
+Every node has following properties:
+* Name - name of node used in the Hierarchy view and in transition definitions
 Events, Entry events, Exit events
 
 ### Simple Node
-Time multiplier, Loop, Animations with weight
+Used for simple animation playing, more then one animation can be defined, animation to play will be picked by weighted random.
+* Time multiplier - used for speed up or slow down animation
+* Loop - if true, animation will be played in loop
+* List of animations
+* * Animation - name of slot used
+* * Weight - used for weighting probabilities of animation picking 
 
 ### State Machine Node
-Blend length
-Transitions
+* Blend length - Duration of blending when switching from one state to another without transition
+* Transitions
+* Condition - Expression
+* Selectable
 
 ### Blend 1D Node
 Blending closest 2

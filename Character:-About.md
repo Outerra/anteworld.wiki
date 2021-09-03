@@ -11,7 +11,7 @@ This part is primary responsible for gluing all other parts together. It initial
 
 ## 2. Animation Graph
 [Info about graphs here](https://github.com/Outerra/anteworld/wiki/Animation-editor#animation-graph)
-
+Graph combines main 4 layers. Locomotion, aiming, left hand pose and right hand pose. Locomotion is responsible for on feet movement and siting poses in vehicle. Aiming is addition on top of first layer and modifies top part of body for weapon aiming. Hand pose layers modify only hands, and is used for interactive vehicle control poses (hand poses for buttons, levers, steering, ...) also with arm IK.
 
 ## 3. Character Controller
 

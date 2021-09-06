@@ -3,8 +3,9 @@ Animation editor is part of the Outerra editing tools. It is possible to create 
 ### Animation graph
 Graph is kind of state machine that is playing and blending animations. Main source of state changes are animation inputs that are fed from outside. Outputs from graph are animation events, that can be used to update code states or play some effects.
 ### Expression
-Animation graph supports simple expression evaluator for node conditions. Supported operations and built-in functions:
-TODO
+Animation graph supports simple expression evaluator for node conditions.
+Operators: <> = * + / <= < >= > and or not
+Build-in functions: sin(value), cos(value), eq(value1, value2, epsilon)
 
 # Editor views
 ## Hierarchy
@@ -82,7 +83,7 @@ Named fields that are referenced in nodes. Animations are never directly referen
 In this section animation files are managed. Every animation used by graph must use slot, so animation system knows what animation file to use when some slot comes to play and also every animation must define what set it is part of. Sets are mechanism to easily change every animation for graph without defining whole new copy of graph. It can be used for example for characters, one graph created, and on slot 0 are male animations and on slot 1 are female animations. Default active animation set is 0.
 
 ## Inputs
-Management of input values used in Conditions or in Nodes as parameters. This is only mechanism how to manipulate with state of animation instance from outside. Programmer can access these values and set as they like.
+Management of input values used in Conditions or in Nodes as parameters. This is only mechanism how to manipulate with state of animation instance from outside. Programmer can access these values and set as they like. Supported types are: float, bool and int.
 
 ## Constants
 Constants are used in Conditions for better readability.

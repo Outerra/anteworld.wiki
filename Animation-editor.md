@@ -7,7 +7,7 @@ Animation graph supports simple expression evaluator for node conditions.
 
 Operators: <> = * + / <= < >= > and or not
 
-Build-in functions: sin(value), cos(value), eq(value1, value2, epsilon)
+Functions: sin(value), cos(value), eq(value1, value2, epsilon)
 
 # Editor views
 ## Hierarchy

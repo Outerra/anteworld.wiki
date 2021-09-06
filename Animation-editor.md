@@ -4,7 +4,9 @@ Animation editor is part of the Outerra editing tools. It is possible to create 
 Graph is kind of state machine that is playing and blending animations. Main source of state changes are animation inputs that are fed from outside. Outputs from graph are animation events, that can be used to update code states or play some effects.
 ### Expression
 Animation graph supports simple expression evaluator for node conditions.
+
 Operators: <> = * + / <= < >= > and or not
+
 Build-in functions: sin(value), cos(value), eq(value1, value2, epsilon)
 
 # Editor views

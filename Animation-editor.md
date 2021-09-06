@@ -2,6 +2,9 @@ Animation editor is part of the Outerra editing tools. It is possible to create 
 
 ### Animation graph
 Graph is kind of state machine that is playing and blending animations. Main source of state changes are animation inputs that are fed from outside. Outputs from graph are animation events, that can be used to update code states or play some effects.
+### Expression
+Animation graph supports simple expression evaluator for node conditions. Supported operations and built-in functions:
+TODO
 
 # Editor views
 ## Hierarchy
@@ -11,41 +14,53 @@ In this view, nodes can be added or removed, they can be connected via transitio
 This view shows properties of selected node for edit. Multiple node types are supported, list and detail about their functionality is listed below.
 
 Every node has following properties:
-* Name - name of node used in the Hierarchy view and in transition definitions
+* Name - Text representation of node used in the Hierarchy view and in transition definitions
 Events, Entry events, Exit events
 
 ### Simple Node
 Used for simple animation playing, more then one animation can be defined, animation to play will be picked by weighted random.
 * Time multiplier - used for speed up or slow down animation
-* Loop - if true, animation will be played in loop
+* Loop - If true, animation will be played in loop
 * List of animations
-  * Animation - name of slot used
-  * Weight - used for weighting probabilities of animation picking 
+  * Animation - Name of slot used
+  * Weight - Used for weighting probabilities of animation picking 
 
 ### State Machine Node
 Regular state machine with one improvement. If children node is marked as selectable, it can be entered from any other node. This mechanism lighten transition definitions, that usually ends up as from every node to every node.
 * Blend length - Duration of blending when switching from one node to another without transition
 
 Every child node also defines these properties:
-* Condition - Expression
-* Selectable - if true, node can be entered from every node.
-* List of transitions - these are primary used when exiting node
+* Condition - Expression, that must be true to node to be selected
+* Selectable - If true, node can be entered from every node.
+* List of transitions - These are primary used when exiting node
   * Blend length - Duration of blending when switching to another node
   * To - Node to transit to
   * Condition - To transition be used, this expression must be true
   * Exit time - Relative time at witch transition can be used
 
 ### Blend 1D Node
-Blending closest 2
-Input, Animations with value
+Every animation in list specifies value at which should be played, defined float input controls which 2 animations are playing and blended together. Useful for movement (forward, idle, backward) or aiming (45°, 0°, -45°)
+* Input - animation input of type float
+* List of animations
+  * Value - Value on input axis
+  * Animation - Name of slot used
 
 ### Blend 2D Node
-Blending closest 3
-X Input1, Y Input, Animations with x value and y value
+Every animation in list specifies two values at which should be played, defined two float inputs control which 3 animations are playing and blended together. Useful for movement (2D planar movement)
+* X Input - animation input of type float (x axis)
+* Y Input - animation input of type float (y axis)
+* List of animations
+  * X Value - Value on x input axis
+  * Y Value - Value on y input axis
+  * Animation - Name of slot used
 
 ### Direct Blend Node
-Blending all
-Animations with input and min, max input value limitation
+Blending all animations at the same time. Every animation is weighted from 0 to 1. Useful for morph targets or additive animations.
+* List of animations
+  * Input - Animation input of type float
+  * Min - Minimum value of input (zero weight of this animation)
+  * Max - Maximum value of input (full weight of this animation)
+  * Animation - Name of slot used
 
 ### Layers Node
 Layer

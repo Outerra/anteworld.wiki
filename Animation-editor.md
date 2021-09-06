@@ -63,18 +63,32 @@ Blending all animations at the same time. Every animation is weighted from 0 to 
   * Animation - Name of slot used
 
 ### Layers Node
-Layer
-Mask
+Child nodes (layers) of this node are played in order and later ones override prior changes. With using of mask, this node is useful for animating selective group of bones differently on top of generic animation (for example full body walk with bone masked animation of hands on top)
+Every child node also defines these properties:
+* Mask - Name of mask used, or none
 
 ### Null Node
-Do nothing
+Useful for state that do nothing (for example, default state of layer)
 
 ### Input Node
-Animation with input
+Animation time parameter is controlled by input. Useful when user wants to animate programmatically.
+* Input - Animation input of type float
+* Animation - Name of slot used
 
 ## Slots
+Named fields that are referenced in nodes. Animations are never directly referenced in node properties but slot indirection is used, more info in section [Animations](https://github.com/Outerra/anteworld/wiki/Animation-editor#animations)
+
 ## Animations
+In this section animation files are managed. Every animation used by graph must use slot, so animation system knows what animation file to use when some slot comes to play and also every animation must define what set it is part of. Sets are mechanism to easily change every animation for graph without defining whole new copy of graph. It can be used for example for characters, one graph created, and on slot 0 are male animations and on slot 1 are female animations. Default active animation set is 0.
+
 ## Inputs
+Management of input values used in Conditions or in Nodes as parameters. This is only mechanism how to manipulate with state of animation instance from outside. Programmer can access these values and set as they like.
+
 ## Constants
+Constants are used in Conditions for better readability.
+
 ## Layers
+Layer masks are lists of bones, that can be used in Layer for masking which bones will be affected by resulting layer animation pose.
+
 ## IK
+In this place inverse kinematics chains can be defined. Up to 8 chains can be created each with maximum of 16 bones. These chains can then be programmatically controlled by two parameters. First parameter is desired target position of leaf bone, and second is weight of solution to existing animation pose.

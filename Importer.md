@@ -7,14 +7,14 @@ Rendering geometry is created from all meshes that are in the imported file. By 
 To control LOD switching there are two parameters in objdef file for the model: lod_size01 and lod_size12.
 These values approximately tell the size (diameter of the bounding sphere) of the object on the screen in pixels for switch between LOD 0 and 1, or LOD 1 and 2 respectively.
 
-Other detail level switch points are derived from these two numbers. The screen size for k/k+1-th LOD switch is computed as:
+Other detail level switch points are derived from these two numbers. The screen size for k→k+1-th LOD switch is computed as:
 
-  lod_size<sub>k k+1</sub> = lod_size<sub>12</sub><sup>k</sup> / lod_size<sub>01</sub><sup>k-1</sup>
+  lod_size<sub>k→k+1</sub> = [lod_size12]<sup>k</sup> / [lod_size01]<sup>k-1</sup>
 
-So for example with lod_size<sub>01</sub> = 550 and lod_size<sub>12</sub> = 260, switch to LOD 3 would happen at
+So for example with `lod_size01 = 550` and `lod_size12 = 260`, switch from LOD2 to LOD3 would happen at
 
-  lod_size<sub>23</sub> = 260<sup>2</sup> / 550             ≅ 123 px<br>
-  lod_size<sub>34</sub> = 260<sup>3</sup> / 550<sup>2</sup> ≅ 58 px
+  lod_size<sub>2→3</sub> = 260<sup>2</sup> / 550             ≅ 123 px<br>
+  lod_size<sub>3→4</sub> = 260<sup>3</sup> / 550<sup>2</sup> ≅  58 px
 
 This is useful when you want to know what screen size the other LODs should be designed for.
 

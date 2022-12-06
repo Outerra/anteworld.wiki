@@ -2,19 +2,19 @@
 
 
 ## Level of detail (LOD)
-Rendering geometry is created from all meshes that are in the imported file. By default, all meshes are imported into LOD0. To change the LOD, a LOD string must appear somewhere in the name. By default, LOD0 .. LOD5 are used (can be changed during import in "Package Properties"). _Good practice is using LOD# prefix followed by an underscore._
+Rendering geometry is created from all meshes that are in the imported file. By default, all meshes are imported into LOD0. To change the LOD, a LOD string must appear somewhere in the name. By default, LOD0 .. LOD5 are used (can be changed during import in "Package Properties"). _Good practice is using LOD#_ as a prefix for the mesh name._
 
 To control LOD switching there are two parameters in objdef file for the model: lod_size01 and lod_size12.
 These values approximately tell the size (diameter of the bounding sphere) of the object on the screen in pixels for switch between LOD 0 and 1, or LOD 1 and 2 respectively.
 
 Other detail level switch points are derived from these two numbers. The screen size for k/k+1-th LOD switch is computed as:
 
-  L<sub>k k+1</sub> = lod_size<sub>12</sub><sup>k</sup> / lod_size<sub>01</sub><sup>k-1</sup>
+  lod_size<sub>k k+1</sub> = lod_size<sub>12</sub><sup>k</sup> / lod_size<sub>01</sub><sup>k-1</sup>
 
-So for example with lod_size01 = 550 and lod_size12 = 260, switch to LOD 3 would happen at
+So for example with lod_size<sub>01</sub> = 550 and lod_size<sub>12</sub> = 260, switch to LOD 3 would happen at
 
-  lod_size<sub>23</sub> = 260<sup>2</sup> / 550             ≅ 123<br>
-  lod_size<sub>34</sub> = 260<sup>3</sup> / 550<sup>2</sup> ≅ 58
+  lod_size<sub>23</sub> = 260<sup>2</sup> / 550             ≅ 123 px<br>
+  lod_size<sub>34</sub> = 260<sup>3</sup> / 550<sup>2</sup> ≅ 58 px
 
 This is useful when you want to know what screen size the other LODs should be designed for.
 

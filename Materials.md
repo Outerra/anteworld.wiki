@@ -4,7 +4,7 @@
 "shader" : "alpha_masked",                       // Add this line to use alpha masked geometry (single-sided faces).
                                                     Pixels below 0.75 are discarded
 "color" : "1.0,1.0,1.0,1.0",                     // Albedo multiplier (in linear space not sRGB)
-"f0" : "0.04",                                   // F0 reflection coefficient for fresnel equation, range 0-1
+reflectance_multiplier" : "1.0",                 // reflection multiplier for the value fetched from texture
 "roughness" : "1.0",                             // Roughness parameter range 0-1, 0 - glossy, 1 - matte
 "no_light" : false,                              // If false lights are not computed for this material
 "emissive" : false,                              // True means that the material will be emissive if tex_emissive and emissive_color are configured properly
@@ -17,7 +17,7 @@
 "tex_normal" : "example_tex_normal.dds",         // Normal texture must be DXT5/3dc2/ATI2 format
 "tex_roughness" : "example_tex_roughness.dds",   // Roughness texture (usually negative specular map) must be in BC4/ATI1 format
 "tex_opacity" : "",                              // Opacity texture must be in BC4/ATI1 format
-"tex_reflectance" : "",                          // F0 reflection map must be in BC4/ATI1 format
+"tex_reflectance" : "",                          // F0 reflection map(default texture has value of 0.039). Must be in BC4/ATI1 format.
 "tex_environment" : "",                          // Local environment map (not used yet) must be in DXT1 format
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the material. DXT1 format.
 "tex_ambient_occlusion" : ""                     // Ambient occlusion texture must be in BC4/ATI1 format. 

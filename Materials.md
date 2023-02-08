@@ -118,7 +118,9 @@ F0 defines material characteristics, basically it means how much light is reflec
 
 Final F0 value is computed by equation:
 >![Reflectance](http://chart.apis.google.com/chart?cht=tx&chl=F0_{final}=f0*tex_{reflectance})
+```math
 F0_{final} = reflectance\_multiplier * tex_{reflectance}
+```
 
 Reflectance map is used if two very different materials are needed in one texture for example leather book cover with gold lettering. This approach is much easier than splitting mesh. Values greater than 0.4 will create metallic appearance.
 

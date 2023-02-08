@@ -117,7 +117,6 @@ Defines the roughness of the material. The final roughness value is computed by:
 F0 defines material characteristics, basically it means how much light is reflected from the material and how much light is reflected as diffuse. For standard dielectric materials it's usually 0.04 (4%) and it means 4% light is reflected from the material if we are looking at surface perpendicularly.
 
 Final F0 value is computed by equation:
->![Reflectance](http://chart.apis.google.com/chart?cht=tx&chl=F0_{final}=f0*tex_{reflectance})
 ```math
 F0_{final} = reflectance\_multiplier * tex_{reflectance}
 ```

@@ -4,7 +4,7 @@
 "shader" : "alpha_masked",                       // Add this line to use alpha masked geometry (single-sided faces).
                                                     Pixels below 0.75 are discarded
 "color" : "1.0,1.0,1.0,1.0",                     // Albedo multiplier (in linear space not sRGB)
-reflectance_multiplier" : "1.0",                 // reflection multiplier for the value fetched from texture
+"reflectance_multiplier" : "1.0",                 // reflection multiplier for the value fetched from texture
 "roughness" : "1.0",                             // Roughness parameter range 0-1, 0 - glossy, 1 - matte
 "no_light" : false,                              // If false lights are not computed for this material
 "emissive" : false,                              // True means that the material will be emissive if tex_emissive and emissive_color are configured properly

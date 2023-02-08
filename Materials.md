@@ -97,7 +97,9 @@ These conversions are done internally in the engine. You just need to make sure 
 # Outerra's PBR textures
 ### Albedo
 Defines the base color of the material. The final albedo value is computed by:
->![Albedo](http://chart.apis.google.com/chart?cht=tx&chl=albedo_{final}=color*tex_{albedo})
+```math
+albedo_{final}=color*tex_{albedo}
+```
 
 --This texture has the same meaning in the metal-rough workflow
 
@@ -105,7 +107,9 @@ Defines the base color of the material. The final albedo value is computed by:
 
 ### Roughness
 Defines the roughness of the material. The final roughness value is computed by:
->![Roughness](http://chart.apis.google.com/chart?cht=tx&chl=roughness_{final}=roughness*tex_{roughness})
+```math
+roughness_{final}=roughness*tex_{roughness}
+```
 
 --This texture has the same meaning in the metal-rough workflow
 

@@ -82,7 +82,7 @@ albedo            | 255,255,255
 normal            | 127,127
 roughness         | 255
 opacity           | 255
-reflectance       | 255
+reflectance       | 10 (0.039f)
 emissive          | 255
 ambient occlusion | 255
 

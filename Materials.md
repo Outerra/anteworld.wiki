@@ -17,7 +17,7 @@
 "tex_normal" : "example_tex_normal.dds",         // Normal texture must be DXT5/3dc2/ATI2 format
 "tex_roughness" : "example_tex_roughness.dds",   // Roughness texture (usually negative specular map) must be in BC4/ATI1 format
 "tex_opacity" : "",                              // Opacity texture must be in BC4/ATI1 format
-"tex_reflectance" : "",                          // F0 reflection map(default texture has value of 0.039). Must be in BC4/ATI1 format.
+"tex_reflectance" : "",                          // F0 reflection map(default texture has value of 0.04). Must be in BC4/ATI1 format.
 "tex_environment" : "",                          // Local environment map (not used yet) must be in DXT1 format
 "tex_emissive" : ""                              // Emission texture - masks emissive areas of the material. DXT1 format.
 "tex_ambient_occlusion" : ""                     // Ambient occlusion texture must be in BC4/ATI1 format. 
@@ -82,7 +82,7 @@ albedo            | 255,255,255
 normal            | 127,127
 roughness         | 255
 opacity           | 255
-reflectance       | 10 (0.039f)
+reflectance       | 10 (0.04f)
 emissive          | 255
 ambient occlusion | 255
 

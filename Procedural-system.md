@@ -68,10 +68,15 @@ For stereo paths it would be for example `LL||LL` for double lanes on every side
 
 ### Additional objdef and block sequences formatting
 After objdef or block string in sequence sufixes with multiple meaning can be used.
+
 `some_objdef_path@1.0` means, that mesh will be applied relative to previous in sequence and with 1 meter offset
+
 `some_objdef_path#1.0` means, that mesh will be applied absolute to begin of whole block and 1 meter from beginning
+
 `name_of_some_block^1.0` means, that block will be applied relative to lane
+
 `!some_objdef_path` means, that mesh will be rotated in up axis
+
 
 ## Example of simple feature set
 ```c

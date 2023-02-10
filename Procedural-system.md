@@ -61,3 +61,41 @@ Matches are automatically generated from blocks by lane and decor features and l
 * **left**: sequence of block to be used from left side of spline (in direction of spline)
 * **center**: sequence of block to be used in center of spline (in direction of spline)
 * **right**: sequence of block to be used from right side of spline (in direction of spline)
+
+## Example of simple feature set
+```c
+{ name = "railway",
+  span = 10.0,
+  lanes = [
+    { name = "track", alias = 'T' }
+  ],
+  decors = [
+    { name = "with_guard", alias = 'g' }
+  ],
+  blocks = [
+    { name = "track",
+      alias = "T",
+      left = ["rails/track_wood_01/track@0.0"],
+      center = ["rails/track_wood_01/track@"],
+      right = ["rails/track_wood_01/track@0.0"]
+    },
+    { name = "guard",
+      alias = "g",
+      left = ["guardrails/guardrails@0.15"],
+      center = ["guardrails/guardrails@"],
+      right = ["!guardrails/guardrails@0.05"]
+    }
+  ],
+  matches = [
+    { match = "gT||Tg",
+      left = ["guard@", "track@"],
+      right = ["track@", "guard@"]
+    },
+    { match = "gTTTg",
+      left = ["guard@"],
+      center = ["track^", "track^", "track^"],
+      right = ["guard@"]
+    }
+  ]
+}
+```

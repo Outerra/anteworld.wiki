@@ -26,8 +26,8 @@ All properties are:
 
 ## Feature set
 Configuration used for placement of defined mesh geometry along placed procedural sequences. Consists of these properties
-**Name**: feature set name
-**Span**: span between mesh instances
-**LOD size01**: screen pixel size of object's bounding sphere at LOD0->1 transition
-**LOD size12**: screen pixel size of object's bounding sphere at LOD1->2 transition
-**Surface offset**: offset from object pivot to the surface (rail)
+* **Name**: feature set name
+* **Span**: span between mesh instances
+* **LOD size01**: screen pixel size of object's bounding sphere at LOD0->1 transition
+* **LOD size12**: screen pixel size of object's bounding sphere at LOD1->2 transition
+* **Surface offset**: offset from object pivot to the surface (rail)

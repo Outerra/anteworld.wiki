@@ -62,6 +62,10 @@ Matches are automatically generated from blocks by lane and decor features and l
 * **center**: sequence of block to be used in center of spline (in direction of spline)
 * **right**: sequence of block to be used from right side of spline (in direction of spline)
 
+### Match rule
+Rule has for example following format `dLLLd` for mono path with lane feature alias 'L' with decoration 'd' from both sides.
+For stereo paths it would be for example `LL||LL` for double lanes on every side, no midlane and any decorations on sides.
+
 ## Example of simple feature set
 ```c
 { name = "railway",

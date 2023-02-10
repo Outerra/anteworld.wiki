@@ -26,7 +26,7 @@ All properties are:
 
 ## Feature set
 Configuration used for placement of defined mesh geometry along placed procedural sequences. Main idea is to define features and building blocks that can be referenced in profile style and then used to generate geometry from these blocks by number of lanes. Of course it is also possible to define one mesh for specific profile-style setup and use that, what helps with performance because less draw calls are needed.
-Consists of these properties
+Consists of these properties:
 * **Name**: feature set name
 * **Span**: span between mesh instances
 * **LOD size01**: screen pixel size of object's bounding sphere at LOD0->1 transition
@@ -36,3 +36,28 @@ Consists of these properties
 * **Decors**: list of decoration feature definitions that can be referenced in profile style
 * **Blocks**: list of blocks, used with lane feature, decor feature and waypoint data to generate matching geometry
 * **Matches**: list of matches, used for specific match geometry, when we do not want to use automatic system
+
+### Feature set lane features ("lanes" in config)
+list of possible features to select in profile style to be used for lane geometry. Consists of:
+* **name**: label to use for referencing from style
+* **alias**: single character used for search from match rule
+
+### Feature set decoration features ("decors" in config)
+list of possible features to select in profile style to be used on the edge of the road. Consists of:
+* **name**: label to use for referencing from style
+* **alias**: single character used for search from match rule
+
+### Feature set blocks ("blocks" in config)
+List of building blocks used for creation of temporary match item used for rendering along procedural spline. Properties:
+* **name**: label used for referencing from match item
+* **alias**: sequence of characters used for test with matching rule
+* **left**: sequence of paths to objdefs used when block is applied from left side of spline (in direction of spline)
+* **center**: sequence of paths to objdefs used when block is applied in center (mono paths or midlane in stereo paths)
+* **right**: sequence of paths to objdefs used when block is applied from right side of spline (in direction of spline)
+
+### Feature set match items ("matches" in config)
+Matches are automatically generated from blocks by lane and decor features and lane count defined on waypoint. But they can also be defined by user in which case user defined matches have higher priority.
+* **match**: rule to use when system is finding best fit for given waypoint
+* **left**: sequence of block to be used from left side of spline (in direction of spline)
+* **center**: sequence of block to be used in center of spline (in direction of spline)
+* **right**: sequence of block to be used from right side of spline (in direction of spline)

@@ -2,7 +2,6 @@ Procedural system used for placing roads can be also used with mesh geometry for
 
 ## Definitions
 **Config**: file storing whole setup for procedurals, located on path "defaults/way.cfg"
-
 **Profile**: Main configuration unit, every node in procedural sequence needs to address some profile (it has properties like style, type of construction and reference to textures used for generated terrain surface)
 
 **Profile style**: defines lane, shoulder, border widths, features to use from feature set and much more. Profile can define up to 8 of styles that can be picked for each procedural node individually

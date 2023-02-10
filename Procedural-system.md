@@ -58,13 +58,20 @@ List of building blocks used for creation of temporary match item used for rende
 ### Feature set match items ("matches" in config)
 Matches are automatically generated from blocks by lane and decor features and lane count defined on waypoint. But they can also be defined by user in which case user defined matches have higher priority.
 * **match**: rule to use when system is finding best fit for given waypoint
-* **left**: sequence of block to be used from left side of spline (in direction of spline)
-* **center**: sequence of block to be used in center of spline (in direction of spline)
-* **right**: sequence of block to be used from right side of spline (in direction of spline)
+* **left**: sequence of blocks to be used from left side of spline (in direction of spline)
+* **center**: sequence of blocks to be used in center of spline (in direction of spline)
+* **right**: sequence of blocks to be used from right side of spline (in direction of spline)
 
 ### Match rule
 Rule has for example following format `dLLLd` for mono path with lane feature alias 'L' with decoration 'd' from both sides.
 For stereo paths it would be for example `LL||LL` for double lanes on every side, no midlane and any decorations on sides.
+
+### Additional objdef and block sequences formatting
+After objdef or block string in sequence sufixes with multiple meaning can be used.
+`some_objdef_path@1.0` means, that mesh will be applied relative to previous in sequence and with 1 meter offset
+`some_objdef_path#1.0` means, that mesh will be applied absolute to begin of whole block and 1 meter from beginning
+`name_of_some_block^1.0` means, that block will be applied relative to lane
+`!some_objdef_path` means, that mesh will be rotated in up axis
 
 ## Example of simple feature set
 ```c

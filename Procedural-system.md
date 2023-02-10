@@ -1,6 +1,6 @@
 Procedural system can be used for placing roads, runways or railways. It can be also used with mesh geometry for placing bridges, guard rails, walls, street lights and much more.
 
-## Definitions
+## Glossary
 **Config**: file storing whole setup for procedurals, located on path "defaults/way.cfg"
 
 **Profile**: Main configuration unit, every waypoint in procedural sequence needs to address some profile (it has properties like style, type of construction and reference to textures used for generated terrain surface)

@@ -24,10 +24,10 @@ Defines properties of road profile, in one profile can be setup multiple styles 
 * **Rise**: min height above terrain
 * **Turn radius**: turn radius for sharp waypoint turns
 
-Another important property is midlane that specifies how should look separation between opposite directions of stereo road. Properties of midlane are:
-* **Shoulder width**: width from midlane to first side lane
-* **Width**: Width of midlane
-* **Surface**: Type of midlane surface (material, color)
+Another important property is mid-lane that specifies how should look separation between opposite directions of stereo road. Properties of mid-lane are:
+* **Shoulder width**: width from mid-lane to first side lane
+* **Width**: Width of mid-lane
+* **Surface**: Type of mid-lane surface (material, color)
 
 
 ## Feature set
@@ -40,6 +40,12 @@ Consists of these properties:
 * **Default lane feature**: definition of objects used as default for every lane feature
 * **Lane features**: list of lane feature definitions that can be referenced in profile style
 
+Composition of lane feature blocks follows these rules:
+* if road has just one lane (one lane mono-road or one lane on one side of stereo-road) special one-lane model is used
+* if road has multiple lanes, first lane `{` will be created by special left-lane model followed by N - 2 inner models `_` and finished with special right-lane model `]`, so it looks like `{___]`
+* if there's no mid-lane or there's no geometry for given mid-lane type, stereo roads will be created as two separate chains, so like `{___]{___]` and the median lane will have automatically computed width so that it can hold two inner terminators
+* if a mid-lane type has some geometry `M`, then it will be placed between two sequences and the inner terminators won't be used `{___M___}`
+
 Example:
 ```c
 {
@@ -47,19 +53,20 @@ Example:
 	span = 5.0,            // length of models used
 	surface_offset = 0.0,  // additional distance from object pivot to procedural spline
 	default_lane_feature = {
-		//left_entrance = "",
-		left_first = "roads/tunnel1_left",
-		model = "roads/tunnel1_open",
-		right_first = "roads/tunnel1_right",
-		//right_entrance = ""
+		left = "roads/tunnel_left",     // model that will be used for multilane case on left (includes first lane)
+		inner = "roads/tunnel_open",    // model that will be used for multilane case on inner lanes (except first left and right lanes)
+		right = "roads/tunnel_right",   // model that will be used for multilane case on right (includes first lane)
+		single = "roads/tunnel",        // model that will be used for singlelane case
+		midlane1 = "roads/tunnel_mid1", // model that will be used for separating left/right side of the stereo road if mid-lane 1 is set
+		midlane8 = "roads/tunnel_mid8"  // model that will be used for separating left/right side of the stereo road if mid-lane 8 is set
 	}
 	lane_features = [{
-		name = "default"
+		name = "default"  //style that does not override any of default models
 	}, {
-		name = "extra",
+		name = "extra",   //style that overrides only left and right models
 		features = {
-			left_first = "roads/tunnel1_left",
-			right_first = "roads/tunnel1_right",
+			left = "roads/tunnel1_left",
+			right = "roads/tunnel1_right",
 		}
 	}]
 }

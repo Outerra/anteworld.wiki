@@ -11,7 +11,7 @@
 
 ## Profile style (or just "style")
 
-Defines properties of road profile, in one profile can be setup multiple styles for fluent transition of minor changes on procedural waypoints between same profile types. Common use cases are temporary narrower parts of roads in towns, parts of road without footpaths or roads without nature strip. All style properties are:
+Defines set of properties of road profile, in one profile can be configured up to 8 styles, they can be used for minor changes in visuals within one profile. Common use cases are temporary narrower parts of roads in towns, parts of road without footpaths or roads without nature strip. All style properties are:
 * **Lane width**: paved road/lane width
 * **Outer shoulder**: outer shoulder width
 * **Gutter**: gutter width
@@ -23,11 +23,24 @@ Defines properties of road profile, in one profile can be setup multiple styles 
 * **Transition**: width of transition from paved part to original underlaying terrain
 * **Rise**: min height above terrain
 * **Turn radius**: turn radius for sharp waypoint turns
+* **Feature**: name reference to lane feature from feature set, only used when profile uses feature set (more about feature sets below)
 
-Another important property is mid-lane that specifies how should look separation between opposite directions of stereo road. Properties of mid-lane are:
+## Profile midlane (or just "midlane")
+Another important profile property, that specifies how should look additional lane between opposite directions of stereo road. There is currently fixed set of 8 midlanes, that can be configured. All midlanes are:
+* Lane
+* Plain
+* Reserved
+* Connect
+* Hatched
+* Isle
+* Guard
+* Special
+
+Properties of mid-lane are:
 * **Shoulder width**: width from mid-lane to first side lane
 * **Width**: Width of mid-lane
 * **Surface**: Type of mid-lane surface (material, color)
+* **Feature**: name reference to midlane feature from feature set, only used when profile uses feature set (more about feature sets below)
 
 
 ## Feature set

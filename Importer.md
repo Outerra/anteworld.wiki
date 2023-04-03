@@ -11,7 +11,7 @@ Other detail level switch points are derived from these two numbers. The screen 
 
   lod_size<sub>k→k+1</sub> = [lod_size12]<sup>k</sup> / [lod_size01]<sup>k-1</sup>
 
-So for example with `lod_size01 = 550` and `lod_size12 = 260`, switch from LOD2 to LOD3 would happen at
+So for example with `lod_size01:550` and `lod_size12:260`, switch from LOD2 to LOD3 would happen at
 
   lod_size<sub>2→3</sub> = 260<sup>2</sup> / 550             ≅ 123 px<br>
   lod_size<sub>3→4</sub> = 260<sup>3</sup> / 550<sup>2</sup> ≅  58 px

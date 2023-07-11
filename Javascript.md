@@ -1,7 +1,7 @@
-## log messages
+## Log messages
 **Info**: Writes message as info. 
 
-$Log("message");
+$log("message");
 
 **Warning**: Writes message as warning.
 

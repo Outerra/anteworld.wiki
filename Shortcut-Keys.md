@@ -35,6 +35,7 @@ Short Key | Description
 `Alt+5`|	Tiles monitor
 `Alt+6`|	Memory tracker
 `Alt+7`|	Models monitor
+`Alt+9`|	Show colliders
 `Ctrl+F12`|	Show fps
 `Alt+L`|	Console Log
 `Alt+Shift+L`|	Console Log (external window)

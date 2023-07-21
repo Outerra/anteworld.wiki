@@ -18,7 +18,7 @@ The aircraft interface defines the following methods and events:
 
 Signature	| Description
 ---     | ---
-add_spot_light | Invoked when the aircraft instance first loads
+initialize() | Invoked when the aircraft instance first loads
 void update_frame(dt, alt_msl, alt_grd)    |	Invoked each frame to handle the internal state of the object
 void switch_seat(int seat)	    |	Handle seat and camera switching. Returns false if given seat/camera id is not present
 GeomObject get_geomob(int id)    |		Returns a geometry object that can be used to animate the model joints according to the current FDM state

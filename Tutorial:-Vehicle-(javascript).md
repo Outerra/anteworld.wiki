@@ -292,6 +292,29 @@ function update_frame(dt, engine, brake, steering, parking)
 }
 ```
 ## Tutorial
+***
+### In .objdef file
+First of all, we have to make some configuration in .objdef file of our model.
+
+To "physics" assign "vehicle", so that our model can be affected by predefined physical properties and functions (if you don't do this, you won't be able to even enter the vehicle), next to "script" assign the script, you want to use for your model (in this case, we used "car1.js" script). Other parameters should be already defined, but if not, you can take inspiration from this basic example in "sample_car_1.objdef", where "obj" is the model, and "matlib" is the .mtl file, which defines materials and textures.
+
+**Example:**
+```c
+{
+	"obj" : "sample_car_2", 
+	"matlib" : "../sample_car_2", 
+	"physics" : "vehicle", 
+	"script" : "car1.js", 
+	"description" : "", 
+	"parameters" : "",
+	"fdm_root_dir" : "", 
+	"tags" : "", 
+	"variants" : []
+}
+```
+Now you can make the script
+***
+### In .js script
 Define global variables and make enum for wheels, which will then be represented as numbers (this is required, because some functions (steer, wheel_force, wheel_brake etc.) take integer parameters).
 ```c
 var Wheels = {
@@ -307,7 +330,7 @@ var ForceLoss = EngineForce / (0.2*MaxKmh + 1);
 ```
 ***
 ### In function init_chassis()
-Bind to model wheel joint/bone (first parameter) and add physical parameters (second parameter) and assign them to "Wheels" enum variables, so that they can be represented as number (ID) that is later used in code.
+Bind to model wheel joint/bone (**first parameter**) and add physical parameters (**second parameter**) and assign them to "Wheels" enum variables, so that they can be represented as number (ID) that is later used in code.
 ```c
 Wheels.FLwheel = this.add_wheel('wheel_l0', wheelparam); //front left wheel (will have ID 0)
 Wheels.FRwheel = this.add_wheel('wheel_r0', wheelparam); //front right wheel (will have ID 1)
@@ -375,9 +398,9 @@ force -= ForceLoss;
 force = Math.max(0.0, Math.min(force, engine));
 engine = force * this.engdir;
 ```
-If car has started, use wheel_force() function to apply propelling force on wheel (in this case, the car also starts automatically, when you press "W"), first parameter in wheel_force() is the wheel, we want to affect (takes the wheel ID, in this case, the car has front-wheel drive) and second parameter is the force, you want to exert on the wheel hub in fwd/bkw direction (in Newtons)
+If car has started, use wheel_force() function to apply propelling force on wheel (in this case, the car also starts automatically, when you press "W"), **first parameter** in wheel_force() is the wheel, we want to affect (takes the wheel ID, in this case, the car has front-wheel drive) and **second parameter** is the force, you want to exert on the wheel hub in fwd/bkw direction (in Newtons)
 
-In wheel_force() function, you can also use -1 as first parameter (instead wheel ID), this will affect all wheels.
+In wheel_force() function, you can also use -1 as **first parameter** (instead wheel ID), this will affect all wheels.
 ```c
 if(this.started>0) 
 {
@@ -385,9 +408,9 @@ if(this.started>0)
 	this.wheel_force(Wheels.FRwheel, engine);
 }
 ```
-Define steering sensitivity and use steer() function to steer wheels by setting angle, first parameter is the wheel you want to affect (takes the wheel ID) and second parameter is the angle in radians, to steer the wheel.
+Define steering sensitivity and use steer() function to steer wheels by setting angle, **first parameter** is the wheel you want to affect (takes the wheel ID) and **second parameter** is the angle in radians, to steer the wheel.
 
-In steer() function, you can also use -2 as first parameter (instead of wheel ID), this will affect first two wheels
+In steer() function, you can also use -2 as **first parameter** (instead of wheel ID), this will affect first two wheels
 ```c
 steering *= 0.6;	
 this.steer(Wheels.FLwheel, steering);	//front left wheel
@@ -395,7 +418,7 @@ this.steer(Wheels.FRwheel, steering);	//front right wheel
 ```
 Originally "brake" has value between 0..1, you have to multiply it by "BrakeForce" to have enough force to brake.
 
-Calculate the brake value, and use it in wheel_brake() function, to affect the wheels when you are braking, this function also takes wheel as first parameter (in this case we want to affect all wheels, therefore -1) and braking force as second parameter.
+Calculate the brake value, and use it in wheel_brake() function, to affect the wheels when you are braking, this function also takes wheel as **first parameter** (in this case we want to affect all wheels, therefore -1) and braking force as **second parameter**.
 ```c
 brake *= BrakeForce;	
 this.wheel_brake(-1, brake);
@@ -425,7 +448,7 @@ DriverDoor = body.get_joint('door_l0');			//Driver's door
 ```
 Declare additional action handler for opening/closing door (which you can directly define, or call another function).
 
-Function rotate_joint_orig() is used to rotate joint, first parameter is the joint you want to rotate, second parameter specifies the angle, to which it should rotate (must be in {} brackets) and third parameter is the rotation axis (in this case it rotates around Z axis) and the direction of rotation (-1 or 1)
+Function rotate_joint_orig() is used to rotate joint (which returns to the default position, after not being used, while function rotate_joint() rotates joint without returning to default position), **first parameter** is the joint you want to rotate, **second parameter** specifies the angle, to which it should rotate (must be in {} brackets) and **third parameter** is the rotation axis (in this case it rotates around Z axis) and the direction of rotation (-1 or 1)
 ```c
 //open/close driver's door (when 'O' is pressed)
 this.register_axis("car/controls/open", {minval:0, center:0, vel:0.6}, function(v) {
@@ -455,7 +478,7 @@ var accelax = {y:(-engine*0.02), z:(-engine*0.02)}
 ```
 Call geomob functions to rotate and move joints.
 
-Function move_joint_orig() is used to move joint, first parameter is the joint you want to rotate and second parameter is the rotation axis and direction
+Function move_joint_orig() is used to move joint, **first parameter** is the joint you want to rotate and **second parameter** is the rotation axis and direction
 ```c	
 //Rotate brake pedal
 this.geom.rotate_joint_orig(BrakePedal, brakeangle, brakeax);
@@ -483,7 +506,7 @@ var BrakeMask,RevMask,TurnLeftMask,TurnRightMask;
 ### In function init_chassis()
 Add following action handlers.
 
-**Warning:** This action handler affects first 4 defined lights (because we didn't give an offset as third parameter). In this case it will affect 2 front lights and 2 tail lights, because every light is defined as 1 bit and as first parameter we used hexadecimal 0x0..0xf which works with 4 bits (for example 0x0 = 0000, 0xf = 1111), we can also use 0x00..0xff which will work with first 8 bits
+**Warning:** This action handler affects first 4 defined lights (because we didn't give an offset as **third parameter**). In this case it will affect 2 front lights and 2 tail lights, because every light is defined as 1 bit and as **first parameter** we used hexadecimal 0x0..0xf which works with 4 bits (for example 0x0 = 0000, 0xf = 1111), we can also use 0x00..0xff which will work with first 8 bits
 ```c
 //When passing lights button is pressed ('L')
 this.register_switch("car/lights/passing", function(v) {	
@@ -494,7 +517,7 @@ this.register_switch("car/lights/passing", function(v) {
 	this.light_mask(0x0, v<0);
 });
 ```
-Another way to use light mask, is to give the lights variable (which contains the lights) as third parameter in light_mask, this may be the better solution, because you don't have to use bit logic 
+Another way to use light mask, is to give the lights variable (which contains the lights) as **third parameter** in light_mask, this may be the better solution, because you don't have to use bit logic 
 ```c
 //This action is handled, when you press Ctrl + L 
 this.register_switch("car/lights/main", function(v) {	
@@ -539,7 +562,7 @@ If either intensity or range are specified alone, the other one is computed auto
 ```c
 var lightprop = {size:0.1, angle:54, edge:0.08, intensity:0.04, range:30};
 ```
-Use add_spot_light() function to add lights, first parameter is the model-space offset relative to bone or model pivot (must be in {} brackets), second parameter is light direction (must be in {} brackets), third parameter is light values
+Use add_spot_light() function to add lights, **first parameter** is the model-space offset relative to bone or model pivot (must be in {} brackets), **second parameter** is light direction (must be in {} brackets), **third parameter** is light values
 
 Add front lights (offset relative to model pivot is given for the lights and direction is set to forward by {y:1})
 ```c
@@ -547,7 +570,7 @@ Add front lights (offset relative to model pivot is given for the lights and dir
 this.add_spot_light({x:-0.6,y:2.2,z:0.68}, {y:1}, lightprop); 	//left front light
 this.add_spot_light({x:0.6,y:2.2,z:0.68}, {y:1}, lightprop);	//right front light
 ```
-Add tail lights, you can also add fourth parameter (string name of the bone, to which you want to bind the light), this will make the lights offset and direction to be relative to the defined bone instead of model pivot (which is default).
+Add tail lights, you can also add **fourth parameter** (string name of the bone, to which you want to bind the light), this will make the lights offset and direction to be relative to the defined bone instead of model pivot (which is default).
 
 The direction is now opposite to front lights (tail lights glow backwards) even though direction is {y:1}, because the light is now relative to tail light bone, which has opposite direction
 ```c
@@ -619,7 +642,7 @@ TurnLeftMask = 0x3<<turnlights;
 //When the right turn signal button was pressed, we want turn lights on the right side to glow 
 TurnRightMask = 0xc<<turnlights;
 ```
-Add main lights, here you don't have identify lights for bit mask, because they were added as fourth parameter while declaring add_spot_light() function
+Add main lights, here you don't have identify lights for bit mask, because they were added as **fourth parameter** while declaring add_spot_light() function
 ```c
 lightprop = {size:0.1, angle:54, edge:0.08, intensity:0.04, range:30};
 var mainlights = 
@@ -697,7 +720,7 @@ this.snd = this.sound();
 ```
 ***
 ### In function engine() 
-Add functions to play engine sounds, function play_sound() is used to play sound once (first parameter is emitter (source ID) and second parameter is sound (sound ID)) and function enqueue_loop() is used to play sound in loop (parameters are the same as in play_sound() function)
+Add functions to play engine sounds, function play_sound() is used to play sound once (**first parameter** is emitter (source ID) and **second parameter** is sound (sound ID)) and function enqueue_loop() is used to play sound in loop (parameters are the same as in play_sound() function)
 ```c
 function engine(start)
 {
@@ -729,7 +752,7 @@ If engine has started, calculate and set pitch for emitter.
 
 Function max_rpm() returns rpm of the fastest revolving wheel.
 
-Function set_pitch() is used to set the pitch for emitter, first parameter is emitter and second parameter is pitch value (this will affect all sounds emitted from this emitter)
+Function set_pitch() is used to set the pitch for emitter, **first parameter** is emitter and **second parameter** is pitch value (this will affect all sounds emitted from this emitter)
 ```c
 if(this.started>0) 
 {

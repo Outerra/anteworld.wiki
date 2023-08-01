@@ -1,6 +1,8 @@
 Tutorial on how to make basic car in javascript.
 
-**Path**: Outerra\bin\project\Outerra World Sandbox\mods\models\packages\car
+You can find the files belonging to this tutorial in Outerra/anteworld "Code" section in **"Tutorial vehicle"** folder. 
+
+https://github.com/Outerra/anteworld/tree/master/Tutorial%20vehicle
 
 # Version 0 - Info
 "**this.**" is used to refer to the current instance of an object, in which the code is being executed

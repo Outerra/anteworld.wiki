@@ -1,0 +1,420 @@
+Tutorial on how to make basic aircraft (**Diamond DA40-NG**) in javascript.
+
+You can find the files belonging to this tutorial in Outerra/anteworld "Code" section in "Tutorials/Tutorial 2 - aircraft" folder.
+
+https://github.com/Outerra/anteworld/tree/master/Tutorials/Tutorial%202%20-%20aircraft
+# Info 
+Instead of vehicles (where you managed most of the functionality), aircrafts functionality in Outerra is mostly based on **JSBSim**, which is an open source **flight dynamics model (FDM)** software library, that models the flight dynamics of an aerospace vehicle. JSBSim provides several different physics models which work together to calculate the overall aircraft dynamics.
+
+**JSBSim page:**
+
+https://jsbsim.sourceforge.net/
+
+To work with JSBSim, we need aircraft configuration files. These can be made using online web tool called **Aeromatic**, which generates **XML** code, based on the aircraft information provided.
+
+**Aeromatic page:**
+
+https://jsbsim.sourceforge.net/aeromatic2.html
+
+**For more details, click the links bellow:** 
+
+https://wiki.flightgear.org/JSBSim
+
+https://github.com/JSBSim-Team/jsbsim/wiki
+
+https://jsbsim.sourceforge.net/JSBSimReferenceManual.pdf
+
+https://jsbsim.sourceforge.net/links.html
+# Tutorial
+## Aeromatic configuration files
+First of all, we have to generate the aircraft configuration files using **Aeromatic**. 
+
+You will need at least two files for a complete configuration, an **aircraft file**, containing information on the aircraft's mass properties, propulsion, flight control, aerodynamic properties, etc., an **engine file** describing the engine(s), and in the case of a propeller-driven aircraft you will need a **prop file**. Each file is generated separately in steps.
+
+In our model folder (in this case airplane_Dominad) create new folder **"FDM"**, in this folder create another 2 folders called **"aircraft"** and **"engine"**.  In **"aircraft"** create folder, which will be called after your model (in this case **"DA40-NG"**) and in this folder create new **.xml** file (create new .txt file and rewrite the extension to .xml), which will be called the same (**"DA40-NG.xml"**). In **"engine"** create 2 .xml files (if your aircraft is propeller driven), one for the engine and the other for propeller, these files can be named however you want (in this case **"Austro_Engine_AE_300.xml"** and **"DA40-NG_prop.xml"**). 
+
+In Aeromatic, we have to provide necessary informations about the aircraft, that we want to simulate. For these, you have to look on the internet.
+After providing necessary information about the aircraft in a step, you have to click on **"Generate"** button, this will give us the necessary configuration which we have to save in our project FDM folders.
+
+It is **recommended** to just copy and paste the code into your .xml file, because when you try to save the generated configuration, some parameters can be lost.
+
+Save **"Step 1"** configuration in **aircraft .xml** file (in this case **"DA40-NG.xml"**), **"Step 2"** configuration (if your aircraft is propeller driven) in the **propeller .xml** file (in this case **"DA40-NG_prop.xml"**) and **"Step 3"** in the **engine .xml** file (in this case **"Austro_Engine_AE_300.xml"**)
+
+**Example:** Diamond DA40-NG configuration
+```
+Step 1
+Engine Name: Austro_Engine_AE_300
+Engine Type: piston
+Engine Power or Thrust: 168 hp
+Augmentation (afterburning) Installed?: no
+Water Injection Installed?: no
+
+Step 2 (only if your aircraft is propeller driven)
+Engine Power: 168 hp
+Maximum Engine RPM: 2700
+Pitch: fixed
+Propeller Diameter: 74 inches
+
+Step 3
+Chose a system of measurement: Metric
+Name of aircraft: Diamond DA40-NG
+Type of aircraft: Light Single
+Maximum Takeoff Weight: 1310 kg
+Empty Weight: 903 kg
+Length: 8.06 m 
+Wing span: 11.63 m 
+Wing chord: 1.121 m
+Wing area: 13.54 m2
+Wing incidence:
+Htail area: 2.34 m2
+Htail arm: 0.665 m2
+Vtail area: 1.60 m2
+Vtail arm: 0.47 m2
+Inertia: 0
+Landing Gear Layout: tricycle, without castering nose or tail wheel
+Is the Landing Gear Retractable?: no
+Number of Engines: 1
+Engine Type: piston
+Engine Layout: fwd_fuselage
+Yaw Damper Installed?: no
+```
+**Htail** - horizontal tail , **Htail arm** - elevator
+
+**Vtail** - vertical tail , **Htail arm** - rudder
+***
+## In aircraft .xml file 
+Open **aircraft .xml** file (**"DA40-NG.xml"**) and in section ```<propulsion>``` write the **engine .xml** file name in ```<engine file="">``` (in this case ```<engine file="Austro_Engine_AE_300">```), also write the **propeller .xml** file name in ```<thruster file="">``` (in this case ```<thruster file="DA40-NG_prop">```)
+```c
+<propulsion>
+   <engine file="Austro_Engine_AE_300">
+    <location unit="IN">
+     .....
+    </location>
+    <orient unit="DEG">
+     .....
+    </orient>
+    <feed>0</feed>
+    <thruster file="DA40-NG_prop">
+     <sense> 1 </sense>
+     <location unit="IN">
+       .....
+     </location>
+     <orient unit="DEG">
+       .....
+     </orient>
+    </thruster>
+  </engine>
+  .....
+</propulsion>
+```
+
+In case, that your model placement on the ground is not correct after entering it (the model may be seen to "hover", or be embedded in the ground), you can change the **Vehicle Reference Point (VRP)** in **aircraft .xml** file (**"DA40-NG.xml"**) to adjust the position. 
+
+For example, our Diamond DA40-NG was hovering after the player entered it. This was fixed with changing the **"z"** axis value in **"VRP"** to "-34" inches.
+```c
+<metrics>
+  .....
+  <location name="VRP" unit="IN">
+    <x>0</x>
+    <y>0</y>
+    <z>-34</z>
+  </location>
+</metrics>
+```
+Another problem, that you can encounter, is that the aircraft can steer unexpectedly by itself, while on the ground. This can be caused by the wheel being in **"castered" wheel** mode, in which it will be affected by JSBSim. Nose/tail wheel can be set as castered, when you check the option **"castering nose or tail wheel"** in the aeromatic **"Step 3 - Landing Gear Layout"** configuration, or when you set the **"max_steer"** value to **360** in **aircraft .xml** file.
+
+Landing gears can be steerable if needed. The **steering configuration** of a landing gear is described by the property ```<max_steer>```. JSBSim distinguishes 3 steering configurations: **fixed**, **steerable** and **castered**.
+* **fixed** - ```<max_steer>``` element must be set to **0**, typically is used for main landing gears.
+* **steerable** - ```<max_steer>``` element must be set to value other than **0** and **360** (can also be **negative**, to steer in the **opposite direction**, while on the ground). The steering angle of such a wheel is obtained by the product of ```fcs/steer-cmd-norm``` by the value given in the ```<max_steer>``` element. For example, if the  ```<max_steer>``` value is 10, and the ```fcs/steer-cmd-norm``` value is -0.8, then JSBSim assumes the wheel is rotated by 10*(-0.8) = -8 degrees.
+* **castered** - ```<max_steer>``` element must be set to **360**, castered wheels are free to rotate and their angle is **computed by JSBSim** at any time from the local tangential speed. The steering angle of the castered wheel can be read from the
+property **"gear/unit[n]/steering-angle-deg"** where **"n"** is the number of the castered gear.
+
+Wheel steering and brake configurations are made in **"BOGEY"** contact type.
+
+**Example: DA40-NG.xml nose wheel steer configuration** 
+```c
+<contact type="BOGEY" name="NOSE">
+  <location unit="IN">
+    .....
+   </location>
+   <static_friction>  0.80 </static_friction>
+   <dynamic_friction> 0.50 </dynamic_friction>
+   <rolling_friction> 0.02 </rolling_friction>
+   <spring_coeff unit="LBS/FT">        866.57 </spring_coeff>
+   <damping_coeff unit="LBS/FT/SEC">   433.28 </damping_coeff>
+   <max_steer unit="DEG"> 5.00 </max_steer>
+   <brake_group>NONE</brake_group>
+  <retractable>0</retractable>
+</contact>
+```
+***
+## In .objdef file 
+Like in vehicle tutorial, here we also have to make some configuration in **.objdef** file of our model.
+
+To **"physics"** assign **"jsbsim/X"** where **"X"** is the name of your **aircraft .xml file** and also **folder**, in which it's located (they must have the same name, in this case it's **"jsbsim/DA40-NG"**), so that our model can be affected by our configuration files and by JSBSim (without this, you won't be able to even enter the vehicle). This **"jsbsim/X"** location is used by official models for FDM files, but our FDM file is located in model's folder, therefore we have to add **"fdm_root_dir"** and assign **"./FDM/"** to it.
+
+Next to **"script"** assign the script, you want to use for your model (in this case, we used **"DA40-NG.js"** script). Other parameters should be already defined, but if not, you can take inspiration from this basic example in **"Dominad.objdef"**, where **"obj"** is the model, and **"matlib"** is the .mtl file, which defines materials and textures.
+```
+"obj" : "Dominad",
+"matlib" : "Dominad",
+"physics" : "jsbsim/DA40-NG",
+"script" : "DA40-NG.js",
+"description" : "",
+"parameters" : "",
+"parts" : "",
+"tags" : "",
+"variants" : [],
+"fdm_root_dir" : "./FDM/",
+```
+***
+## In .js script
+**Declare global variables and enums**
+```c
+var Propeller, WheelFront, WheelRight, WheelLeft, ElevatorRight, ElevatorLeft, Rudder, AileronRight, AileronLeft, PropBlur;
+//Used for joint rotation
+var PI = 3.14159265358979323846;
+//Declare sound variables in enum, which will be represented as numbers (this is required, because some functions take integer parameters (play_sound, play_loop, is_looping etc.)).
+var Snds = {
+	SndRumble : 0,	
+	SndEngInn : 1,		
+	SndEngOut : 2,
+	SndPropInn : 3,
+	SndPropOut : 4,
+}
+//Declare sound emitter variable in enum, which will be represented as numbers (this is required, because some functions take integer parameters (play_sound, enqueue_loop, set_pitch etc.))
+var SndEmit = {
+	SrcEmitExt : 0,
+	SrcEmitInt : 1,
+	SrcEmitRumble : 2,
+}
+```
+**Create function to clamp values (optional)**
+```c
+function Clamp(val, min, max) 
+{
+	if(val < min) return min; 
+	else if(val > max) return max; 
+	else return val;
+}
+```
+### In function init_chassis()
+**Get joins/bones** (takes bone name as parameter).
+
+You can use **this.get_joint_id()** function to get bone directly, instead of getting geomob (**this.get_geomob(0)**) to use **get_joint()** function, how it was used in previous vehicle tutorial 
+```c
+Propeller = this.get_joint_id('Bone_propel');
+WheelFront = this.get_joint_id('Bone_front_wheel');
+WheelRight = this.get_joint_id('Bone_right_wheel');
+WheelLeft = this.get_joint_id('Bone_left_wheel');
+ElevatorRight = this.get_joint_id('Bone_elevator_right'); 
+ElevatorLeft = this.get_joint_id('Bone_elevator_left');
+Rudder = this.get_joint_id('Bone_rudder');
+AileronRight = this.get_joint_id('Bone_flap_right'); 
+AileronLeft = this.get_joint_id('Bone_flap_left');
+RudderPedalLeft = this.get_joint_id('Bone_rudder_pedal_left');
+RudderPedalRight = this.get_joint_id('Bone_rudder_pedal_right');
+BrakePedalLeft = this.get_joint_id('Bone_brake_pedal_left');
+BrakePedalRight = this.get_joint_id('Bone_brake_pedal_right');
+ThrottleHandle = this.get_joint_id('Bone_throttle_lever');
+```	
+**Get mesh**, for that use function **get_mesh_id()** (takes mesh name as parameter)
+```c
+PropBlur = this.get_mesh_id('propel_blur');
+```
+**Load sounds**
+```c
+//Engine rumble - in this case it's used for the outside aounds and also the inside
+Snds.SndRumble = this.load_sound("sounds/engine/engn1.ogg");	
+//Interior sounds - can be heard from inside the plane
+//Engine
+Snds.SndEngOut = this.load_sound("sounds/engine/engn1_out.ogg");
+//Propeller
+Snds.SndPropOut = this.load_sound("sounds/engine/prop1_out.ogg");
+//Exterior sounds - can be heard from outside the plane 
+//Engine
+Snds.SndEngInn = this.load_sound("sounds/engine/engn1_inn.ogg"); 
+//Propeller
+Snds.SndPropInn = this.load_sound("sounds/engine/prop1_inn.ogg");
+```
+**Add sound emitters**
+```c
+//For engine rumbling sound
+SndEmit.SrcEmitRumble = this.add_sound_emitter_id(Propeller, 0, 5.0);
+//For interior sounds
+SndEmit.SrcEmitInt = this.add_sound_emitter_id(Propeller, 0, 1.2);
+//For exterior sounds 
+SndEmit.SrcEmitExt = this.add_sound_emitter_id(Propeller, 0, 3.0);
+```
+### In function initialize()
+Function **initialize()** is used to define per-instance parameters (similarly how vehicles use **init_vehicle()**)
+
+**Get geomob interface**, to be able to use functions, such as **rotate_joint()** and **set_mesh_visible_id()**
+```c
+this.geom = this.get_geomob(0);
+```
+**Get JSBSim interface**, to be able to work with JSBSim properties
+```c
+this.jsbsim = this.jsb();
+```
+**Get sound interface**, to be able to work with sounds
+```c
+this.snd = this.sound();
+```
+**Set first person camera position**
+```c
+this.set_fps_camera_pos({x:0, y:1, z:1.4});
+```
+**Set initial value for JSBSim properties (optional).**
+
+You can find JSBSim native properties in the **JSBSim reference manual**, on pages **152 - 155**, but not all will work in Outerra.
+
+The **JSBSim structure** property tree includes a **"root-node"**, **"sub-nodes"** (like subdirectories) and **"end-nodes"** (properties)
+```c
+//Turn off engines (0 - turn off, 1 - turn on)
+this.jsbsim['propulsion/starter_cmd'] = 0;
+//Set initial engine rpm to 0
+this.jsbsim['propulsion/engine[0]/engine-rpm'] = 0;
+//Set initial engine power to 0
+this.jsbsim['propulsion/engine[0]/power-hp'] = 0;
+//Set initial wheel speed to 0
+this.jsbsim['gear/unit[0]/wheel-speed-fps'] = 0;
+//Set initial elevator rotation to 0 (in radians)
+this.jsbsim['fcs/elevator-pos-rad'] = 0;
+//Set initial rudder rotation to 0 (in radians)
+this.jsbsim['fcs/rudder-pos-rad'] = 0;
+//Set initial right aileron rotation to 0 (in radians)
+this.jsbsim['fcs/right-aileron-pos-rad'] = 0;
+//Set initial left aileron rotation to 0 (in radians)
+this.jsbsim['fcs/left-aileron-pos-rad'] = 0;
+//Set initial throttle value to 0 (normalized - value is between 0 and 1)
+this.jsbsim['fcs/throttle-cmd-norm[0]'] = 0;
+//Set initial right brake value to 0 (normalized - value is between 0 and 1)
+this.jsbsim['fcs/right-brake-cmd-norm'] = 0;
+//Set initial left brake value to 0 (normalized - value is between 0 and 1)
+this.jsbsim['fcs/left-brake-cmd-norm'] = 0;
+```
+### In function update_frame(dt)
+In aircraft we need only **"dt"** parameter for function **update_frame(dt)**
+
+**Get values from JSBSim properties**
+```c
+//Get engine rpm
+var eng_rpm = this.jsbsim['propulsion/engine[0]/engine-rpm'];
+//Get wheel speed
+var wheel_speed = this.jsbsim['gear/unit[0]/wheel-speed-fps'];
+//Get elevator rotation
+var elev_pos_rad = this.jsbsim['fcs/elevator-pos-rad'];
+```
+**Rotate joints**
+* **rotate_joint** - does not return to original position
+* **rotate_joint_orig** - returns to original position
+```c
+this.geom.rotate_joint(Propeller, dt * (2 * PI) * (eng_rpm/600), {y:1});
+this.geom.rotate_joint(WheelFront, dt * PI * (wheel_speed / 5), {x:-1});
+this.geom.rotate_joint(WheelRight, dt * PI * (wheel_speed / 5), {x:-1});
+this.geom.rotate_joint(WheelLeft, dt * PI * (wheel_speed / 5), {x:-1});
+this.geom.rotate_joint_orig(ElevatorRight, elev_pos_rad, {x:1});
+this.geom.rotate_joint_orig(ElevatorLeft, elev_pos_rad, {x:1});
+//Of course, you can write JSBSim property as parameter without storing them in variable
+this.geom.rotate_joint_orig(Rudder, this.jsbsim['fcs/rudder-pos-rad'], {z:-1});
+this.geom.rotate_joint_orig(AileronRight, this.jsbsim['fcs/right-aileron-pos-rad'], {x:-1});
+this.geom.rotate_joint_orig(AileronLeft, this.jsbsim['fcs/left-aileron-pos-rad'], {x:1});
+this.geom.rotate_joint_orig(BrakePedalLeft, this.jsbsim['fcs/left-brake-cmd-norm'] * 0.7, {x:-1});
+this.geom.rotate_joint_orig(BrakePedalRight, this.jsbsim['fcs/right-brake-cmd-norm'] * 0.7, {x:-1});
+//Rudder has 2 pedals for turning, therefore depending on the rudder position value from JSBSim, we will move left or right pedal
+if(this.jsbsim['fcs/rudder-pos-rad'] > 0)
+{
+	this.geom.move_joint_orig(RudderPedalLeft, {y:(this.jsbsim['fcs/rudder-pos-rad']/5)} );
+}
+else if(this.jsbsim['fcs/rudder-pos-rad'] < 0)
+{
+	this.geom.move_joint_orig(RudderPedalRight, {y:-(this.jsbsim['fcs/rudder-pos-rad']/5)} );
+}
+```
+**Move joint**
+```c
+this.geom.move_joint_orig(ThrottleHandle, {y:(this.jsbsim['fcs/throttle-cmd-norm[0]'] / 7)});
+```
+In this case the pitch/roll handle rotates without the need of scripting, because it's binded with inputs in the model.
+
+**Set mesh propeller blur visible**, when the engine RPM is above given value, for nice motion effect.
+
+For that use **set_mesh_visible_id()** function (**1.param** - mesh, **2.param** - condition)
+```c
+this.geom.set_mesh_visible_id(PropBlur, eng_rpm > 2100.0);
+```
+**Play sounds**, depending on the engine RPM and the player (camera) location (in interior or exterior).
+
+Pitch and gain are set to custom values, feel free to modify them to your liking	
+```c
+if(eng_rpm > 0)
+{
+	//Camera mode 0 is the first person view inside the plane
+	//Interior
+	if (this.get_camera_mode() == 0 ) 
+	{	
+		//Turn off the exterior sounds, when camera is inside the plane
+		this.snd.set_gain (Snds.SndEngOut, 0);
+		this.snd.set_gain (Snds.SndPropOut, 0);
+			
+		if(!this.snd.is_playing(SndEmit.SrcEmitInt)) 
+		{
+			//Play interior engine sound in a loop
+			this.snd.play_loop(SndEmit.SrcEmitInt, Snds.SndEngInn);
+			//Play interior propeller sound in a loop 
+			this.snd.play_loop(SndEmit.SrcEmitInt, Snds.SndPropInn);
+			//Play rumble sound in a loop
+			this.snd.play_loop(SndEmit.SrcEmitRumble, Snds.Rumble);
+		}
+			
+		//Set pitch for interior emitter and clamp it between 0 and 5
+		this.snd.set_pitch(SndEmit.SrcEmitInt, Clamp(eng_rpm/1400.0, 0.0, 5.0));
+		//Set gain for interior engine sound and clamp it between 0 and 1
+		this.snd.set_gain(Snds.SndEngInn, Clamp(eng_rpm/1500.0, 0.0, 1.0));
+		
+		//Set pitch for rumble emitter and clamp it between 0 and 10
+		this.snd.set_pitch(SndEmit.SrcEmitRumble, Clamp((eng_rpm)/ 1500.0, 0.0, 10.0));
+		//Set gain for rumbling sound and clamp it between 0 and 1
+		this.snd.set_gain (Snds.Rumble, Clamp(eng_rpm / 2000.0, 0.0, 1.0));
+        }
+	//Exterior
+	else 
+	{
+		//Turn off the interior sounds, when camera is outside the plane
+		this.snd.set_gain (Snds.SndEngInn, 0);
+		this.snd.set_gain (Snds.SndPropInn, 0);
+			
+		if(!this.snd.is_playing(SndEmit.SrcEmitExt)) 
+		{
+			//Play exterior engine sound in a loop
+			this.snd.play_loop(SndEmit.SrcEmitExt, Snds.SndEngOut);
+			//Play exterior propeller sound in a loop
+			this.snd.play_loop(SndEmit.SrcEmitExt, Snds.SndPropOut);
+			//Play rumble sound in a loop
+			this.snd.play_loop(SndEmit.SrcEmitRumble, Snds.Rumble);
+		}
+			
+		//Set pitch for exterior emitter and clamp it between 0 and 5
+		this.snd.set_pitch(SndEmit.SrcEmitExt, Clamp(eng_rpm/1300.0, 0.0, 5.0));
+		//Set gain for exterior engine sound and clamp it between 0 and 1
+		this.snd.set_gain (Snds.SndEngOut, Clamp(eng_rpm/1500.0, 0.0, 1.0));
+
+		//Set pitch for rumble emitter and clamp it between 0 and 10
+		this.snd.set_pitch(SndEmit.SrcEmitRumble, Clamp((eng_rpm)/ 1300.0, 0.0, 10.0));
+		//Set gain for rumbling sound and clamp it between 0 and 1
+		this.snd.set_gain (Snds.Rumble, Clamp(eng_rpm / 1500.0, 0.0, 1.0));
+	}
+}
+else 
+{
+	//Stop all sounds, when engine is turned off and propeller stops rotating
+	this.snd.stop(SndEmit.SrcExhaustExt);
+	this.snd.stop(SndEmit.SrcExhaustInt);
+	this.snd.stop(SndEmit.SrcEmitRumble);
+	this.snd.set_gain (Snds.SndEngOut, 0.0);
+	this.snd.set_gain (Snds.SndPropOut, 0.0);
+	this.snd.set_gain (Snds.Rumble, 0.0);
+	this.snd.set_gain (Snds.SndEngInn, 0.0);
+	this.snd.set_gain (Snds.SndPropInn, 0.0);
+}	
+```

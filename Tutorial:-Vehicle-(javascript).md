@@ -2,7 +2,7 @@ Tutorial on how to make basic car in javascript.
 
 You can find the files belonging to this tutorial in Outerra/anteworld "Code" section in **"Tutorial vehicle"** folder. 
 
-https://github.com/Outerra/anteworld/tree/master/Tutorial%20vehicle
+https://github.com/Outerra/anteworld/tree/master/Tutorials/Tutorial%201%20-%20vehicle
 
 # Version 0 - Info
 "**this.**" is used to refer to the current instance of an object, in which the code is being executed
@@ -107,7 +107,7 @@ In "**register_axis()**" function you can have 5 parameters:
 register_axis(action, options, handler, defval, group)
 ```	
 "**Options**" properties in register_axis(), you can use:	
-* **vel*** - max rate of value change (saturated) per second during key press (defines how fast the axis value changes when key is pressed)
+* **vel** - max rate of value change (saturated) per second during key press (defines how fast the axis value changes when key is pressed)
 * **acc** - max rate of initial velocity change per second during key press (controls the key press response swiftnes)
 * **center** - centering speed per second, 0 for no centering (defines how fast the axis value returns to default, when key is released)
 * **minval** - minimum value to clamp to, it's often desired to have a 0..1 range instead of the default -1..1 range (should be >= -1 for compatibility with joystick)
@@ -722,7 +722,7 @@ this.snd = this.sound();
 ```
 ***
 ### In function engine() 
-Add functions to play engine sounds, function play_sound() is used to play sound once (**first parameter** is emitter (source ID) and **second parameter** is sound (sound ID)) and function enqueue_loop() is used to play sound in loop (parameters are the same as in play_sound() function)
+Add functions to play engine sounds, function play_sound() is used to play sound once (**first parameter** is emitter (source ID) and **second parameter** is sound (sound ID)) and function enqueue_loop() in this case is used to play sound in loop after the previous sound ends (parameters are the same as in play_sound() function)
 ```c
 function engine(start)
 {

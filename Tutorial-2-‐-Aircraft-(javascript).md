@@ -18,13 +18,18 @@ https://jsbsim.sourceforge.net/aeromatic2.html
 
 **For more details, click the links bellow:** 
 
+https://jsbsim.sourceforge.net/JSBSimReferenceManual.pdf
+
 https://wiki.flightgear.org/JSBSim
+
+https://github.com/Outerra/anteworld/wiki/Aircraft
+
+https://github.com/Outerra/anteworld/wiki/JSB
 
 https://github.com/JSBSim-Team/jsbsim/wiki
 
-https://jsbsim.sourceforge.net/JSBSimReferenceManual.pdf
-
 https://jsbsim.sourceforge.net/links.html
+
 # Tutorial
 ## Aeromatic configuration files
 First of all, we have to generate the aircraft configuration files using **Aeromatic**. 
@@ -266,7 +271,7 @@ this.set_fps_camera_pos({x:0, y:1, z:1.4});
 ```
 **Set initial value for JSBSim properties (optional).**
 
-You can find JSBSim native properties in the **JSBSim reference manual**, on pages **152 - 155**, but not all will work in Outerra.
+You can find JSBSim properties on [Outerra JSB wiki](https://github.com/Outerra/anteworld/wiki/JSB) and in the [JSBSim reference manual](https://jsbsim.sourceforge.net/JSBSimReferenceManual.pdf) on pages **152 - 155**, but not all will work in Outerra.
 
 The **JSBSim structure** property tree includes a **"root-node"**, **"sub-nodes"** (like subdirectories) and **"end-nodes"** (properties)
 ```c

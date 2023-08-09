@@ -152,6 +152,7 @@ Wheel steering and brake configurations are made in **"BOGEY"** contact type.
   <retractable>0</retractable>
 </contact>
 ```
+You can find more informations about ground reactions on [wiki.flightgear.org/JSBSim_GroundReactions](https://wiki.flightgear.org/JSBSim_GroundReactions)
 ***
 ## In .objdef file 
 Like in vehicle tutorial, here we also have to make some configuration in **.objdef** file of our model.

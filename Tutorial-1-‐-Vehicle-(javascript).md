@@ -200,14 +200,8 @@ function simulation_step(dt)
 
 ### Basic code for the vehicle to move
 ```c
-var Wheels = {
-    FLwheel : 0,	//front left wheel
-    FRwheel : 1,	//front right wheel
-    RLwheel : 2,	//rear left wheel
-    RRwheel : 3		//rear right wheel 
-}
-
-var EngineForce = 15000.0;
+var FLwheel, FRwheel, RLwheel, RRwheel, Started;
+var EngineForce = 25000.0;
 var BrakeForce = 5000.0;
 var MaxKmh = 200;
 var ForceLoss = EngineForce / (0.2*MaxKmh + 1);
@@ -225,12 +219,13 @@ function init_chassis()
 		grip: 1,
 	};
 
-	Wheels.FLwheel = this.add_wheel('wheel_l0', wheelparam); //front left wheel (will have ID 0)
-	Wheels.FRwheel = this.add_wheel('wheel_r0', wheelparam); //front right wheel (will have ID 1)
-	Wheels.RLwheel = this.add_wheel('wheel_l1', wheelparam); //rear left wheel (will have ID 2)
-	Wheels.RRwheel = this.add_wheel('wheel_r1', wheelparam); //rear right wheel (will have ID 3)
+	FLwheel = this.add_wheel('wheel_l0', wheelparam); //front left wheel (will have ID 0)
+	FRwheel = this.add_wheel('wheel_r0', wheelparam); //front right wheel (will have ID 1)
+	RLwheel = this.add_wheel('wheel_l1', wheelparam); //rear left wheel (will have ID 2)
+	RRwheel = this.add_wheel('wheel_r1', wheelparam); //rear right wheel (will have ID 3)
 
 	this.register_event("car/engine/reverse", ReverseAction);
+	this.register_event("car/engine/on", EngineAction);
 
 	return {
 		mass: 1120.0,
@@ -243,21 +238,9 @@ function init_chassis()
 
 function init_vehicle()
 {	
+	Started = 0;
 	this.engdir = 1;
-	this.started = 0;
 	this.set_fps_camera_pos({x:-0.4, y:0.0, z:1.2});
-}
-
-function engine(start)
-{
-	if(start) 
-	{
-		this.started=1;
-	}
-	else 
-	{
-		this.started=0;
-	}
 }
 
 function ReverseAction(v)
@@ -266,9 +249,18 @@ function ReverseAction(v)
 	this.fade(this.engdir>0 ? "forward" : "reverse");
 }
 
+function EngineAction()
+{
+	Started = Started == 0 ? 1 : 0;
+	this.fade(Started == 1  ? "Engine ON" : "Engine OFF");
+}
+
 function update_frame(dt, engine, brake, steering, parking)
 {
 	var kmh = this.speed()*3.6;
+
+	if (Started == 1)
+	{
 	var redux = this.engdir>=0 ? 0.2 : 0.6;
 	engine = EngineForce*Math.abs(engine);
 	var force = (this.engdir>=0) == (kmh>=0)
@@ -277,19 +269,18 @@ function update_frame(dt, engine, brake, steering, parking)
 	force -= ForceLoss;
 	force = Math.max(0.0, Math.min(force, engine));
 	engine = force * this.engdir;
-
-	steering *= 0.6;
-	
-	this.steer(Wheels.FLwheel, steering);	//front left wheel
-	this.steer(Wheels.FRwheel, steering);	//front right wheel
-
-	if(this.started>0) 
-	{
-		this.wheel_force(Wheels.FLwheel, engine);
-		this.wheel_force(Wheels.FRwheel, engine);
 	}
 
+	steering *= 0.3;
+	
+	this.steer(FLwheel, steering);	//front left wheel
+	this.steer(FRwheel, steering);	//front right wheel
+	
+	this.wheel_force(FLwheel, engine);
+	this.wheel_force(FRwheel, engine);
+
 	brake *= BrakeForce;	
+	brake += 200;
 	this.wheel_brake(-1, brake);
 }
 ```
@@ -317,31 +308,33 @@ To "physics" assign "vehicle", so that our model can be affected by predefined p
 Now you can make the script
 ***
 ### In .js script
-Define global variables and make enum for wheels, which will then be represented as numbers (this is required, because some functions (steer, wheel_force, wheel_brake etc.) take integer parameters).
+Define global variables.
 ```c
-var Wheels = {
-    FLwheel : 0,	//front left wheel
-    FRwheel : 1,	//front right wheel
-    RLwheel : 2,	//rear left wheel
-    RRwheel : 3		//rear right wheel 
-}
-var EngineForce = 15000.0;
+var FLwheel, FRwheel, RLwheel, RRwheel, Started;
+var EngineForce = 25000.0;
 var BrakeForce = 5000.0;
 var MaxKmh = 200;
 var ForceLoss = EngineForce / (0.2*MaxKmh + 1);
 ```
 ***
 ### In function init_chassis()
-Bind to model wheel joint/bone (**first parameter**) and add physical parameters (**second parameter**) and assign them to "Wheels" enum variables, so that they can be represented as number (ID) that is later used in code.
+Bind to model wheel joint/bone (**first parameter**) and add physical parameters (**second parameter**).
+
+Function **add_wheel()** returns integer, which will be represented as **ID** of the wheel, that is later used in code( some functions take this ID as parameter(steer, wheel_force, wheel_brake etc.))
+
 ```c
-Wheels.FLwheel = this.add_wheel('wheel_l0', wheelparam); //front left wheel (will have ID 0)
-Wheels.FRwheel = this.add_wheel('wheel_r0', wheelparam); //front right wheel (will have ID 1)
-Wheels.RLwheel = this.add_wheel('wheel_l1', wheelparam); //rear left wheel (will have ID 2)
-Wheels.RRwheel = this.add_wheel('wheel_r1', wheelparam); //rear right wheel (will have ID 3)
+FLwheel = this.add_wheel('wheel_l0', wheelparam); //front left wheel (will have ID 0)
+FRwheel = this.add_wheel('wheel_r0', wheelparam); //front right wheel (will have ID 1)
+RLwheel = this.add_wheel('wheel_l1', wheelparam); //rear left wheel (will have ID 2)
+RRwheel = this.add_wheel('wheel_r1', wheelparam); //rear right wheel (will have ID 3)
 ```
-Declare action handlers (inputs). In this case, ReverseAction function will be called, when reverse button is presssed ('R').
+Declare action handlers (inputs)
 ```c
+//ReverseAction function will be called, when reverse button is presssed ('R').
 this.register_event("car/engine/reverse", ReverseAction);
+
+//EngineAction function will be called, when engine ON/OFF button is presssed ('E')
+this.register_event("car/engine/on", EngineAction);
 ```
 ***
 ### In function init_vehicle()
@@ -349,27 +342,9 @@ It is required, that you initialize variables for your instance in init_vehicle(
 ```c
 function init_vehicle()
 {	
+Started = 0;
 this.engdir = 1;
-this.started = 0;
 this.set_fps_camera_pos({x:-0.4, y:0.0, z:1.2});
-}
-```
-***
-### In function engine()
-Function engine() is invoked, when engine has started or stopped (when you turn on/off the engine by pressing 'E', or in this case, when you accelerate while the engine is turned off (by pressing 'W')).
-
-Function takes "start" parameter (bool "start" - true for engine starting, false when stopping).
-```c
-function engine(start)
-{
-	if(start) 
-	{
-		this.started=1;
-	}
-	else 
-	{
-		this.started=0;
-	}
 }
 ```
 ***
@@ -387,42 +362,64 @@ function ReverseAction(v)
 }
 ```
 ***
+### In function EngineAction()
+Function EngineAction() is invoked, when engine has started or stopped (when you turn on/off the engine by pressing 'E'))
+```c
+function EngineAction()
+{
+	Started = Started == 0 ? 1 : 0;
+	this.fade(Started == 1  ? "Engine ON" : "Engine OFF");
+}
+```
+***
 ### In function update_frame()
-Calculate force and direction, which will be applied on wheels to move the car.
+When the car has started, calculate force and direction, which will be applied on wheels to move the car.
 ```c
 var kmh = this.speed()*3.6;
-var redux = this.engdir>=0 ? 0.2 : 0.6;
-engine = EngineForce*Math.abs(engine);
-var force = (this.engdir>=0) == (kmh>=0)
-	? engine/(redux*Math.abs(kmh) + 1)
-	: engine;
-force -= ForceLoss;
-force = Math.max(0.0, Math.min(force, engine));
-engine = force * this.engdir;
+if (Started == 1)
+{
+	//Calculate force, which will be applied on wheels to move the car
+	var redux = this.engdir>=0 ? 0.2 : 0.6;
+	engine = EngineForce*Math.abs(engine);
+	var force = (this.engdir>=0) == (kmh>=0)
+		? engine/(redux*Math.abs(kmh) + 1)
+		: engine;
+	force -= ForceLoss;
+	force = Math.max(0.0, Math.min(force, engine));
+		
+	//Calculate force and direction, which will be used to add force to wheels
+	engine = force * this.engdir;
+}
 ```
-If car has started, use wheel_force() function to apply propelling force on wheel (in this case, the car also starts automatically, when you press "W"), **first parameter** in wheel_force() is the wheel, we want to affect (takes the wheel ID, in this case, the car has front-wheel drive) and **second parameter** is the force, you want to exert on the wheel hub in fwd/bkw direction (in Newtons)
+If car has started, use wheel_force() function to apply propelling force on wheel, **first parameter** in wheel_force() is the wheel, we want to affect (takes the wheel ID, in this case, the car has front-wheel drive) and **second parameter** is the force, you want to exert on the wheel hub in fwd/bkw direction (in Newtons)
 
 In wheel_force() function, you can also use -1 as **first parameter** (instead wheel ID), this will affect all wheels.
 ```c
 if(this.started>0) 
 {
-	this.wheel_force(Wheels.FLwheel, engine);
-	this.wheel_force(Wheels.FRwheel, engine);
+	this.wheel_force(FLwheel, engine);
+	this.wheel_force(FRwheel, engine);
 }
 ```
 Define steering sensitivity and use steer() function to steer wheels by setting angle, **first parameter** is the wheel you want to affect (takes the wheel ID) and **second parameter** is the angle in radians, to steer the wheel.
 
 In steer() function, you can also use -2 as **first parameter** (instead of wheel ID), this will affect first two wheels
 ```c
-steering *= 0.6;	
-this.steer(Wheels.FLwheel, steering);	//front left wheel
-this.steer(Wheels.FRwheel, steering);	//front right wheel
+steering *= 0.3;	
+this.steer(FLwheel, steering);	//front left wheel
+this.steer(FRwheel, steering);	//front right wheel
 ```
+Calculate the brake value, and use it in wheel_brake() function, to affect the wheels when you are braking, this function also takes wheel as **first parameter** (in this case we want to affect all wheels, therefore -1) and braking force as **second parameter**.
+
 Originally "brake" has value between 0..1, you have to multiply it by "BrakeForce" to have enough force to brake.
 
-Calculate the brake value, and use it in wheel_brake() function, to affect the wheels when you are braking, this function also takes wheel as **first parameter** (in this case we want to affect all wheels, therefore -1) and braking force as **second parameter**.
+Also add some rolling friction, so that the car slowly stops, when not accelerating.
 ```c
-brake *= BrakeForce;	
+brake *= BrakeForce;
+	
+//Add rolling friction
+brake += 200;
+
 this.wheel_brake(-1, brake);
 ```
 # Version 2 - Animations
@@ -491,7 +488,7 @@ if(kmh > SpeedGaugeMin)
 {
 this.geom.rotate_joint_orig(SpeedGauge, (kmh - SpeedGaugeMin) * RadPerKmh, {x:0,y:1,z:0});    
 }
-this.geom.rotate_joint_orig(SteerWheel, 8*steering, {z:1});
+this.geom.rotate_joint_orig(SteerWheel, 10.5*steering, {z:1});
 ```
 Call "this.animate_wheels()" function to animate wheels, this method simplifies the animation of wheels for basic cases, without needing to animate the model via the geomob
 ```c
@@ -668,51 +665,52 @@ this.light_mask(RevMask, this.engdir<0);
 ***
 ### In function update_frame()
 
-Add code to apply brake light mask (BrakeMask) on brake lights, when brake value is bigger than 0 (activate brake lights)
+Add code to apply brake light mask (BrakeMask) on brake lights, when brake value is bigger than 0 (activate brake lights).
+
+//**Note:** add this code **before ** adding **rolling friction** to brakes.
 ```c
 this.light_mask(BrakeMask, brake>0);
 ```
-Calculate blinking time, which will affect turn signal lights
+Calculate blinking time, which will affect turn signal lights and apply light mask for turn lights, depending of which action was handled (left turn lights, right turn lights or all turn lights (emergency)), they will then turn on and off, depending on the "blink" value
+
 ```c
-this.time += dt;
-var blt = this.time*0.85;
-var blink = (blt - Math.floor(blt)) > 0.47 ? 1 : 0;
+if(this.lturn || this.rturn || this.emer)
+{
+	this.time += dt;
+	var blt = this.time*0.85;
+	var blink = (blt - Math.floor(blt)) > 0.47 ? 1 : 0;
+	this.light_mask(TurnLeftMask, blink&(this.lturn|this.emer));
+	this.light_mask(TurnRightMask, blink&(this.rturn|this.emer));
+}
+else
+{
+	this.light_mask(TurnLeftMask, false);
+	this.light_mask(TurnRightMask, false);
+}
 ```
-Apply light mask for turn lights, depending of which action was handled (left turn lights, right turn lights or all turn lights (emergency)), which will then turn on and off, depending on the "blink" value
-```c
-this.light_mask(TurnLeftMask, blink&(this.lturn|this.emer));
-this.light_mask(TurnRightMask, blink&(this.rturn|this.emer));
-```
+
 # Version 4 - Sounds
 **To add sounds, you have to do following steps**
 
-Declare sound variables in enum, which will be represented as numbers (this is required, because some functions (play_sound, enqueue_loop, is_looping etc.) take integer parameters).
+Declare sounds and sound emmiter variables
 ```c
-var Sounds = {
-    Starter : 0,	
-    EngineON : 1,		
-    EngineOFF : 2,		
-}
-```
-
-Declare sound emitter variable in enum, which will be represented as numbers (this is required, because some functions (play_sound, enqueue_loop, set_pitch etc.) take integer parameters)
-
-```c
-var SndEmit = {
-    SndEmitExhaust : 0
-}
+var SndStarter, SndEngineON, SndEngineOFF, SndEmitExhaust;
 ```
 ***
 ### In function init_chassis()
-Load sound samples (located in "sounds" folder) using load_sound() function (takes string filename (audio file name, possibly with path) as parameter) and assign them to "Sounds" enum variables, so that they can be represented as number (ID) that is later used in code
+Load sound samples (located in "sounds" folder) using load_sound() function (takes string filename (audio file name, possibly with path) as parameter) 
+
+Function load_sound() returns integer ID, which is later used in code(some functions take this ID as parameter(steer, wheel_force, wheel_brake etc.))
 ```c
-Sounds.Starter = this.load_sound("sounds/starter.ogg");		//will have ID 0
-Sounds.EngineON = this.load_sound("sounds/2714_on.ogg");	//will have ID 1
-Sounds.EngineOFF = this.load_sound("sounds/2714_off.ogg");	//will have ID 2
+SndStarter = this.load_sound("sounds/starter.ogg");	//will have ID 0
+SndEngineON = this.load_sound("sounds/2714_on.ogg");	//will have ID 1
+SndEngineOFF = this.load_sound("sounds/2714_off.ogg");	//will have ID 2
 ```
-Create sound emitter that will be used by the vehicle(takes joint/bone (from which we want the sound to emit) as parameter) and assign it to enum variable, so that it can be represented as number (ID) that is later used in code
+Create sound emitter that will be used by the vehicle(takes joint/bone (from which we want the sound to emit) as parameter) 
+
+Function add_sound_emitter() returns integer ID, which is later used in code
 ```c
-SndEmit.SndEmitExhaust = this.add_sound_emitter("exhaust_0_end");	//will have ID 0
+SndEmitExhaust = this.add_sound_emitter("exhaust_0_end");	//will have ID 0
 ```
 ***
 ### In function init_vehicle()
@@ -721,22 +719,21 @@ Initialize additional variable, function this.sound() lets us access the sounds,
 this.snd = this.sound();
 ```
 ***
-### In function engine() 
+### In function EngineAction() 
 Add functions to play engine sounds, function play_sound() is used to play sound once (**first parameter** is emitter (source ID) and **second parameter** is sound (sound ID)) and function enqueue_loop() in this case is used to play sound in loop after the previous sound ends (parameters are the same as in play_sound() function)
 ```c
-function engine(start)
+function EngineAction()
 {
-	if(start) 
+...
+	if(Started) 
 	{
-	...
-		this.snd.play_sound(SndEmit.SndEmitExhaust, Sounds.Starter);
-		//EngineON sound will be played, after Starter sound ends.
-		this.snd.enqueue_loop(SndEmit.SndEmitExhaust, Sounds.EngineON);
+		this.snd.play_sound(SndEmitExhaust, SndStarter);
+		//SndEngineON sound will be played, after SndStarter sound ends.
+		this.snd.enqueue_loop(SndEmitExhaust, SndEngineON);
 	}
 	else 
 	{
-	...
-		this.snd.play_sound(SndEmit.SndEmitExhaust, Sounds.EngineOFF);
+		this.snd.play_sound(SndEmitExhaust, SndEngineOFF);
 	}
 }
 ```
@@ -745,7 +742,7 @@ function engine(start)
 Add code, to be able to move only after "starter" sound ends (without this, the car could move even while the engine is starting), and add it before wheel_force() functions
 ```c
 //Add this code before wheel_force() functions
-if(!this.snd.is_looping(Sounds.Starter))
+if(!this.snd.is_looping(SndStarter))
 {
 engine = 0;
 }
@@ -756,40 +753,26 @@ Function max_rpm() returns rpm of the fastest revolving wheel.
 
 Function set_pitch() is used to set the pitch for emitter, **first parameter** is emitter and **second parameter** is pitch value (this will affect all sounds emitted from this emitter)
 ```c
-if(this.started>0) 
+if(Started==1) 
 {
 	var rpm = this.max_rpm();
 	var pitch = Math.abs(kmh/40) + Math.abs(rpm/200.0);
 	var g = rpm>0 ? Math.floor(pitch) : 0;
 	var f = pitch - g;
 	f += 0.5*g;
-	this.snd.set_pitch(SndEmit.SndEmitExhaust, 0.5*f + 1.0);
+	this.snd.set_pitch(SndEmitExhaust, (0.5 * f) + 1.0);
 }
 ```
 
 # Full code example
 ```c
-var Wheels = {
-    FLwheel : 0,	
-    FRwheel : 1,	
-    RLwheel : 2,	
-    RRwheel : 3		 
-}
-
-var Sounds = {
-    Starter : 0,	
-    EngineON : 1,		
-    EngineOFF : 2,		
-}
-
-var SndEmit = {
-    SndEmitExhaust : 0
-}
+//*****Version 4 - Sounds*****
+var SndStarter, SndEngineON, SndEngineOFF, SndEmitExhaust;
 var BrakeMask,RevMask,TurnLeftMask,TurnRightMask;
-var SteerWheel, SpeedGauge, AccelPedal, BrakePedal, DriverDoor;
+var SteerWheel, SpeedGauge, AccelPedal, BrakePedal, DriverDoor, FLwheel, FRwheel, RLwheel, RRwheel, Started;
 var SpeedGaugeMin = 10.0;
 var RadPerKmh = 0.018325957;
-var EngineForce = 15000.0;
+var EngineForce = 25000.0;
 var BrakeForce = 5000.0;
 var MaxKmh = 200;
 var ForceLoss = EngineForce / (0.2*MaxKmh + 1);
@@ -807,10 +790,10 @@ function init_chassis()
 		grip: 1,
 	};
 	
-	Wheels.FLwheel = this.add_wheel('wheel_l0', wheelparam); 
-	Wheels.FRwheel = this.add_wheel('wheel_r0', wheelparam); 
-	Wheels.RLwheel = this.add_wheel('wheel_l1', wheelparam); 
-	Wheels.RRwheel = this.add_wheel('wheel_r1', wheelparam);
+	FLwheel = this.add_wheel('wheel_l0', wheelparam); 
+	FRwheel = this.add_wheel('wheel_r0', wheelparam); 
+	RLwheel = this.add_wheel('wheel_l1', wheelparam); 
+	RRwheel = this.add_wheel('wheel_r1', wheelparam); 
 
 	var body = this.get_geomob(0);
 	SteerWheel = body.get_joint('steering_wheel');		
@@ -820,6 +803,7 @@ function init_chassis()
 	DriverDoor = body.get_joint('door_l0');	
 	
 	this.register_event("car/engine/reverse", ReverseAction); 
+	this.register_event("car/engine/on", EngineAction);
 	this.register_axis("car/controls/open", {minval:0, center:0, vel:0.6}, function(v) {
 		var doorax = {z:-1};
 		var doorangle = v * 1.5;
@@ -883,11 +867,10 @@ function init_chassis()
 	this.add_spot_light({x:-0.45,y:2.2,z:0.68}, {y:1}, lightprop); 	//left main light
 	this.add_spot_light({x:0.45,y:2.2,z: 0.68}, {y:1}, lightprop);	//right main light
 
-	Sounds.Starter = this.load_sound("sounds/starter.ogg");		//will have ID 0
-	Sounds.EngineON = this.load_sound("sounds/2714_on.ogg");	//will have ID 1
-	Sounds.EngineOFF = this.load_sound("sounds/2714_off.ogg");	//will have ID 2
-
-	SndEmit.SndEmitExhaust = this.add_sound_emitter("exhaust_0_end");	//will have ID 0
+	SndStarter = this.load_sound("sounds/starter.ogg");		//will have ID 0
+	SndEngineON = this.load_sound("sounds/2714_on.ogg");	//will have ID 1
+	SndEngineOFF = this.load_sound("sounds/2714_off.ogg");	//will have ID 2
+	SndEmitExhaust = this.add_sound_emitter("exhaust_0_end");	//will have ID 0
 
 	return {
 		mass: 1120.0,
@@ -903,25 +886,10 @@ function init_vehicle()
 	this.time = 0;
 	this.lturn = this.rturn = this.emer = 0;
 	this.geom = this.get_geomob(0);
+	Started = 0;
 	this.engdir = 1;
-	this.started = 0;
   	this.set_fps_camera_pos({x:-0.4, y:0.0, z:1.2});
 	this.snd = this.sound();
-}
-
-function engine(start)
-{
-	if(start) 
-	{
-		this.started=1;
-		this.snd.play_sound(SndEmit.SndEmitExhaust, Sounds.Starter);
-		this.snd.enqueue_loop(SndEmit.SndEmitExhaust, Sounds.EngineON);
-	}
-	else 
-	{
-		this.started=0;
-		this.snd.play_sound(SndEmit.SndEmitExhaust, Sounds.EngineOFF);
-	}
 }
 
 function ReverseAction(v)
@@ -929,6 +897,22 @@ function ReverseAction(v)
 	this.engdir = this.engdir>=0 ? -1 : 1;
 	this.fade(this.engdir>0 ? "forward" : "reverse");
 	this.light_mask(RevMask, this.engdir<0);
+}
+
+function EngineAction()
+{
+	Started = Started == 0 ? 1 : 0;
+	this.fade(Started == 1  ? "Engine ON" : "Engine OFF");
+	
+	if(Started) 
+	{
+		this.snd.play_sound(SndEmitExhaust, SndStarter);
+		this.snd.enqueue_loop(SndEmitExhaust, SndEngineON);
+	}
+	else 
+	{ 
+		this.snd.play_sound(SndEmitExhaust, SndEngineOFF);
+	}
 }
 
 function update_frame(dt, engine, brake, steering, parking)
@@ -940,6 +924,9 @@ function update_frame(dt, engine, brake, steering, parking)
 	this.geom.move_joint_orig(AccelPedal, accelax)
 	
 	var kmh = this.speed()*3.6;
+	
+	if (Started == 1)
+	{
 	var redux = this.engdir>=0 ? 0.2 : 0.6;
 	engine = EngineForce*Math.abs(engine);
 	var force = (this.engdir>=0) == (kmh>=0)
@@ -948,50 +935,58 @@ function update_frame(dt, engine, brake, steering, parking)
 	force -= ForceLoss;
 	force = Math.max(0.0, Math.min(force, engine));
 	engine = force * this.engdir;
-
-	if(!this.snd.is_looping(Sounds.Starter))
+	}
+	
+	//Add this code before wheel_force() functions
+	if(!this.snd.is_looping(SndStarter))
 	{
 	engine = 0;
 	}
 	
-	if(this.started>0) 
-	{
-		this.wheel_force(Wheels.FLwheel, engine);
-		this.wheel_force(Wheels.FRwheel, engine);
-	}
+	this.wheel_force(FLwheel, engine);
+	this.wheel_force(FRwheel, engine);
 	
 	if(kmh > SpeedGaugeMin)
 	{
         this.geom.rotate_joint_orig(SpeedGauge, (kmh - SpeedGaugeMin) * RadPerKmh, {x:0,y:1,z:0});    
-        }
+    }
 	
-	steering *= 0.6;
-	this.steer(Wheels.FLwheel, steering);	//front left wheel
-	this.steer(Wheels.FRwheel, steering);	//front right wheel
-	this.geom.rotate_joint_orig(SteerWheel, 8*steering, {z:1});
+	steering *= 0.3;
+	this.steer(FLwheel, steering);	//front left wheel
+	this.steer(FRwheel, steering);	//front right wheel
+	this.geom.rotate_joint_orig(SteerWheel, 10.5*steering, {z:1});
+
+	this.light_mask(BrakeMask, brake>0);
 
 	brake *= BrakeForce; 
+	brake += 200;
 	this.wheel_brake(-1, brake);
 	this.animate_wheels();
 
-	this.time += dt;
-	var blt = this.time*0.85;
-	var blink = (blt - Math.floor(blt)) > 0.47 ? 1 : 0;
+	if(this.lturn || this.rturn || this.emer)
+	{
+		this.time += dt;
+		var blt = this.time*0.85;
+		var blink = (blt - Math.floor(blt)) > 0.47 ? 1 : 0;
+		
+		this.light_mask(TurnLeftMask, blink&(this.lturn|this.emer));
+		this.light_mask(TurnRightMask, blink&(this.rturn|this.emer));
+	}
+	else
+	{
+		this.light_mask(TurnLeftMask, false);
+		this.light_mask(TurnRightMask, false);
+	}
 	
-	this.light_mask(BrakeMask, brake>0);
-	this.light_mask(TurnLeftMask, blink&(this.lturn|this.emer));
-	this.light_mask(TurnRightMask, blink&(this.rturn|this.emer));
-	
-	if(this.started>0) 
+	if(Started==1) 
 	{
 		var rpm = this.max_rpm();
 		var pitch = Math.abs(kmh/40) + Math.abs(rpm/200.0);
 		var g = rpm>0 ? Math.floor(pitch) : 0;
 		var f = pitch - g;
-		f += 0.5*g;
-		this.snd.set_pitch(SndEmit.SndEmitExhaust, 0.5*f + 1.0);
+		f += 0.5 * g;
+		this.snd.set_pitch(SndEmitExhaust, (0.5 * f) + 1.0);
 	}
 }
-
 ```
 ***

@@ -10,6 +10,7 @@ Welcome to the Anteworld wiki!
 * [Materials](https://github.com/Outerra/anteworld/wiki/Materials)
 * [Thermal materials](https://github.com/Outerra/anteworld/wiki/Thermal-materials)
 * [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance%20Painter)
+* [Recolorizing models] (https://github.com/Outerra/anteworld/wiki/Recolorizing-models)
 ## Vehicles
 * [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle)
 * [Vehicle Parameters](https://github.com/Outerra/anteworld/wiki/Vehicle%20Parameters)

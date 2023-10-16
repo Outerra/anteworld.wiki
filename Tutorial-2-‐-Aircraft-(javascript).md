@@ -1,6 +1,6 @@
 Tutorial on how to make basic aircraft (**Diamond DA40-NG**) in javascript.
 
-You can find the files belonging to this tutorial in Outerra/anteworld "Code" section in "Tutorials/Tutorial 2 - aircraft" folder.
+You can find the files belonging to this tutorial and complete code in Outerra/anteworld "Code" section in "Tutorials/Tutorial 2 - aircraft" folder.
 
 https://github.com/Outerra/anteworld/tree/master/Tutorials/Tutorial%202%20-%20aircraft
 # Info 
@@ -154,6 +154,7 @@ Wheel steering and brake configurations are made in **"BOGEY"** contact type.
 </contact>
 ```
 If you insist on having castered wheel, but have problem mentioned above, you can try to add or change wheel orientation.
+
 **Example**
 ```c
   <contact type="BOGEY" name="TAIL">
@@ -187,7 +188,7 @@ Other parameters, are defined the same way, as with vehicles, mentioned in tutor
 "variants" : [],
 "fdm_root_dir" : "./FDM/",
 ```
-If you have problems with visible meshes, that should be hidden, when the model is instantiated, you can set the mesh to be hidden as default by adding "hidden_meshes" property and name of the mesh(es), you want to be hidden by default (in this case "propel_blur#0@0").
+If you have problems with visible meshes, that should be hidden, when the model is instantiated, you can set the mesh to be hidden as default by adding **"hidden_meshes"** property and name of the mesh(es), you want to be hidden by default (in this case "propel_blur#0@0").
 
 **Note:** you can find model meshes in **"Scene editor"->"Entity properties"->"Visual LODs"**.  
 ```c

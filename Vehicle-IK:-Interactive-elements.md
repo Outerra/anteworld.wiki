@@ -55,7 +55,7 @@ if not defined: current bone is used as handle
 ```
 
 ### ot_controlbone_action <string>
-format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[steps];[channels]
+format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[positions];[channels]
 
 example: car/lights/main;5;1000;0;0;1;;
 
@@ -94,10 +94,10 @@ if defined: maximum value
 if not defined: default 1.0 is used
 ```
 
-**steps <optional>:**
+**positions <optional>:**
 ```
-if defined: value granularity, number of steps between min/max
-if not defined: default 1 is used
+if defined: number of positions between min and max values including the endpoints, 0 = no stepping mode
+if not defined: default 0 is used
 ```
 
 **channels <optional>:**

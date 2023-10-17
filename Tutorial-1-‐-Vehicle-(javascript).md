@@ -164,7 +164,8 @@ When initializing variables for your instance, use "**this**" keyword for change
 
 **this.Started** creates "**Started**" variable for all instances of sample car, but future changes will affect only the current instance of an object, in which the code is being executed.
 
-**"this"** is also used to refer to already defined members from vehicle interface, such as **set_fps_camera_pos()** function (other member functions can be found on Outerra wiki). 
+**"this"** is also used for reference to **Outerra's internal interface**, that provides several methods that can be invoked via **this.method()** (other member functions can be found on Outerra wiki). 
+
 ```c
 function init_vehicle()
 {	
@@ -324,7 +325,7 @@ To "**matlib**" assign your .mtl file, which defines materials and textures.
 	"variants" : []
 }
 ```
-**Note:** When using c++ instead of javascript, assign to "script" the c++ class name, which you want to use for your model (for example class **cppvehicle**) with **@** prefix.
+**Note:** When using c++ instead of javascript, assign to "script" the name of c++ class, that implements interface (for example vehicle_plugin.dll), which you want to use for your model (for example class **cppvehicle**) with **@** prefix, which means, that implementation is native (c++).
 ```c
 "script" : "@cppvehicle", 
 ```

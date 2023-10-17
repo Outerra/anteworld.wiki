@@ -57,7 +57,7 @@ if not defined: current bone is used as handle
 ### ot_controlbone_action <string>
 **Format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[positions];[channels]**
 
-**Example:** car/lights/main;5;1000;0;0;1;;
+**Example:** vehicle/lights/main;5;1000;0;0;1;;
 
 **action_name:**
 ```

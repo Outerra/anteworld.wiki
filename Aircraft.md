@@ -7,8 +7,6 @@ Models imported as aircraft can be bound to a particular **JSBSim FDM** and give
 * **"physics"** - refers to the JSBSim configuration file, found in the program directory under the **jsbsim folder**. 
 * **"script"** - refers to a custom javascript file in the model directory that will be handling model animations, sounds and binding of the inputs to the underlying **JSBSim model**.
 
-**Note:** to **"script"** can also be assigned **c++ class**, instead of javascript file. In case of **c++ class**, you have to add class name with **@ as prefix** (for example **@vehicleclass**).
-
 ## Aircraft script
 Aircraft script, referenced from **.objdef** file of a model, is used to define the link between the JSBSim model, 3D model and the input system.
 

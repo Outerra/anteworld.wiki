@@ -1,5 +1,5 @@
 This page describes how interactive elements can be set up in models so that they can be used by Outerra engine.
-Multiple properties can be configured for proper action binding, for more info about action binding read "bin/defaults/iomap/readme.txt" located in outerra directory.
+Multiple properties can be configured for proper action binding, for more info about action binding read **"bin/defaults/iomap/readme.txt"** located in outerra directory.
 
 # Bone properties
 
@@ -33,9 +33,9 @@ TODO
 
 ## Description
 ### ot_controlbone_type <string>
-format: type;[handles]
+**Format: type;[handles]**
 
-example: "lever;door_handle_out,door_handle_in"
+**Example:** "lever;door_handle_out,door_handle_in"
 
 **type:**
 one of following
@@ -55,9 +55,9 @@ if not defined: current bone is used as handle
 ```
 
 ### ot_controlbone_action <string>
-format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[positions];[channels]
+**Format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[positions];[channels]**
 
-example: car/lights/main;5;1000;0;0;1;;
+**Example:** car/lights/main;5;1000;0;0;1;;
 
 **action_name:**
 ```
@@ -73,13 +73,13 @@ if not defined: default 1.0 is used
 **acceleration <optional>:**
 ```
 if defined: acceleration of value change
-if not defined: default 1000.0 is used
+if not defined: instant acceleration is used
 ```
 
 **centering <optional>:**
 ```
 if defined: speed of value returning to 0.0
-if not defined: default 0.0 is used (do not return to center)
+if not defined: default 0.5 is used
 ```
 
 **min value <optional>:**
@@ -96,7 +96,8 @@ if not defined: default 1.0 is used
 
 **positions <optional>:**
 ```
-if defined: number of positions between min and max values including the endpoints, 0 = no stepping mode
+if defined: number of positions between min and max values
+if positions == 1: object acts as button, after releasing, it returns to default position
 if not defined: default 0 is used
 ```
 
@@ -107,9 +108,9 @@ if not defined: default 0 is used
 ```
 
 ### ot_controlbone_animation <string>
-format: type;[min];[max]
+**Format: type;[min];[max]**
 
-example: "rX;-15;15"
+**Example:** "rX;-15;15"
 
 **type:**
 one of following
@@ -146,39 +147,39 @@ if not defined: default value by table below is used
 ### button
 Bone representing button should have the Y axis in direction of button movement and Z axis in "up" direction (where fingernail should be oriented).
 
-Example:
+**Example:**
 
 ![](https://user-images.githubusercontent.com/10100912/81835359-75812700-9542-11ea-8520-82fffb073ef3.png)
 
 ### slider
 Bone representing slider should have the Y axis in direction towards slider and Z axis in "up" direction (where fingernail should be oriented).
 
-Example:
+**Example:**
 
 ![](https://user-images.githubusercontent.com/10100912/81837294-f6412280-9544-11ea-9ae5-426abf1f8f5b.png)
 
 ### knob
 Bone representing knob should have the Y axis in direction as axis of knob rotation and Z axis "up" direction (where index and middle fingernail should be oriented).
 
-Example:
+**Example:**
 
 ![](https://user-images.githubusercontent.com/10100912/81834934-ef64e080-9541-11ea-81db-ca589c42e926.png)
 
 ### lever
 Bone representing lever should have the X axis in opposite direction as lever and Z axis in direction where palm should be located (Y axis then determine where fingers will be).
 
-Note: usually lever control also defines "control_handles" property, as position where hand holds lever is different as point of rotation / translation.
+**Note:** usually lever control also defines "control_handles" property, as position where hand holds lever is different as point of rotation / translation.
 
-Example:
+**Example:**
 
 ![](https://user-images.githubusercontent.com/10100912/81931353-3e665080-95ea-11ea-9393-15c8b43e890f.png)
 
 ### shaft
 Bone representing shaft should have the Z axis pointing out of them. Hand will "grab" the X axis.
 
-Note: usually lever control also defines "control_handles" property, as position where hand holds lever is different as point of rotation / translation.
+**Note:** usually lever control also defines **"control_handles"** property, as position where hand holds lever is different as point of rotation / translation.
 
-Example:
+**Example:**
 
 ![](https://user-images.githubusercontent.com/10100912/81907365-eae30b00-95c7-11ea-8b92-44cfe111e166.png)
 
@@ -187,7 +188,7 @@ Example:
 ## Control animation
 
 ### Defaults
-If "ot_controlbone_animation" is not defined, defaults by "ot_controlbone_type" are used.
+If **"ot_controlbone_animation"** is not defined, defaults by **"ot_controlbone_type"** are used.
 ```
           |     type      |    min    |    max    
 --------------------------------------------------

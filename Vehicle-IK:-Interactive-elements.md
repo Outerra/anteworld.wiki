@@ -96,7 +96,7 @@ if not defined: default 1.0 is used
 
 **positions <optional>:**
 ```
-if defined: number of positions between min and max values
+if defined: number of fixed positions between min and max values or 0 for continuous values
 if positions == 1: object acts as button, after releasing, it returns to default position
 if not defined: default 0 is used
 ```

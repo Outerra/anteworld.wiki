@@ -15,9 +15,9 @@ You should have at least **init_chassis()**, **init_vehicle()** and **update_fra
 
 Function **init_chassis()** is invoked only when the model is first time loaded, or upon reload, this is used to define the vehicle construction, binding bones(steering wheel, gauges, etc.), adding wheels, lights, sounds, sound emitters, action handlers, etc. 
 
-These things can be made only in init_chassis().
+These things can be made only in **init_chassis()**.
 
-init_chassis() can have string params - extra parameters from .objdef file.
+init_chassis() can have string params - extra parameters from **.objdef** file.
 
 **Example:**
 ```c
@@ -73,9 +73,9 @@ Action handlers can be of two types: **event** and **value**.
 this.register_event("air/controls/eject", function() {...});
 this.register_button("air/controls/eject", function(v){...});
 ```	
-**Note:** register_button() is helper function, which internally calls register_event() on key press and also release.
+**Note: register_button()** is helper function for creating buttons, that should return to default position after releasing (without the need to use **register_axis()** and add "options" parameters).
 
-**Value handlers** are receiving a tracked value which is by default in -1..1 range. If user has the action bound to a joystick axis, the handler will receive the axis position. If it's bound to keyboard or joystick buttons, the value is tracked internally depending on the binding modes and the handler configuration.
+**Value handlers** are receiving a tracked value which is by default in **-1..1** range. If user has the action bound to a joystick axis, the handler will receive the axis position. If it's bound to keyboard or joystick buttons, the value is tracked internally depending on the binding modes and the handler configuration.
 
 **Examples**:	
 ```c
@@ -85,8 +85,11 @@ this.register_axis("air/heli/collective", options, function(v,dt) {...}, ...);
 Action handlers can have different parameters, depending on which handler you use.
 	
 **register_event()** can have 4 parameters:	
-* **action** - path to input binding (example: vehicle/lights/cabin - "**car**" is the name of .cfg file, in which we have the binding defined, "**lights**" is name of the group, to which it belongs and "**cabin**" is the name of the bound action (this action is bound to input "**shift+L**"))
-* **handler** - function, which is invoked whenever given event occurs or the tracked value changes as the result of the button state. This button can have 3 parameters("v" - the action value itself(integer for events or floating point for values); "dt" - elapsed time in seconds since the last frame; "ch" - is a channel id, which is useful for actions that can adress multiple channels (id 0 should be interpreted as "all channels", so that it remains compatible with single channel bindings)) 
+* **action** - path to input binding (example: vehicle/lights/cabin - "**car**" is the name of **.cfg** file, in which we have the binding defined, "**lights**" is name of the group, to which it belongs and "**cabin**" is the name of the bound action (this action is bound to input "**shift+L**"))
+* **handler** - function, which is invoked whenever given event occurs or the tracked value changes as the result of the button state. <br >It can have 3 parameters:
+<br>**"v"** - the action value itself(integer for events or floating point for values) 
+<br>**"dt"** - elapsed time in seconds since the last frame 
+<br>**"ch"** - is a channel id, which is useful for actions that can adress multiple channels (id 0 should be interpreted as "all channels", so that it remains compatible with single channel bindings)) 
 * **group** (optional) - event group id, in case you want to enable/disable groups of actions on seat change
 * **channels** (optional) - number of extra channels supported by the handler
 ```c

@@ -73,7 +73,7 @@ Action handlers can be of two types: **event** and **value**.
 this.register_event("air/controls/eject", function() {...});
 this.register_button("air/controls/eject", function(v){...});
 ```	
-**Note: register_button()** is helper function for creating buttons, that should return to default position after releasing (without the need to use **register_axis()** and add "options" parameters).
+**Note:** function **register_button()** is helper function using **register_axis()** with predefined parameters for creating buttons, that should return to default position after releasing (it is similar to using **register_axis()** with **"positions: 1"**, without the need to specify additional **"optional"** parameters).
 
 **Value handlers** are receiving a tracked value which is by default in **-1..1** range. If user has the action bound to a joystick axis, the handler will receive the axis position. If it's bound to keyboard or joystick buttons, the value is tracked internally depending on the binding modes and the handler configuration.
 
@@ -118,6 +118,8 @@ register_axis(action, options, handler, defval, group)
 * **maxval** - maximum value to clamp to (should be <= +1 for compatibility with joystick)
 * **positions** - number of positions/steps between minval and maxval, for example light switch on train has 4 positions, his minval is 0 and maxval is 3, when coresponding input is pressed, the switch will jump between 0,1,2 and 3
 * **channels** - number of extra channels supported by the handler (max 7)
+
+**Note:** if you want an button, which returns to default position after release, you can add **"positions: 1"** as parameter in **"options"**, or use **register_button()**. 
 
 The **vel** and **center** values can be negative, in that case the actual speed is multiplied by **-e^(-kmh/steering_threshold)**. This can be used for steering, with centering going slower at slower vehicle speeds or to slow down steering speed at higher vehicle speeds.
 

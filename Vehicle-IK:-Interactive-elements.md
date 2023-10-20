@@ -1,25 +1,38 @@
-This page describes how interactive elements can be set up in models so that they can be used by Outerra engine.
-Multiple properties can be configured for proper action binding, for more info about action binding read **"bin/defaults/iomap/readme.txt"** located in outerra directory.
+This page describes how interactive elements (also called "knobs" for short) can be configured in models so that they can be imported and used by Outerra engine.
+Multiple properties can be configured for proper action binding, for more info about action binding read **"bin/defaults/iomap/readme.txt"** located in Outerra directory.
 
 # Bone properties
 
-The control elements (control bones) are defined by setting custom attributes to a bone inside your 3D editor. The parameters used by Outerra are following:
+Interactive elements (knobs) are defined by setting custom properties to the bone inside your 3D editor. The parameters read by Outerra are following:
 
-```
-"ot_controlbone_type" <string>
-"ot_controlbone_action" <string>
-"ot_controlbone_animation" <string>
+```c
+"ot_knob_type" <string> //from list of predefined names
+"ot_knob_handles" <string>
+
+"ot_knob_action_name" <string>
+"ot_knob_action_velocity" <float>
+"ot_knob_action_acceleration" <float>
+"ot_knob_action_centering" <float>
+"ot_knob_action_min_value" <float>
+"ot_knob_action_max_value" <float>
+"ot_knob_action_positions" <integer>
+"ot_knob_action_channel" <integer>
+
+"ot_knob_anim_type" <string> //from list of predefined names
+"ot_knob_anim_min" <float>
+"ot_knob_anim_max" <float>
 ```
 
 ***
 
 ## How to set properties
 ### Blender
-1) Select the bone you want to edit
-2) Select object rollout
-3) Add each property you want and set its value
-or use blender plugin
-https://github.com/Outerra/anteworld/tree/master/blender/2.80/ot_control_bones
+1) Select armature object and use Edit mode
+2) Select the bone you want to edit
+2) Select bone properties in Property window
+3) Add custom property you want ("ot_knob_type" is mandatory) and set its value
+or better, use our blender plugin
+https://github.com/Outerra/anteworld/tree/master/blender/2.80/ot_knob_bones
 ### 3DS max
 1) Select the bone you want to be defining
 2) Open: Animation -> Parameter Editor...
@@ -32,99 +45,87 @@ TODO
 ***
 
 ## Description
-### ot_controlbone_type <string>
-**Format: type;[handles]**
+### ot_knob_type <string>
+Type of hand pose that would be used for interaction with knob.
 
-**Example:** "lever;door_handle_out,door_handle_in"
-
-**type:**
-one of following
+One of following:
 ```
 button    //< pressed by an index finger
 slider    //< held by thumb and index
 knob      //< held by thumb, index and middle finger
 lever     //< held by whole hand
-shaft     //< held by whole hand
+stick     //< held by whole hand
 ```
 
-**handles <optional>:**
-comma separated list of bone names used as handles for this element
+### ot_knob_handles <string>
+Comma separated list of bone names used as handles for this element.
 ```
 if defined: any bone defined in list can be interacted for handling current element
 if not defined: current bone is used as handle
 ```
 
-### ot_controlbone_action <string>
-**Format: action_name;[max velocity];[acceleration];[centering];[min value];[max value];[positions];[channels]**
-
-**Example:** vehicle/lights/main;5;1000;0;0;1;;
-
-**action_name:**
+### ot_knob_action_name <string>
 ```
 action path from iomap definition
+or empty if knob is just visual and doesn't have any action
 ```
 
-**max velocity <optional>:**
+### ot_knob_action_velocity <float>
 ```
-if defined: maximum velocity of value change
-if not defined: default 1.0 is used
-```
-
-**acceleration <optional>:**
-```
-if defined: acceleration of value change
-if not defined: instant acceleration is used
+if defined: maximum velocity of action value change
+if not defined: default from table below is used
 ```
 
-**centering <optional>:**
+### ot_knob_action_acceleration <float>
 ```
-if defined: speed of value returning to 0.0
-if not defined: default 0.5 is used
-```
-
-**min value <optional>:**
-```
-if defined: minimum value
-if not defined: default -1.0 is used
+if defined: acceleration of action value change
+if not defined: default from table below is used
 ```
 
-**max value <optional>:**
+### ot_knob_action_centering <float>
 ```
-if defined: maximum value
-if not defined: default 1.0 is used
+if defined: speed of value returning to 0.0 action value
+if not defined: default from table below is used
 ```
 
-**positions <optional>:**
+### ot_knob_action_min_value <float>
+```
+if defined: minimum action value
+if not defined: default from table below is used
+```
+
+### ot_knob_action_max_value <float>
+```
+if defined: maximum action value
+if not defined: default from table below is used
+```
+
+### ot_knob_action_positions <integer> in interval <0, 255>
 ```
 if defined: number of fixed positions between min and max values or 0 for continuous values
 if positions == 1: object acts as button, after releasing, it returns to default position
+if not defined: default from table below is used
+```
+
+### ot_knob_action_channel <integer> in interval <0, 7>
+```
+if defined: channel number used by the knob
 if not defined: default 0 is used
 ```
 
-**channels <optional>:**
+### ot_knob_anim_type <string>
+One of following:
 ```
-if defined: number of extra channels supported by the handler
-if not defined: default 0 is used
-```
-
-### ot_controlbone_animation <string>
-**Format: type;[min];[max]**
-
-**Example:** "rX;-15;15"
-
-**type:**
-one of following
-```
-rX      //< rotation around bone's X axis
-rY      //< rotation around bone's Y axis
-rZ      //< rotation around bone's Z axis
-tX      //< translation in bone's X axis
-tY      //< translation in bone's Y axis
-tZ      //< translation in bone's Z axis
+rotateX      //< rotation around bone's X axis
+rotateY      //< rotation around bone's Y axis
+rotateZ      //< rotation around bone's Z axis
+translateX   //< translation in bone's X axis
+translateY   //< translation in bone's Y axis
+translateZ   //< translation in bone's Z axis
 ```
 
-**min <optional>:**
-amount of transformation when action value is at it's minimum
+### ot_knob_anim_min <float>
+Amount of transformation when action value is at it's minimum
 ```
 if defined:
         if type is rotation: value represents angle rotation in degrees
@@ -132,14 +133,23 @@ if defined:
 if not defined: default value by table below is used
 ```
 
-**max <optional>:**
-amount of transformation when action value is at it's maximum
+### ot_knob_anim_max <float>
+Amount of transformation when action value is at it's maximum
 ```
 if defined:
         if type is rotation: value represents angle rotation in degrees
         if type is translation: value represents movement in centimeters
 if not defined: default value by table below is used
 ```
+
+## Default values by type
+| Type   | Velocity | Acceleration | Centering | Min value | Max value | Positions | Animation type | Anim min value | Anim max value |
+| ------ | -------- |------------- |---------- |---------- |---------- |---------- |--------------- |--------------- |--------------- |
+| Button | Instant  | Instant      | Instant   | 0         | 1         | 2         | translateY     | 0 cm           | 1 cm           |
+| Slider | Instant  | Instant      | Instant   | 0         | 1         | 2         | translateX     | 0 cm           | 1 cm           |
+| Knob   | Instant  | Instant      | Instant   | 0         | 1         | 2         | rotateY        | 0°             | 90°            |
+| Lever  | Instant  | Instant      | Instant   | 0         | 1         | 2         | rotateX        | 0°             | 45°            |
+| Stick  | Instant  | Instant      | Instant   | 0         | 1         | 3         | rotateX        | -15°           | 15°            |
 
 ***
 
@@ -168,33 +178,17 @@ Bone representing knob should have the Y axis in direction as axis of knob rotat
 ### lever
 Bone representing lever should have the X axis in opposite direction as lever and Z axis in direction where palm should be located (Y axis then determine where fingers will be).
 
-**Note:** usually lever control also defines "control_handles" property, as position where hand holds lever is different as point of rotation / translation.
+**Note:** usually lever knob also defines **"ot_knob_handles"** property, as position where hand holds lever is different as point of rotation / translation.
 
 **Example:**
 
 ![](https://user-images.githubusercontent.com/10100912/81931353-3e665080-95ea-11ea-9393-15c8b43e890f.png)
 
-### shaft
-Bone representing shaft should have the Z axis pointing out of them. Hand will "grab" the X axis.
+### stick
+Bone representing stick should have the Z axis pointing out of them. Hand will "grab" the X axis.
 
-**Note:** usually lever control also defines **"control_handles"** property, as position where hand holds lever is different as point of rotation / translation.
+**Note:** usually stick knob also defines **"ot_knob_handles"** property, as position where hand holds stick is different as point of rotation / translation.
 
 **Example:**
 
 ![](https://user-images.githubusercontent.com/10100912/81907365-eae30b00-95c7-11ea-8b92-44cfe111e166.png)
-
-***
-
-## Control animation
-
-### Defaults
-If **"ot_controlbone_animation"** is not defined, defaults by **"ot_controlbone_type"** are used.
-```
-          |     type      |    min    |    max    
---------------------------------------------------
-button    |  translate Y  |      0    |     1     
-slider    |  translate X  |     -1    |     1     
-knob      |  rotate Y     |    -90    |    90     
-lever     |  rotate Z     |    -15    |    15     
-shaft     |  rotate X     |    -15    |    15     
-```

@@ -507,21 +507,15 @@ const RadPerKmh = 0.018325957;
 ```
 ***
 ### In function init_chassis()
-Access instance geometry interface using **get_geomob()** function, to be able to get joints/bones IDs
-
-**1.parameter** - ID of geometry (default 0)
-```c
-let body = this.get_geomob(0);
-```
-Get joints/bones IDs from geomob interface using **get_joint()** function 
+Use **get_joint_id()** to get joints/bones IDs
 
 **1.parameter** - bone name
 ```c
-SteerWheel = body.get_joint('steering_wheel');		//Steering wheel
-SpeedGauge = body.get_joint('dial_speed');		//Speed gauge 
-AccelPedal = body.get_joint('pedal_accelerator');	//Accelerator pedal
-BrakePedal = body.get_joint('pedal_brake');		//Brake pedal
-DriverDoor = body.get_joint('door_l0');			//Driver's door
+SteerWheel = this.get_joint_id('steering_wheel');	//Steering wheel
+SpeedGauge = this.get_joint_id('dial_speed');		//Speed gauge 
+AccelPedal = this.get_joint_id('pedal_accelerator');	//Accelerator pedal
+BrakePedal = this.get_joint_id('pedal_brake');		//Brake pedal
+DriverDoor = this.get_joint_id('door_l0');		//Driver's door
 ```
 Declare additional action handler for opening/closing door.
 
@@ -550,7 +544,11 @@ this.register_axis("vehicle/controls/open", {minval:0, maxval: 1, center:0, vel:
 **Note:** action handlers use geomob (Geom) functionality for current instance, which was initialized in **init_vehicle()**.
 ***
 ### In function init_vehicle()
-Get instance geometry interface, which will be used for current instance (to rotate bone, move bone, etc. ).
+Get instance geometry interface, which will be used for current instance (to rotate bone, move bone, etc. )
+
+**get_geomob()** function is used to access instance geometry interface
+
+**1.parameter** - ID of geometry object (default 0)
 ```c
 this.Geom = this.get_geomob(0);	
 ```

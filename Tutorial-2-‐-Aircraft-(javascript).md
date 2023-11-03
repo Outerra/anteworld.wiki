@@ -216,7 +216,7 @@ function Clamp(val, min, max)
 }
 ```
 ### In function init_chassis()
-**Get joins/bones**, you can use **this.get_joint_id()** function to get bone directly, instead of getting geomob interface (**this.get_geomob(0)**) to use **get_joint()** function, how it was used in previous vehicle tutorial.
+**Get joints/bones**
 
 **Note:** you can find model bones in **"Scene editor"->"Entity properties"->"Skeleton"**.
 ```c

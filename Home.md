@@ -45,7 +45,7 @@ Welcome to the Anteworld wiki!
 
 ## Animations
 * [Animation API](https://github.com/Outerra/anteworld/wiki/Animation-API)
-* [Animation editor](https://github.com/Outerra/anteworld/wiki/Animation-editor)
+* [Animation editor](https://github.com/Outerra/anteworld/wiki/Animator-editor)
 
 ## Procedural system
 * [Procedural system](https://github.com/Outerra/anteworld/wiki/Procedural-system)

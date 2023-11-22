@@ -2,7 +2,7 @@ Tutorial on how to make basic aircraft (**Diamond DA40-NG**) in javascript.
 
 You can find the files belonging to this tutorial and complete code in Outerra/anteworld "Code" section in "Tutorials/Tutorial 2 - aircraft" folder.
 
-https://github.com/Outerra/anteworld/tree/master/Tutorials/Tutorial%202%20-%20aircraft
+https://github.com/Outerra/anteworld/tree/master/Tutorials/JavaScript%20tutorials/Tutorial%202%20-%20aircraft
 # Info 
 Instead of vehicles (where you managed most of the functionality), aircrafts functionality in Outerra is mostly based on **JSBSim**, which is an open source **flight dynamics model (FDM)** software library, that models the flight dynamics of an aerospace vehicle. JSBSim provides several different physics models which work together to calculate the overall aircraft dynamics.
 
@@ -90,7 +90,7 @@ Yaw Damper Installed?: no
 ***
 ## In aircraft .xml file 
 Open **aircraft .xml** file (**"DA40-NG.xml"**) and in section ```<propulsion>``` write the **engine .xml** file name in ```<engine file="">``` (in this case ```<engine file="Austro_Engine_AE_300">```), also write the **propeller .xml** file name in ```<thruster file="">``` (in this case ```<thruster file="DA40-NG_prop">```)
-```c
+```js
 <propulsion>
    <engine file="Austro_Engine_AE_300">
     <location unit="IN">
@@ -117,7 +117,7 @@ Open **aircraft .xml** file (**"DA40-NG.xml"**) and in section ```<propulsion>``
 In case, that your model placement on the ground is not correct after entering it (the model may be seen to "hover", or be embedded in the ground), you can change the **Vehicle Reference Point (VRP)** in **aircraft .xml** file (**"DA40-NG.xml"**) to adjust the position. 
 
 For example, our Diamond DA40-NG was hovering after the player entered it. This was fixed with changing the **"z"** axis value in **"VRP"** to "-34" inches.
-```c
+```js
 <metrics>
   .....
   <location name="VRP" unit="IN">
@@ -138,7 +138,7 @@ property **"gear/unit[n]/steering-angle-deg"** where **"n"** is the number of th
 Wheel steering and brake configurations are made in **"BOGEY"** contact type.
 
 **Example: DA40-NG.xml nose wheel steer configuration** 
-```c
+```js
 <contact type="BOGEY" name="NOSE">
   <location unit="IN">
    ...
@@ -156,7 +156,7 @@ Wheel steering and brake configurations are made in **"BOGEY"** contact type.
 If you insist on having castered wheel, but have problem mentioned above, you can try to add or change wheel orientation.
 
 **Example**
-```c
+```js
   <contact type="BOGEY" name="TAIL">
    <location unit="M">
    ...
@@ -176,7 +176,7 @@ To **"physics"** assign **"jsbsim/X"** where **"X"** is the name of your **aircr
 
 Other parameters, are defined the same way, as with vehicles, mentioned in tutorial 1. You also can take inspiration from this basic example in **"Dominad.objdef"**.
 
-```c
+```js
 "obj" : "Dominad",
 "matlib" : "Dominad",
 "physics" : "jsbsim/DA40-NG",
@@ -191,13 +191,13 @@ Other parameters, are defined the same way, as with vehicles, mentioned in tutor
 If you have problems with visible meshes, that should be hidden, when the model is instantiated, you can set the mesh to be hidden as default by adding **"hidden_meshes"** property and name of the mesh(es), you want to be hidden by default (in this case "propel_blur#0@0").
 
 **Note:** you can find model meshes in **"Scene editor"->"Entity properties"->"Visual LODs"**.  
-```c
+```js
 "hidden_meshes": ["propel_blur#0@0"],
 ```
 ***
 ## In .js script
 **Declare global variables**
-```c
+```js
 let Propeller, WheelFront, WheelRight, WheelLeft, ElevatorRight, ElevatorLeft, Rudder, AileronRight, AileronLeft, PropBlur, BladeOneMesh, BladeTwoMesh, BladeThreeMesh;
 //Sound variables
 let SndRumble, SndEngInn, SndEngOut;
@@ -207,7 +207,7 @@ let SrcEmitExt, SrcEmitInt, SrcEmitRumble;
 const PI = 3.14159265358979323846;
 ```
 **Create function to clamp values (optional)**
-```c
+```js
 function Clamp(val, min, max) 
 {
 	if(val < min) return min; 
@@ -219,7 +219,7 @@ function Clamp(val, min, max)
 **Get joints/bones**
 
 **Note:** you can find model bones in **"Scene editor"->"Entity properties"->"Skeleton"**.
-```c
+```js
 Propeller = this.get_joint_id('Bone_propel');
 WheelFront = this.get_joint_id('Bone_front_wheel');
 WheelRight = this.get_joint_id('Bone_right_wheel');
@@ -240,19 +240,19 @@ ThrottleHandle = this.get_joint_id('Bone_throttle_lever');
 **1.Parameter:** - mesh name.
 
 **Note:** you can find model meshes in **"Scene editor"->"Entity properties"->"Visual LODs"**.  
-```c
+```js
 PropBlur = this.get_mesh_id('propel_blur');
 BladeOneMesh = this.get_mesh_id('main_blade_01#0@0');
 BladeTwoMesh = this.get_mesh_id('main_blade_01.001#0@0');
 BladeThreeMesh = this.get_mesh_id('main_blade_01.002#0@0');
 ```
 **Add action handlers**
-```c
+```js
 this.register_axis("air/lights/landing_lights", {minval: 0, maxval: 1, vel: 10, center: 0 }, function(v) { this.light_mask( 0x3,v > 0); });
 this.register_axis("air/lights/nav_lights", {minval: 0, maxval: 1, vel: 10, center: 0 }, function(v) { this.light_mask( 0x3,v > 0, navLightOffset); });
 ```
 **Add lights**
-```c
+```js
 //Landing lights
 let lightParams = {color:{x:1,y:1,z:1}, angle:100, size:0.1, edge:0.25, intensity:5, fadeout:0.05};
 this.add_spot_light({x:4.5, y:1.08, z:0.98}, {x:-0.1, y:1, z: 0.3}, lightParams);
@@ -268,7 +268,7 @@ lightParams.color = {x:1,y:0,z:0};
 this.add_point_light({x:-5.08, y:0.18, z:1.33}, lightParams);
 ```
 **Load sounds**
-```c
+```js
 //Engine rumble - in this case it's used for the outside sounds and also the inside
 SndRumble = this.load_sound("sounds/engine/engn1.ogg");	
 //Interior sounds - can be heard from inside the plane
@@ -290,7 +290,7 @@ Can also take parameters:
 
 **3.parameter** - reference distance (saturated volume distance).
 
-```c
+```js
 //For engine rumbling sound
 SrcEmitRumble = this.add_sound_emitter_id(Propeller, 0, 5.0);
 //For interior sounds
@@ -302,19 +302,19 @@ SrcEmitExt = this.add_sound_emitter_id(Propeller, 1, 3.0);
 Function **initialize()** is used to define per-instance parameters (similarly how vehicles use **init_vehicle()**)
 
 **Get geomob interface**
-```c
+```js
 this.Geom = this.get_geomob(0);
 ```
 **Get JSBSim interface**, to be able to work with JSBSim properties
-```c
+```js
 this.JSBSim = this.jsb();
 ```
 **Get sound interface**
-```c
+```js
 this.Snd = this.sound();
 ```
 **Set first person camera position**
-```c
+```js
 this.set_fps_camera_pos({x:0, y:1, z:1.4});
 ```
 **Set initial value for JSBSim properties (optional).**
@@ -322,7 +322,7 @@ this.set_fps_camera_pos({x:0, y:1, z:1.4});
 You can find JSBSim properties on [Outerra JSB wiki](https://github.com/Outerra/anteworld/wiki/JSB) and in the [JSBSim reference manual](https://jsbsim.sourceforge.net/JSBSimReferenceManual.pdf) on pages **152 - 155**, but not all will work in Outerra.
 
 The **JSBSim structure** property tree includes a **"root-node"**, **"sub-nodes"** (like subdirectories) and **"end-nodes"** (properties)
-```c
+```js
 //Turn off engines (0 - turn off, 1 - turn on)
 this.JSBSim['propulsion/starter_cmd'] = 0;
 //Set initial engine rpm to 0
@@ -350,7 +350,7 @@ this.JSBSim['fcs/left-brake-cmd-norm'] = 0;
 In aircraft we need only **"dt"** parameter for function **update_frame(dt)**
 
 **Get values from JSBSim properties**
-```c
+```js
 //Get engine rpm
 let eng_rpm = this.JSBSim['propulsion/engine[0]/engine-rpm'];
 //Get wheel speed
@@ -362,7 +362,7 @@ let elev_pos_rad = this.JSBSim['fcs/elevator-pos-rad'];
 * **rotate_joint** - is incremental, bone rotates by given angle every time, this function is called (given angle is added to joint current orientation)
 * **rotate_joint_orig** - rotate to given angle (from default orientation)
 * **move_joint_orig** - move to given position (from default orientation)
-```c
+```js
 this.Geom.rotate_joint(Propeller, dt * (2 * PI) * (eng_rpm), {y:1});
 this.Geom.rotate_joint(WheelFront, dt * PI * (wheel_speed / 5), {x:-1});
 this.Geom.rotate_joint(WheelRight, dt * PI * (wheel_speed / 5), {x:-1});
@@ -386,7 +386,7 @@ else if(this.JSBSim['fcs/rudder-pos-rad'] < 0)
 }
 ```
 **Move joint**
-```c
+```js
 this.Geom.move_joint_orig(ThrottleHandle, {y:(this.JSBSim['fcs/throttle-cmd-norm[0]'] / 7)});
 ```
 **Note:** in this case the pitch/roll handle rotates without the need of scripting, because it's binded with inputs in the model.
@@ -396,11 +396,11 @@ Use **set_mesh_visible_id()** function, to set propeller blur mesh visible, when
 **1.parameter** - mesh ID
 
 **2.parameter** - condition
-```c
+```js
 this.Geom.set_mesh_visible_id(PropBlur, eng_rpm > 1400.0);
 ```
 You can also use this function to hide meshes, for that, the condition has to be false (we want the propeller blades to be hidden, when eng_rpm >= 1600, so that only the propeller blur is visible)
-```c
+```js
 this.Geom.set_mesh_visible_id(BladeOneMesh, eng_rpm < 1600.0);
 this.Geom.set_mesh_visible_id(BladeTwoMesh, eng_rpm < 1600.0);
 this.Geom.set_mesh_visible_id(BladeThreeMesh, eng_rpm < 1600.0);
@@ -408,7 +408,7 @@ this.Geom.set_mesh_visible_id(BladeThreeMesh, eng_rpm < 1600.0);
 **Play sounds**, depending on the engine RPM and the player (camera) location (in interior or exterior).
 
 Pitch and gain are set to custom values, feel free to modify them to your liking	
-```c
+```js
 if(eng_rpm > 0)
 {
 	//Camera mode 0 is the first person view inside the plane

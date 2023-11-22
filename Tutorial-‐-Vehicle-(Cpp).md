@@ -60,36 +60,36 @@ These functions will be used as **callback functions** (and given as parameter t
 
 Declare variables, these are variables that will represent different parts and features of our car, for example **FLwheel** and **FRwheel** represent the front-left and front-right wheels. 
 ```cpp
-	bool Started;
-	bool Emer;
-	int EngDir;
-	int Lturn;
-	int Rturn;
-	double Time;
-	static uint RevMask;
-	static uint BrakeMask;
-	static uint TurnLeftMask;
-	static uint TurnRightMask;
-	static uint MainLightOffset;
-	static int FLwheel;
-	static int FRwheel;
-	static int RLwheel;
-	static int RRwheel;
-	static int SteerWheel;
-	static int SpeedGauge;
-	static int AccelPedal;
-	static int BrakePedal;
-	static int DriverDoor;
-	static int SndStarter;
-	static int SndEngON;
-	static int SndEngOFF;
-	static int SrcOnOff;
-	static int SrcEngOn;
+bool Started;
+bool Emer;
+int EngDir;
+int Lturn;
+int Rturn;
+double Time;
+static uint RevMask;
+static uint BrakeMask;
+static uint TurnLeftMask;
+static uint TurnRightMask;
+static uint MainLightOffset;
+static int FLwheel;
+static int FRwheel;
+static int RLwheel;
+static int RRwheel;
+static int SteerWheel;
+static int SpeedGauge;
+static int AccelPedal;
+static int BrakePedal;
+static int DriverDoor;
+static int SndStarter;
+static int SndEngON;
+static int SndEngOFF;
+static int SrcOnOff;
+static int SrcEngOn;
 
-	ot::light_params LightParams = ot::light_params(); // Initializes all fields to 0
+ot::light_params LightParams = ot::light_params(); // Initializes all fields to 0
 
-	iref<ot::geomob> Geom = nullptr;
-	iref<ot::sndgrp> Sounds = nullptr;
+iref<ot::geomob> Geom = nullptr;
+iref<ot::sndgrp> Sounds = nullptr;
 ```
 **Notes:** 
 
@@ -412,6 +412,7 @@ void TutorialCar::init_vehicle(bool reload)
 
 	//Define FPS camera position
 	set_fps_camera_pos({ -0.4f, 0.0f, 1.2f });
+}
 ```
 Use **"this"** keyword to refer to the current instance of the class (for changes to affect only current instance). 
 
@@ -566,6 +567,7 @@ Move only when there is no sound playing on given emitter (to not be able to mov
 
 **Note:** add this code before **wheel_force()** functions
 ```cpp
+....
 	if (this->Sounds->is_playing(SrcOnOff))
 	{
 		engine = 0;
@@ -642,29 +644,29 @@ Use **set_gain()** to set gain value on given emitter
 * **2.param** - gain value (this will affect all sounds emitted from this emitter)
 ```cpp
 if (this->Started == true)
-	{
-		//max_rpm() function returns rpm of the fastest revolving wheel
-		float rpm = this->max_rpm();
-		float pitch = glm::abs(kmh / 40) + glm::abs(rpm / 200);
-		float pitchRpm = rpm > 0 ? glm::floor(pitch) : 0;
-		pitch += (0.5f * pitchRpm) - pitchRpm;
-		this->Sounds->set_pitch(SrcEngOn, (0.5f * pitch) + 1.f);
-		this->Sounds->set_gain(SrcEngOn, (0.25f * pitch) + 0.5f);
-	}
+{
+	//max_rpm() function returns rpm of the fastest revolving wheel
+	float rpm = this->max_rpm();
+	float pitch = glm::abs(kmh / 40) + glm::abs(rpm / 200);
+	float pitchRpm = rpm > 0 ? glm::floor(pitch) : 0;
+	pitch += (0.5f * pitchRpm) - pitchRpm;
+	this->Sounds->set_pitch(SrcEngOn, (0.5f * pitch) + 1.f);
+	this->Sounds->set_gain(SrcEngOn, (0.25f * pitch) + 0.5f);
+}
 ```
 Check, if the **Geom** pointer is not null before attempting to use it, to avoid crashing due to a null pointer
 ```cpp
-	if (!this->Geom)
-	{
-		return;
-	}
+if (!this->Geom)
+{
+	return;
+}
 ```
 Animate vehicle parts 
 ```cpp
 if (kmh > SpeedGaugeMin)
 {
-//Rotate speedometer needle
-this->Geom->rotate_joint_orig(SpeedGauge, (kmh - SpeedGaugeMin) * RadPerKmh, { 0.f, 1.f, 0.f });
+	//Rotate speedometer needle
+	this->Geom->rotate_joint_orig(SpeedGauge, (kmh - SpeedGaugeMin) * RadPerKmh, { 0.f, 1.f, 0.f });
 }
 //Rotate steering wheel
 this->Geom->rotate_joint_orig(SteerWheel, 10.5f * steering, { 0.f, 0.f, 1.f });

@@ -10,6 +10,9 @@ Welcome to the Anteworld wiki!
 ### Aircrafts
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-Aircraft-(javascript))
 
+## C++
+* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-Vehicle-(Cpp))
+
 # Documentation
 
 ## Importer
@@ -55,3 +58,4 @@ Welcome to the Anteworld wiki!
 * [Javascript log messages](https://github.com/Outerra/anteworld/wiki/Javascript-log-messages)
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
+* [Knobs, buttons, switches](https://github.com/Outerra/anteworld/wiki/Input-system)

@@ -1,10 +1,28 @@
-Tutorial on how to make basic car in c++.
+Tutorial on how to make basic car mod in c++.
 
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in **"C++ tutorials/Tutorial 1 - vehicle"** folder. 
 
 https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20vehicle
 
-The code is divided into **.h** and **.cpp** files.
+# Project properties
+For our mod to work, we have to set correct **project properties**, for that, use **property sheets**, which are also available in **"Code"** section for download.
+
+In **Visual Studio** go to **Property manager**, right click on your project, choose **"Add Existing Property Sheet"**
+and select **vs_debug.props** and **vs_debug.props**, the **vs_paths.props** will be selected automatically.
+
+After that, right click on your project and choose **Properties**.
+
+In **Configuration Properties -> General** change following settings: 
+
+**Output Directory** set to 
+```
+$(MSBuildThisFileDirectory)..\..\..\mods\$(ProjectName)\ 
+```
+**Configuration Type** set to 
+```
+Dynamic Library (.dll)
+```
+
 
 # In .h file
 Include necessary files 
@@ -128,7 +146,7 @@ int TutorialCar::SndEngOFF;
 int TutorialCar::SrcOnOff;
 int TutorialCar::SrcEngOn;
 ```
-It is neccesary to register a derived client interface class, for that use macro **IFC_REGISTER_CLIENT**
+It is neccesary to register our vehicle class as client, for that use macro **IFC_REGISTER_CLIENT**
 * **param** - derived client interface class
 
 ```cpp
@@ -139,7 +157,7 @@ namespace
 ```
 **Namespace** here is used, so that the registration is limited in scope and will be visible only within the translation unit, where the namespace is defined.
 
-For now, it is needed to register also class, which is derived from **script_module**, this will be changed later....
+For now, it is also needed to register our mod, for that you have to create class which is derived from **ot::script_module**, this will be changed later....
 ```cpp
 class register_vehicle : public ot::script_module
 {
@@ -162,16 +180,16 @@ ot::chassis_params TutorialCar::init_chassis(const coid::charstr& params)
 	//define wheel structure
 	ot::wheel wheelParam = {			
 	    //Wheel parameters, that can be used:
-	   .radius1 = 0.31515f,			//outer tire radius [m]
-	   .width = 0.2f,			//tire width [m]
-	   .suspension_max = 0.1f,		//max.movement up from default position [m]
-	   .suspension_min = -0.12f,		//max.movement down from default position [m]
-	   .suspension_stiffness = 30.0f,	//suspension stiffness coefficient
-	   .damping_compression = 0.4f,		//damping coefficient for suspension compression
-	   .damping_relaxation = 0.12f,		//damping coefficient for suspension relaxation
-	   .grip = 1.f,				//relative tire grip compared to an avg.tire, +-1
-	   .slip_lateral_coef = 1.5f,		//lateral slip muliplier, relative to the computed longitudinal tire slip
-	   .differential = true		        //true if the wheel is paired with another through a differential
+	   .radius1 = 0.31515f,			//outer tire radius [m] (default: 1)
+	   .width = 0.2f,			//tire width [m] (default: 0.2)
+	   .suspension_max = 0.1f,		//max.movement up from default position [m] (default: 0.01)
+	   .suspension_min = -0.12f,		//max.movement down from default position [m] (default: -0.01)
+	   .suspension_stiffness = 30.0f,	//suspension stiffness coefficient (default: 5)
+	   .damping_compression = 0.4f,		//damping coefficient for suspension compression (default: 0.06)
+  	   .damping_relaxation = 0.12f,		//damping coefficient for suspension relaxation (default: 0.04)
+	   .grip = 1.f,				//relative tire grip compared to an avg.tire, +-1 (default: 0)
+	   .slip_lateral_coef = 1.5f,		//lateral slip muliplier, relative to the computed longitudinal tire slip (default: 0.6)
+	   .differential = true		        //true if the wheel is paired with another through a differential (default: true)
 	};
 ....
 }
@@ -275,13 +293,7 @@ BrakeMask = 0b11 << brakeLightOffset;
 ```
 You can specify bit mask (BrakeMask) using bit logic.
 
-Our 2 brake lights are defined as follows:
-
-**01** - left brake light 
-
-**10** - right brake light 
-
-**11** - both brake lights  
+You can find informations about **light parameters** and **bitmasking** on Outerra wiki in [Light parameters](https://github.com/Outerra/anteworld/wiki/light_params)
 
 We want the bit mask (**BrakeMask**) to affect both lights, therefore the given value will be **"0b11"** (in this case, the value is written in **binary** system, but it can also be written in decimal or hexadecimal system).
 
@@ -294,13 +306,8 @@ add_spot_light({ -0.50f, -2.11f, 0.72f }, { 0.0f, -1.f, 0.0f }, LightParams);
 add_spot_light({ 0.50f, -2.11f, 0.72f }, { 0.0f, -1.f, 0.0f }, LightParams);
 RevMask = 3 << revLightOffset;
 ```
-We want both lights to shine, when we hit the reverse button (in this case, the value is written in **decimal** system)
+We want to manipulate both lights, when we hit the reverse button, therefore **3** (in this case, the value is written in **decimal** system)
 
-**01** (binary) -> 1 (decimal) - left reverse light 
-
-**10** (binary) -> 2 (decimal) - right reverse light 
-
-**11** (binary) -> 3 (decimal) - both reverse lights 
 ```cpp
 //Main lights
 LightParams = { .size = 0.05f, .angle = 110.f, .edge = 0.8f, .color = { 1.0f, 1.0f, 1.0f, 0.0f }, .range = 110.f, .fadeout = 0.05f };
@@ -316,37 +323,6 @@ Define point light source, using **add_point_light()** function
 * **returns** light emitter id
 
 We want lights on the side of the car to glow, when we hit the corresponding left or right turn signal button (in this case, the value is written in **hexadecimal** system )
-
-**0001** (binary) -> 0x1 (hexadecimal) - left front turn light
-
-**0010** (binary) -> 0x2 (hexadecimal) - left rear turn light
-
-**0011** (binary) -> 0x3 (hexadecimal) - left rear + left front (left side)
-
-**0100** (binary) -> 0x4 (hexadecimal) - right front turn light
-
-**0101** (binary) -> 0x5 (hexadecimal) - right front + left front (front side)
-
-**0110** (binary) -> 0x6 (hexadecimal) - right front + left rear 
-
-**0111** (binary) -> 0x7 (hexadecimal) - right front + left rear + left front 
-
-**1000** (binary) -> 0x8 (hexadecimal) - right rear turn light
-
-**1001** (binary) -> 0x9 (hexadecimal) - right rear + left front
-
-**1010** (binary) -> 0xa (hexadecimal) - right rear + left rear (rear side) 
-
-**1011** (binary) -> 0xb (hexadecimal) - right rear + left rear + left front
-
-**1100** (binary) -> 0xc (hexadecimal) - right rear + right front (right side)
-
-**1101** (binary) -> 0xd (hexadecimal) - right rear + right front + left front
-
-**1110** (binary) -> 0xe (hexadecimal) - right rear + right front + left rear
-
-**1111** (binary) -> 0xf (hexadecimal) - all turn lights (emergency lights)
-
 ```cpp
 LightParams = { .size = 0.1f, .edge = 0.8f, .intensity = 1.f, .color = { 0.4f, 0.1f, 0.0f, 0.0f}, .range = 0.004f, .fadeout = 0.f };
 uint turnLightOffset =
@@ -355,8 +331,8 @@ add_point_light({ -0.64f, -2.11f, 0.72f }, LightParams);
 add_point_light({ 0.71f, 2.25f, 0.63f }, LightParams);
 add_point_light({ 0.64f, -2.11f, 0.72f }, LightParams);
 TurnLeftMask = 0x3 << turnLightOffset;
-//To create right turn light mask, add the number of previous left turn lights to the offset (or you can make another offset for right turn lights and use that....)
-TurnRightMask = 0x3 << (turnLightOffset + 2);
+//To create right turn light mask, add the previous defined left turn lights to the offset (or you can make another offset for right turn lights and use that....)
+TurnRightMask = 0x3 << (turnLightOffset + 0x2);
 ```
 Load sound samples using **load_sound()** function
 * **param** - string filename (audio file name, possibly with path)

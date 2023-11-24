@@ -696,19 +696,15 @@ this.add_spot_light({x:0.38,y:-2.11,z:0.67}, {y:-1}, lightProp); 	//right brake 
 ```
 Now we have to specify bit mask (BrakeMask), for that we have to use bit logic.
 
-Our 2 lights are defined as follows:
-* 01 - left brake light 
-* 10 - right brake light 
-* 11 - both brake lights  
-We want the bit mask (BrakeMask) to affect both lights, therefore the given value will be "0b11" (in this case, the value is written in binary system, but it can also be written in decimal or hexadecimal system).
+You can find informations **about light parameters** and **bitmasking** on Outerra wiki in [Light parameters](https://github.com/Outerra/anteworld/wiki/light_params)
+
+We want the bit mask (BrakeMask) to affect both lights, therefore the given value will be "0b11" (in this case, the value is written in **binary** system, but it can also be written in decimal or hexadecimal system).
 ```js
 //Binary system used
 BrakeMask = 0b11<<brakeLightOffset;
 ```
-Add reverse lights, we want both lights to shine, when we hit the reverse button (in this case, the value is written in **decimal** system)
-* 01 (binary) -> 1 (decimal) - left reverse light 
-* 10 (binary) -> 2 (decimal) - right reverse light 
-* 11 (binary) -> 3 (decimal) - both reverse lights 
+Add reverse lights, we want to manipulate both lights, when we hit the reverse button (in this case, the value is written in **decimal** system)
+
 ```js
 lightProp = { size: 0.04, angle: 120, edge: 0.8, fadeout: 0.05, range: 100 };
 let revLightOffset =
@@ -718,21 +714,6 @@ this.add_spot_light({x:0.50,y:-2.11,z:0.72}, {y:-1}, lightProp);	//right reverse
 RevMask = 3<<revLightOffset;
 ```
 Add turn signal lights, we want lights on the side of the car to glow, when we hit the corresponding turn signal button (left or right) (in this case, the value is written in **hexadecimal** system )
-* 0001 (binary) -> 0x1 (hexadecimal) - left front turn light
-* 0010 (binary) -> 0x2 (hexadecimal) - left rear turn light
-* 0011 (binary) -> 0x3 (hexadecimal) - left rear + left front (left side)
-* 0100 (binary) -> 0x4 (hexadecimal) - right front turn light
-* 0101 (binary) -> 0x5 (hexadecimal) - right front + left front (front side)
-* 0110 (binary) -> 0x6 (hexadecimal) - right front + left rear 
-* 0111 (binary) -> 0x7 (hexadecimal) - right front + left rear + left front 
-* 1000 (binary) -> 0x8 (hexadecimal) - right rear turn light
-* 1001 (binary) -> 0x9 (hexadecimal) - right rear + left front
-* 1010 (binary) -> 0xa (hexadecimal) - right rear + left rear (rear side) 
-* 1011 (binary) -> 0xb (hexadecimal) - right rear + left rear + left front
-* 1100 (binary) -> 0xc (hexadecimal) - right rear + right front (right side)
-* 1101 (binary) -> 0xd (hexadecimal) - right rear + right front + left front
-* 1110 (binary) -> 0xe (hexadecimal) - right rear + right front + left rear
-* 1111 (binary) -> 0xf (hexadecimal) - all turn lights (emergency lights)
 
 In this case I used **add_point_light()** function, because we don't need this light to shine in given direction.
 	
@@ -744,13 +725,13 @@ this.add_point_light({x:-0.71,y:2.25,z:0.63}, lightProp); 	//left front turn lig
 this.add_point_light({x:-0.64,y:-2.11,z:0.72}, lightProp); 	//left rear turn light (0b0010)
 this.add_point_light({x:0.71,y:2.25,z:0.63}, lightProp); 	//right front turn light (0b0100)
 this.add_point_light({x:0.64,y:-2.11,z:0.72}, lightProp); 	//right rear turn light (0b1000)
-//Decimal system used
+//Hexadecimal system used
 //When the left turn signal button was pressed, we want turn lights on the left side to glow 
 TurnLeftMask = 0x3<<turnLightOffset ;
 //When the right turn signal button was pressed, we want turn lights on the right side to glow 
-TurnRightMask = 0x3<<(turnLightOffset + 2);
+TurnRightMask = 0x3<<(turnLightOffset + 0x2);
 ```
-**Note:** in "**TurnRightMask**" we added number of previous left turn lights to the offset (you can also make another offset for right turn lights and use that...).
+**Note:** in "**TurnRightMask**" we added previous left turn lights to the offset (you can also make another offset for right turn lights and use that...).
 
 Add main lights, here you don't have to identify lights for bit mask, because they were added as **4.parameter** in **add_spot_light()** function while creating action handler.
 ```js

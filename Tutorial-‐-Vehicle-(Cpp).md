@@ -1,14 +1,32 @@
-Tutorial on how to make basic car mod in c++.
+Tutorial on how to make basic **c++** car mod in **Visual Studio**.
 
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in **"C++ tutorials/Tutorial 1 - vehicle"** folder. 
 
 https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20vehicle
 
-# Project properties
+# Creating project
+
+Start by creating new **empty project**.
+
+Right click on your project in **"Solution Explorer"** and choose **"Add -> New Item..."**.
+
+Create **.h** file and **.cpp** file.
+
+## Reference
+Right click on your project and choose **"Add -> Reference..."**.
+
+From **"Projects"** choose **"comm_static"**. 
+
+## Project properties
 For our mod to work, we have to set correct **project properties**, for that, use **property sheets**, which are also available in **"Code"** section for download.
 
-In **Visual Studio** go to **Property manager**, right click on your project, choose **"Add Existing Property Sheet"**
-and select **vs_debug.props** and **vs_debug.props**, the **vs_paths.props** will be selected automatically.
+In **Visual Studio** go to **Property manager**, and in your project, right click on **"Debug | x64"**, choose **"Add Existing Property Sheet"** and select **vs_debug.props**. 
+
+Do the same also for **"Release | x64"**, but this time add **vs_release.props**.
+
+The **vs_paths.props** will be added automatically.
+
+![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Property%20Manager.png)
 
 After that, right click on your project and choose **Properties**.
 
@@ -16,13 +34,13 @@ In **Configuration Properties -> General** change following settings:
 
 **Output Directory** set to 
 ```
-$(MSBuildThisFileDirectory)..\..\..\mods\$(ProjectName)\ 
+$(ModsDir)$(ProjectName)\
 ```
 **Configuration Type** set to 
 ```
 Dynamic Library (.dll)
 ```
-
+For all **other properties**, which have text in **bold** (means customized by you , or set by the wizard), choose **"inherit from parent or project defaults"** option.
 
 # In .h file
 Include necessary files 
@@ -194,6 +212,7 @@ ot::chassis_params TutorialCar::init_chassis(const coid::charstr& params)
 ....
 }
 ```
+**Note:** class/struct members need to be defined in the same order, as they are declared. This is the case for **wheel parameters**, init_chassis **return parameters** and **light parameters**. 
 
 You can find wheel parameters in https://github.com/Outerra/anteworld/wiki/wheel-structure .
 

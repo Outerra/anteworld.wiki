@@ -26,6 +26,8 @@ Do the same also for **"Release | x64"**, but this time add **vs_release.props**
 
 The **vs_paths.props** will be added automatically.
 
+Also delete **"Debug | Win32"** and **"Release | Win32"**
+
 ![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Property%20Manager.png)
 
 After that, right click on your project and choose **Properties**.

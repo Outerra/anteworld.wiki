@@ -29,10 +29,10 @@ Welcome to the Anteworld wiki!
 * [Wheel parameters](https://github.com/Outerra/anteworld/wiki/wheel-structure)
 * [Light parameters](https://github.com/Outerra/anteworld/wiki/light_params)
 * [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers)
+* [Control elements parameters](https://github.com/Outerra/anteworld/wiki/Input-system)
 
 ## Vehicles
 * [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle)
-* [Vehicle IK](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
 * [Displays](https://github.com/Outerra/anteworld/wiki/Displays)
 * [Connecting vehicles](https://github.com/Outerra/anteworld/wiki/Connecting-vehicles)
 * [Wheel run-time data](https://github.com/Outerra/anteworld/wiki/wheel_data)
@@ -44,7 +44,6 @@ Welcome to the Anteworld wiki!
 ## Character
 * [About character](https://github.com/Outerra/anteworld/wiki/Character:-About)
 * [Basic setup](https://github.com/Outerra/anteworld/wiki/Character:-Setup)
-* [Vehicle Interactive elements setup (Vehicle IK)](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Interactive-elements)
 
 ## Animations
 * [Animation API](https://github.com/Outerra/anteworld/wiki/Animation-API)
@@ -54,8 +53,12 @@ Welcome to the Anteworld wiki!
 * [Procedural system](https://github.com/Outerra/anteworld/wiki/Procedural-system)
 * [Procedural system 2.0](https://github.com/Outerra/anteworld/wiki/Procedural-system-2.0)
 
+## Interactive
+* [Vehicle Interactive elements setup (Vehicle IK)](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Interactive-elements)
+* [Interactive elements - how to use them](https://github.com/Outerra/anteworld/wiki/Interactive-elements-%E2%80%90-how-to-use-them)
+* [Vehicle IK - steering wheel](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
+
 ## Misc
 * [Javascript log messages](https://github.com/Outerra/anteworld/wiki/Javascript-log-messages)
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
-* [Knobs, buttons, switches](https://github.com/Outerra/anteworld/wiki/Input-system)

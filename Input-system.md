@@ -19,3 +19,9 @@ TODO
 - togglable
 - event: in what situation is handler (function callback) called
 - draggable: can be action controlled by dragging in cockpit
+
+**Notes:** 
+
+* When **"positions"** is set to **0**, the value moves from **"minval"** to **"maxval"**. This is the only option, where the action handler continuously sends events together with info about value change, depending on the parameters. 
+
+* Elements with **"positions"** set to **1** ignore **"centering"** value, they center automatically.

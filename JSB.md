@@ -62,6 +62,23 @@ position/h-sl-ft	   |	Altitude above sea level   |		ft	   |	jsb['position/h-sl-f
 position/h-sl-meters	   |	Altitude above sea level   |		m   |		jsb['position/h-sl-meters']
 position/h-agl-ft   |		Altitude above ground level   |		ft	   |	jsb['position/h-agl-ft']
 
+## FCS
+Property    |	Description	| Units    |	Usage
+---    |	---    |	---   | ---
+fcs/aileron-cmd-norm | Aileron command normalized | - |	jsb['fcs/aileron-cmd-norm']
+fcs/left-aileron-pos-norm | Altitude above sea level | - | jsb['fcs/left-aileron-pos-norm']
+fcs/left-aileron-pos-rad | Altitude above sea level | - | jsb['position/h-sl-ft']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+ooo | ooo | - | jsb['ooo']
+
+
 
 # Further readings
 [https://github.com/Outerra/anteworld/wiki/Aircraft](Aircraft)

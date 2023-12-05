@@ -12,10 +12,14 @@ Right click on your project in **"Solution Explorer"** and choose **"Add -> New 
 
 Create **.h** file and **.cpp** file.
 
+![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/VS%20project.png)
+
 ## Reference
 Right click on your project and choose **"Add -> Reference..."**.
 
 From **"Projects"** choose **"comm_static"**. 
+
+![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/VS%20references.png)
 
 ## Project properties
 For our mod to work, we have to set correct **project properties**, for that, use **property sheets**, which are also available in **"Code"** section for download.
@@ -28,7 +32,7 @@ The **vs_paths.props** will be added automatically.
 
 Also delete **"Debug | Win32"** and **"Release | Win32"**
 
-![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Property%20Manager.png)
+![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/VS%20property%20manager.png)
 
 After that, right click on your project and choose **Properties**.
 
@@ -43,6 +47,8 @@ $(ModsDir)$(ProjectName)\
 Dynamic Library (.dll)
 ```
 For all **other properties**, which have text in **bold** (means customized by you , or set by the wizard), choose **"inherit from parent or project defaults"** option.
+
+![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Project%20properties.png)
 
 # In .h file
 Include necessary files 
@@ -69,9 +75,12 @@ class TutorialCar : public ot::vehicle_script
 ```
 **Note:** **"ot"** is custom namespace, which contains the class **"vehicle_script"**.
 ### In class TutorialCar
+
+You can find more about **vehicle interface** on Outerra wiki in [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle) .
+
 Override virtual functions from the base class **vehicle_script**.  
 
-These are basic functions needed for creating an vehicle plugin.
+These are basic functions needed for creating an vehicle mod.
 ```cpp
 ot::chassis_params init_chassis(const coid::charstr& params) override;
 void init_vehicle(bool reload) override;
@@ -228,7 +237,9 @@ FRwheel = add_wheel("wheel_r0", wheelParam);
 RLwheel = add_wheel("wheel_l1", wheelParam);
 RRwheel = add_wheel("wheel_r1", wheelParam);
 ```
-**Note:** you can find model bones in **"Scene editor"->"Entity properties"->"Skeleton"**.
+**Note:** you can find model bones in **Scene editor -> Entity properties -> Skeleton**.
+
+![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Entity%20props%20-%20skeleton.png)
 
 Get joint/bone ID for given bone name, using **get_joint_id()**
 * **param** - bone name
@@ -275,6 +286,8 @@ register_axis_handler("vehicle/controls/open", &TutorialCar::OpenDoor, { .minval
 * **float acc** - max rate of initial velocity change per second
 * **uint8 positions** - number of positions between min and max values including the endpoints, 0 = no stepping mode
 * **uint8 extra_channels** - optional number of extra channels (multiple engines etc)
+
+You can find more info about **action handlers** on Outerra wiki in [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers)
 
 Define light parameters
 
@@ -419,7 +432,7 @@ Use **"this"** keyword to refer to the current instance of the class (for change
 
 **play_sound()** is used to play sound once, discarding older sounds
 * **1.param** - emitter (source ID) 
-* **2.param** - sound (sound ID))
+* **2.param** - sound (sound ID)
 
 **stop()** discards all sounds playing on given emitter
 ```cpp
@@ -683,7 +696,7 @@ These files can be found in the **Outerra/anteworld "Code"** section in **"C++ t
 https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20vehicle/Mod%20files
 
 ### scripts.cfg 
-This file is used to register an cpp plugin, where the first part is the name of the .dll library and second part, starting with an **"@"** as prefix, is name of the class, which is derived from **"script_module"** and used, to register the client. 
+This file is used to register an cpp mod, where the first part is the name of the .dll library and second part, starting with an **"@"** as prefix, is name of the class, which is derived from **"script_module"** and used, to register the client. 
 ```cpp
 [
 	"tutorial_car.dll@register_vehicle"

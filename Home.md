@@ -55,8 +55,9 @@ Welcome to the Anteworld wiki!
 
 ## Interactive
 * [Vehicle Interactive elements setup (Vehicle IK)](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Interactive-elements)
-* [Interactive elements - how to use them](https://github.com/Outerra/anteworld/wiki/Interactive-elements-%E2%80%90-how-to-use-them)
+* [Interactive elements - how to use them in script](https://github.com/Outerra/anteworld/wiki/Interactive-elements-%E2%80%90-how-to-use-them)
 * [Vehicle IK - steering wheel](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
+* [Brejlovec - interaction guide](https://github.com/Outerra/anteworld/wiki/Brejlovec-%E2%80%90-interaction-guide)
 
 ## Misc
 * [Javascript log messages](https://github.com/Outerra/anteworld/wiki/Javascript-log-messages)

@@ -98,6 +98,7 @@ Property    |	Description    |	Usage
 **fcs/elevator-cmd-norm** | Elevator command  | this.jsbsim['fcs/elevator-cmd-norm']
 **fcs/rudder-cmd-norm** | Rudder command  | this.jsbsim['fcs/rudder-cmd-norm']
 **fcs/aileron-cmd-norm** | Aileron command  |	this.jsbsim['fcs/aileron-cmd-norm']
+**fcs/flap-cmd-norm** | Flaps command  |	this.jsbsim['fcs/flap-cmd-norm']
 
 ### Positions
 Property    |	Description	| Units    |	Usage
@@ -115,6 +116,7 @@ Property    |	Description	| Units    |	Usage
 **fcs/right-aileron-pos-norm** | Right aileron position | norm | this.jsbsim['fcs/right-aileron-pos-norm']
 **fcs/right-aileron-pos-rad** | Right aileron position | rad | this.jsbsim['fcs/right-aileron-pos-rad']
 **fcs/mag-right-aileron-pos-rad** | Right aileron position using magnitude | +rad | this.jsbsim['fcs/mag-right-aileron-pos-rad']
+**fcs/flap-pos-rad** | Flaps position | norm | this.jsbsim['fcs/flap-pos-rad']
 
 ### Aero
 Property    |	Description	| Units    |	Usage

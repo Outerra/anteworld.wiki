@@ -6,12 +6,17 @@
 /engine[0] - First engine. Replace "0" with desired engine number.
 /tank[0] - First fuel tank. Replace "0" with desired fuel tank number.
 ```
-### Commands
+### Commands needed to start aircraft
+Property    |	Description    |	Usage
+---    |	---  |          ---
+**propulsion/magneto_cmd** | Command to activate/deactivate magneto | this.jsbsim['propulsion/magneto_cmd']
+**propulsion/starter_cmd** | Command to activate/deactivate starter | this.jsbsim['propulsion/starter_cmd']
+
+### Other commands
 Property    |	Description    |	Usage
 ---    |	---  | ---
 **propulsion/refuel** | Command to refuel (6000 lbs per minute)  |	this.jsbsim['propulsion/refuel']
 **propulsion/fuel_dump** | Command to dump fuel from all tanks  |	this.jsbsim['propulsion/fuel_dump']
-
 
 ### General
 
@@ -99,11 +104,25 @@ Property    |	Description    |	Usage
 **fcs/rudder-cmd-norm** | Rudder command  | this.jsbsim['fcs/rudder-cmd-norm']
 **fcs/aileron-cmd-norm** | Aileron command  |	this.jsbsim['fcs/aileron-cmd-norm']
 **fcs/flap-cmd-norm** | Flaps command  |	this.jsbsim['fcs/flap-cmd-norm']
+**fcs/center-brake-cmd-norm** | Center brake command  |	this.jsbsim['fcs/center-brake-cmd-norm']
+**fcs/left-brake-cmd-norm** | Left brake command  |	this.jsbsim['fcs/left-brake-cmd-norm']
+**fcs/right-brake-cmd-norm** | Right brake command  |	this.jsbsim['fcs/right-brake-cmd-norm']
+
+### Adding properties to separate engines
+You can set property to only **one engine**, by adding **[x]** at the end of property name, where **"x"** is the index of the engine. 
+
+**Note:** for now, it was only tested with mixture and throttle. 
+
+Property    |	Description    |	Usage
+---    |	---  | ---
+**fcs/mixture-cmd-norm[0]** | Mixture command for engine with index 0 |	this.jsbsim['fcs/mixture-cmd-norm[0]']
+**fcs/throttle-cmd-norm[0]** | Throttle command for engine with index 0 |	this.jsbsim['fcs/throttle-cmd-norm[0]']
 
 ### Positions
 Property    |	Description	| Units    |	Usage
 ---    |	---    |	---   | ---
 **fcs/throttle-pos-norm** | Throttle position | norm  | this.jsbsim['fcs/throttle-pos-norm']
+**fcs/mixture-pos-norm** | Mixture position | norm  | this.jsbsim['fcs/mixture-pos-norm']
 **fcs/elevator-pos-norm** | Elevator position | norm  | this.jsbsim['fcs/elevator-pos-norm']
 **fcs/elevator-pos-rad** | Elevator position | rad | this.jsbsim['fcs/elevator-pos-rad']
 **fcs/mag-elevator-pos-rad** | Elevator position using magnitude (radian based absolute version) | +rad | this.jsbsim['fcs/mag-elevator-pos-rad']

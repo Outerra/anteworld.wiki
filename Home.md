@@ -12,7 +12,7 @@ Welcome to the Outerra wiki!
 
 ## C++
 
-* [Creating cpp project in Visual Studio] (https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
+* [Creating cpp project in Visual Studio](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
 * [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-Vehicle-(Cpp))
 * [Aircraft (DA40-NG)](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-aircraft-(Cpp))
 

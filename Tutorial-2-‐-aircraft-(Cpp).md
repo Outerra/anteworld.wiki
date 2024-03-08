@@ -245,6 +245,14 @@ void DA40::engine(int flags, uint code, uint channel, int handler_id)
 }
 ```
 
+**Note**: **"this->jsbsim->operator()"** uses **jsbsim overloaded operator()** function, where
+
+**1.parameter** - Jsbsim property, you want to get/set 
+
+**2.parameter** -  value to be assigned to the property (only if the property can be set)
+
+You can find more about JSBSim [here](https://github.com/Outerra/anteworld/wiki/JSB).
+
 **landing_lights** function will handle landing lights events
 ```cpp
 void DA40::landing_lights(float val, uint code, uint channel, int handler_id)

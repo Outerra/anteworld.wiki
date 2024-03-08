@@ -1,4 +1,4 @@
-Welcome to the Anteworld wiki!
+Welcome to the Outerra wiki!
 
 # Tutorials
 
@@ -11,7 +11,10 @@ Welcome to the Anteworld wiki!
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-Aircraft-(javascript))
 
 ## C++
-* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-Vehicle-(Cpp))
+
+* [Creating cpp project in Visual Studio] (https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
+* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-Vehicle-(Cpp))
+* [Aircraft (DA40-NG)](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-aircraft-(Cpp))
 
 # Documentation
 
@@ -32,13 +35,13 @@ Welcome to the Anteworld wiki!
 * [Control elements parameters](https://github.com/Outerra/anteworld/wiki/Input-system)
 
 ## Vehicles
-* [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle)
+* [Vehicle interface](https://github.com/Outerra/anteworld/wiki/Vehicle)
 * [Displays](https://github.com/Outerra/anteworld/wiki/Displays)
 * [Connecting vehicles](https://github.com/Outerra/anteworld/wiki/Connecting-vehicles)
 * [Wheel run-time data](https://github.com/Outerra/anteworld/wiki/wheel_data)
 
 ## Aircrafts
-* [Aircraft](https://github.com/Outerra/anteworld/wiki/Aircraft)
+* [Aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft)
 * [JSBSim](https://github.com/Outerra/anteworld/wiki/JSB)
 
 ## Character

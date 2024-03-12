@@ -1,3 +1,7 @@
+You can skip this step, and download the exising projects, together with files on **Outerra/anteworld "Code"** section in **Tutorials/**[C++ tutorials](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials).
+
+You can also find the **solution file (.sln)** and plugins on **Outerra/anteworld "Code"** section in [example](https://github.com/Outerra/anteworld/tree/master/example) folder.
+
 # Creating project
 
 Start by creating new **empty project**.

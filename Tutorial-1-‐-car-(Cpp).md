@@ -1,11 +1,11 @@
-Tutorial on how to make basic **c++** car mod.
+Tutorial on how to make basic **C++** car.
 
-You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [C++ tutorials/Tutorial 1 - vehicle](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20vehicle) folder. 
+You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [C++ tutorials/Tutorial 1 - car](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20car) folder. 
 
 # Creating project
 You can find tutorial, on how to create and set project properties [here](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-project-in-Visual-Studio)
 
-# In .h file
+# In .hpp file
 Include necessary files 
 
 **vehicle_script** is needed for our vehicle simulation, to provide important tools and features.
@@ -13,12 +13,8 @@ Include necessary files
 #include<ot/vehicle_script.h>
 ```
 
-For now, **script_module** is needed to registering client
-```cpp
-#include<ot/script_module.h>
-```
+Initialize global variables and mark them as **const**, as they won't be changed later (will be used only in statements and calculations).
 
-Initialize global variables, these will be used only in statements and calculations, they will not be changed later, therefore they are marked as **"const"**.
 ```cpp
 const uint MAX_KMH = 200;
 const float SPEED_GAUGE_MIN = 10.0f;
@@ -28,7 +24,9 @@ const float BRAKE_FORCE = 5000.0f;
 const float FORCE_LOSS = ENGINE_FORCE / (0.2f * MAX_KMH + 1.f);
 ```
 
-Declare static variables in structs - declaring them this way promotes modularity and enhances logical grouping, allowing for a more organized and comprehensible code structure by encapsulating related members together.
+Declare static variables, which will represent different parts and features of our aircraft.
+
+It is preferable to group related variables within structs, as it enhances modularity and creates structured and understandable code.
 
 ```cpp
 struct bones
@@ -66,18 +64,19 @@ struct sound_entity {
 
 Create class which inherits from **vehicle_script**, so that it can implement specific functionalities 
 ```cpp
-class tutorial_car: public ot::vehicle_script
+class tutorial_car_plugin: public ot::vehicle_script
 {
 };
 ```
 **Note:** **"ot"** is custom namespace, which contains the class **"vehicle_script"**.
-### In class tutorial_car
+
+## In class tutorial_car_plugin
 
 You can find more about **vehicle interface** on Outerra wiki in [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle) .
 
 Override virtual functions from the base class **vehicle_script**.  
 
-These are basic functions needed for creating an vehicle mod.
+These are basic functions needed for creating an vehicle.
 ```cpp
 ot::chassis_params init_chassis(const coid::charstr& params) override;
 void init_vehicle(bool reload) override;
@@ -94,9 +93,8 @@ void turn_lights(float val, uint code, uint channel, int handler_id);
 void main_lights(float val, uint code, uint channel, int handler_id);
 void open_door(float val, uint code, uint channel, int handler_id);
 ```
-These functions will be used as **callback functions** (their function pointer will be passed to **action handlers** as parameter), therefore their arguments need to align with the parameters specified in the callback function predefinition.
 
-**Examples:**
+Some of these functions will be used as **callback functions** (their function pointer will be passed to action handlers as parameter), therefore their arguments need to align with the parameters specified in the **callback function predefinition:**.
 
 **event handler** parameters - function(**int flags, uint code, uint channel, int handler_id**)
 
@@ -122,34 +120,38 @@ iref<ot::sndgrp> sounds = nullptr;
 
 **geom** and **sounds** are smart pointers, pointing to geometry and sound group, they are used for managing reference-counted objects.
 
-Initializing pointers with **nullptr** means, these pointers initially don't point to anything, avoiding potential issues when using them later.
+**Initializing pointers** with **nullptr** means, these pointers initially don't point to anything, avoiding potential issues when using them later.
 
 # In .cpp file
 Include header file, belonging to this .cpp file
 ```cpp
-#include "cppcar.h"
+#include "cppcar.hpp"
 ```
-Static members must be defined outside class body (they don't need to be equal to anything for now, because we want to define them in **init_chassis**).
+Static members must be defined outside class body.
+
+For debugging,it's better to define them to ***-1**.
 ```cpp
-int bones::bones::FL_wheel;
-int bones::bones::FR_wheel;
-int bones::bones::RL_wheel;
-int bones::bones::RR_wheel;
-int bones::steer_wheel;
-int bones::speed_gauge;
-int bones::accel_pedal;
-int bones::brake_pedal;
-int bones::driver_door;
-uint lights_entity::rev_mask;
-uint lights_entity::brake_mask;
-uint lights_entity::turn_left_mask;
-uint lights_entity::turn_right_mask;
-uint lights_entity::main_light_offset;
-int sound_entity::snd_starter;
-int sound_entity::snd_eng_running;
-int sound_entity::snd_eng_OFF;
-int sound_entity::src_ON_OFF;
-int sound_entity::src_eng_running;
+int bones::bones::FL_wheel = -1;
+int bones::bones::FR_wheel = -1;
+int bones::bones::RL_wheel = -1;
+int bones::bones::RR_wheel = -1;
+int bones::steer_wheel = -1;
+int bones::speed_gauge = -1;
+int bones::accel_pedal = -1;
+int bones::brake_pedal = -1;
+int bones::driver_door = -1;
+uint lights_entity::rev_mask = -1;
+uint lights_entity::brake_mask = -1;
+uint lights_entity::turn_left_mask = -1;
+uint lights_entity::turn_right_mask = -1;
+uint lights_entity::main_light_offset = -1;
+int sounds::starter = -1;
+int sounds::eng_running = -1;
+int sounds::eng_stop = -1;
+int sources::eng_start_stop_interior = -1;
+int sources::eng_start_stop_exterior = -1;
+int sources::eng_interior = -1;
+int sources::eng_exterior = -1;
 ```
 It is neccesary to register our vehicle class as client, for that use macro **IFC_REGISTER_CLIENT**
 * **parameter** - derived client interface class
@@ -162,82 +164,115 @@ namespace
 ```
 **Namespace** here is used, so that the registration is limited in scope and will be visible only within the translation unit, where the namespace is defined.
 
-For now, it is also needed to register our mod, for that you have to create class which is derived from **ot::script_module**.
-```cpp
-class register_vehicle : public ot::script_module
-{
-};
+## Define additional functions 
 
-namespace dummy
-{
-	IFC_REGISTER_CLIENT(register_vehicle);
-}
-```
+### engine
 
-### Define additional functions 
+**engine** function will be used to start/stop the vehicle and play sounds associated with it
 
-**engine** function will be used to start/stop the vehicle, and play appropriate sounds.
+**set_gain** is used, to set gain value on given emitter
+* **1.parameter** - emitter
+* **2.parameter** - gain value(this will affect all sounds emitted from this emitter)
 
-**play_sound** is used to play sound once, discarding older sounds
+**set_ref_distance** is used, to set reference distance on given emitter (how far should the sounds be heard)
+* **1.parameter** - emitter
+* **2.parameter** - reference distance value(this will affect all sounds emitted from this emitter)
+	
+
+**play_sound** is used, to play sound once, discarding older sounds
 * **1.parameter** - emitter (source ID) 
 * **2.parameter** - sound (sound ID)
 
-**stop** discards all sounds playing on given emitter
+**stop** is used, to discards all sounds playing on given emitter
 ```cpp
-void tutorial_car::engine(int flags, uint code, uint channel, int handler_id)
+void tutorial_car_plugin::engine(int flags, uint code, uint channel, int handler_id)
 {
-	//Check, if the sounds pointer is not nullptr before attempting to use it, to avoid crashing due to a null pointer
+	//Check, if the sounds pointer is not nullptr
 	if (!this->sounds)
 	{
 		return;
 	}
 
-	//Ternary operator used, to switch the "started" value
+	//Ternary operator used, to toggle the "started" value
 	this->started = this->started == false ? true : false;
 	//Write a fading message on the screen, depending on the "started" value
-	fade(this->started == true ? "Engine ON" : "Engine OFF");
+	fade(this->started == true ? "Engine start" : "Engine stop");
+
+	//Get camera mode using get_camera_mode  
+	//returns 0, when the first person view, inside the plane is active
+
+	//Declare variable, that will be used to set sound gain, depending on, where the player camera is
+	//Based on the camera mode, set the sound gain value
+	float sound_gain = this->get_camera_mode() == 0 ? 0.25f : 1.f;
+
+	//Set gain value on given emitter
+	this->sounds->set_gain(sounds_entity::src_eng_start_stop, sound_gain);
+
+	//Declare variable, that will be used to set reference distance, depending on, where the player camera is located
+	//Based on the camera mode, set the reference distance
+	float ref_distance = this->get_camera_mode() == 0 ? 0.25f : 1.f;
+
+	//Set reference distance on given emitter
+	this->sounds->set_ref_distance(sounds_entity::src_eng_start_stop, ref_distance);
 
 	//Play sounds, depending on the "started" state
 	if (this->started == true)
 	{
-		this->sounds->play_sound(sound_entity::src_ON_OFF, sound_entity::snd_starter);
+		//play starter sound
+		this->sounds->play_sound(sounds_entity::src_eng_start_stop, sounds_entity::snd_starter);
 	}
 	else
 	{
-		this->sounds->stop(sound_entity::src_eng_running);
-		this->sounds->play_sound(sound_entity::src_ON_OFF, sound_entity::snd_eng_OFF);
+		//stop engine running sound
+		this->sounds->stop(sounds_entity::src_eng_running);
+		//play engine stop sound
+		this->sounds->play_sound(sounds_entity::src_eng_start_stop, sounds_entity::snd_eng_stop);
 	}
 }
 ```
 
-**Note:** this function is protected from crashing due to a null pointer. This check ensures, that the **sounds** pointer is not null before attempting to use it. 
+**Note:** An check is used in this function that ensures, that the **sounds** pointer is not null before attempting to use it. Don't forget to protect your mod from crashing due to a null pointer. 
+
+***
+
+### reverse
 
 **reverse** function will be used to change the direction and turn on/off reverse lights.
 
 **light_mask** function is used to turn lights on/off
 * **1.parameter** - light mask value - which bits/lights should be affected 
-* **2.parameter** - can be a bool parameter, or an condition, when true, given lights will be turned on
+* **2.parameter** - condition, when true, given lights will be affected ("turned on")
 * **3.parameter** - offset, from which the light mask will affect bits/lights (optional)
+
 ```cpp
-void tutorial_car::reverse(int flags, uint code, uint channel, int handler_id)
+void tutorial_car_plugin::reverse(int flags, uint code, uint channel, int handler_id)
 {
+	//change direction
 	this->eng_dir = this->eng_dir >= 0 ? -1 : 1;
 	fade(this->eng_dir > 0 ? "Forward" : "Reverse");
+	//turn lights on/off
 	light_mask(lights_entity::rev_mask, this->eng_dir < 0);
 }
 ```
+
+### emergency_lights
+
 **emergency_lights** function will be used to turn on/off emergency lights.
 
 Bitwise operator **XOR (^)** is used, to switch the value each time, this function is called.
 ```cpp
-void tutorial_car::emergency_lights(int flags, uint code, uint channel, int handler_id)
+void tutorial_car_plugin::emergency_lights(int flags, uint code, uint channel, int handler_id)
 {
 	this->emer ^= 1;
 }
 ```
+
+### passing_lights
+
 **passing_lights** function will be used to turn on/off the passing lights
+
 ```cpp
-void tutorial_car::passing_lights(float val, uint code, uint channel, int handler_id)
+void tutorial_car_plugin::passing_lights(float val, uint code, uint channel, int handler_id)
 {
 	//if v===1, lights will turn on (light mask will affect the front and tail lights), else it will turn off
 	light_mask(0xf, val == 1);
@@ -245,18 +280,24 @@ void tutorial_car::passing_lights(float val, uint code, uint channel, int handle
 ```
 **Note**: this affects first 4 defined lights (because we didn't give an offset as 3. parameter). In this case it will affect 2 front lights and 2 tail lights, because every light is represented as 1 bit and as 1.parameter we used hexadecimal 0x0..0xf which works with 4 bits (0000....1111), we can also use 0x00..0xff which will work with first 8 bits
 
+### main_lights
+
 **main_lights** function will be used to turn on/off the main lights
 ```cpp
-void tutorial_car::main_lights(float val, uint code, uint channel, int handler_id)
+void tutorial_car_plugin::main_lights(float val, uint code, uint channel, int handler_id)
 {
 	light_mask(0x3, val == 1, lights_entity::main_light_offset);
 }
 ```
 **Note:** Another way to use light mask, is to give light offset (in this case main_light_offset) as 3. parameter, from this offset the light mask will affect next bits/lights
 
+
+***
+### turn_lights
+
 **turn_lights** function will be used to toggle turn lights
 ```cpp
-void tutorial_car::turn_lights(float val, uint code, uint channel, int handler_id)
+void tutorial_car_plugin::turn_lights(float val, uint code, uint channel, int handler_id)
 {
 	if (val == 0)
 	{
@@ -278,50 +319,56 @@ void tutorial_car::turn_lights(float val, uint code, uint channel, int handler_i
 	}
 }
 ```
+
+### open_door
+
 **open_door** function will be used to open/close door
 
-**rotate_joint_orig** is used to rotate joint by given angle and back to default position
+**rotate_joint_orig** is used to rotate joint to given angle and back to default position
 * **1.parameter** - bone/joint ID
 * **2.parameter** - vec rotation angle in radians
 * **3.parameter** - rotation axis vector (must be normalized) - axis around which the bone rotates (in this case around Z axis) and the direction of rotation (-1...1)
 ```cpp
-void tutorial_car::open_door(float val, uint code, uint channel, int handler_id)
+void tutorial_car_plugin::open_door(float val, uint code, uint channel, int handler_id)
 {
 	//Check, if the Geom pointer is not nullptr before attempting to use it, to avoid crashing due to a null pointer
 	if (!this->geom)
 	{
 		return;
 	}
-
+	//rotate driver door 
 	this->geom->rotate_joint_orig(bones::driver_door, (val * 1.5f), { 0.f, 0.f, -1.f });
 }
 ```
 
-### In init_chassis
-Initialize chassis (shared across all vehicle instances of the same type).
+## In init_chassis
 
-**init_chassis** is called only the first time an instance is created. Can take custom parameters from objdef as **"params"**.
+**init_chassis** is used, to initialize chassis parameters for our car (invoked once, to define the chassis for all instances of same type)
+* **params** - custom parameters from objdef
+
+```cpp
+ot::chassis_params tutorial_car_plugin::init_chassis(const coid::charstr& params)
+{
+...
+}
+```
 
 Create an object of type **ot::wheel** to represent wheel structure and define the wheel parameters by assigning values to its members.
 ```cpp
-ot::chassis_params tutorial_car::init_chassis(const coid::charstr& params)
-{
-	//define wheel structure
-	ot::wheel wheel_params= {			
-	    //Wheel parameters, that can be used:
-	   .radius1 = 0.31515f,			//outer tire radius [m] (default: 1)
-	   .width = 0.2f,			//tire width [m] (default: 0.2)
-	   .suspension_max = 0.1f,		//max.movement up from default position [m] (default: 0.01)
-	   .suspension_min = -0.04f,		//max.movement down from default position [m] (default: -0.01)
-	   .suspension_stiffness = 50.0f,	//suspension stiffness coefficient (default: 5)
-	   .damping_compression = 0.4f,		//damping coefficient for suspension compression (default: 0.06)
-  	   .damping_relaxation = 0.12f,		//damping coefficient for suspension relaxation (default: 0.04)
-	   .grip = 1.f,				//relative tire grip compared to an avg.tire, +-1 (default: 0)
-	   .slip_lateral_coef = 1.5f,		//lateral slip muliplier, relative to the computed longitudinal tire slip (default: 0.6)
-	   .differential = true		        //true if the wheel is paired with another through a differential (default: true)
-	};
-....
-}
+//Define wheel setup
+ot::wheel wheel_params = {
+//Wheel parameters, that can be used:
+.radius1 = 0.31515f,		//outer tire radius [m]
+.width = 0.2f,			//tire width [m]
+.suspension_max = 0.1f,		//max.movement up from default position [m]
+.suspension_min = -0.04f,	//max.movement down from default position [m]
+.suspension_stiffness = 50.0f,	//suspension stiffness coefficient
+.damping_compression = 0.4f,	//damping coefficient for suspension compression
+.damping_relaxation = 0.12f,	//damping coefficient for suspension relaxation
+.grip = 1.f,			//relative tire grip compared to an avg.tire, +-1
+.slip_lateral_coef = 1.5f,	//lateral slip muliplier, relative to the computed longitudinal tire slip
+.differential = true,		//true if the wheel is paired with another through a differential
+};
 ```
 **Note:** class/struct members need to be defined in the same order, as they are declared. This is the case for **wheel parameters**, init_chassis **return parameters**, **light parameters** etc. 
 
@@ -341,7 +388,7 @@ bones::RR_wheel = add_wheel("wheel_r1", wheel_params);
 
 ![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Entity%20props%20-%20skeleton.png)
 
-Get joint/bone ID for given bone name, using **get_joint_id**
+**get_joint_id** is used, to get joint/bone ID of given bone
 * **parameter** - bone name
 * **returns** joint/bone id or -1 if doesn't exist
 ```cpp
@@ -376,6 +423,7 @@ Define circular spotlight source, using **add_spot_light** function
 * **4.parameter - joint** - joint name to attach the light to
 * **returns** light emitter id
 ```cpp
+
 //Passing front lights
 uint pass_light_offset =
 add_spot_light({ -0.5f, 2.2f, 0.68f }, { 0.0f, 1.f, 0.0f }, light_params);
@@ -436,23 +484,27 @@ lights_entity::turn_left_mask = 0x3 << turn_light_offset;
 //To create right turn light mask, add the previous defined left turn lights to the offset (or you can make another offset for right turn lights and use that....)
 lights_entity::turn_right_mask = 0x3 << (turn_light_offset + 2);
 ```
+
 Load sound samples using **load_sound** function
 * **parameter** - string filename (audio file name, possibly with path)
 * **returns** sound ID
 ```cpp
-sound_entity::snd_starter = load_sound("sounds/starter.ogg");
-sound_entity::snd_eng_running = load_sound("sounds/2714_on.ogg");
-sound_entity::snd_eng_OFF = load_sound("sounds/2714_off.ogg");
-```
-Create sound emitters that will be used by the vehicle, using **add_sound_emitter** function
-* **parameter** - joint/bone, from which we want the sound to emit
-* **returns** emitter ID, which is later used in code
-```cpp
-sound_entity::src_ON_OFF = add_sound_emitter("exhaust_0_end");
-sound_entity::src_eng_running = add_sound_emitter("exhaust_0_end");
+sounds_entity::snd_starter = load_sound("sounds/starter.ogg");
+sounds_entity::snd_eng_running = load_sound("sounds/eng_running.ogg");
+sounds_entity::snd_eng_stop = load_sound("sounds/eng_stop.ogg");
 ```
 
-Register **action handlers**, which are called, when binded input/object changed it's state.
+Create sound emitters that will be used by the vehicle, using **add_sound_emitter** function
+* **1. parameter** - joint/bone, from which we want the sound to emit
+* **2. parameter** - sound type (-1 interior only, 0 universal, 1 exterior only)
+* **3. parameter** - reference distance (saturated volume distance)
+* **returns** emitter ID, which is later used in code
+```cpp
+sounds_entity::src_eng_start_stop = add_sound_emitter("exhaust_0_end", 0);
+sounds_entity::src_eng_running = add_sound_emitter("exhaust_0_end", 0);
+```
+
+Register **action handlers**, which are called, when binded input/object changes it's state.
 
 Register **event** handlers, invoked on key or button press (for example a fire action)
 * **1.parameter - name** - hierarchic action name (config_file/group/action)
@@ -461,10 +513,11 @@ Register **event** handlers, invoked on key or button press (for example a fire 
 * **4.parameter - group** - activation group where the action is assigned (can be enabled/disabled together)
 * **returns** slot id or -1 on fail
 ```cpp
-register_event_handler("vehicle/engine/on", &tutorial_car::engine);
-register_event_handler("vehicle/engine/reverse", &tutorial_car::reverse);
-register_event_handler("vehicle/lights/emergency", &tutorial_car::emergency_lights);
+register_event_handler("vehicle/engine/on", &tutorial_car_plugin::engine);
+register_event_handler("vehicle/engine/reverse", &tutorial_car_plugin::reverse);
+register_event_handler("vehicle/lights/emergency", &tutorial_car_plugin::emergency_lights);
 ```
+
 Register **value** handlers, they are receiving a tracked value which is by default in -1..1 range
 * **1.parameter - name** - hierarchic action name (config_file/group/action)
 * **2.parameter - handler** - handler for changed value
@@ -474,11 +527,12 @@ Register **value** handlers, they are receiving a tracked value which is by defa
 * **6.parameter - group** - activation group where the action is assigned (can be enabled/disabled together)
 * **returns** slot id or -1 on fail
 ```cpp
-register_axis_handler("vehicle/lights/passing", &tutorial_car::passing_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
-register_axis_handler("vehicle/lights/main", &tutorial_car::main_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
-register_axis_handler("vehicle/lights/turn", &tutorial_car::turn_lights, { .minval = -1.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
-register_axis_handler("vehicle/controls/open", &tutorial_car::open_door, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 0.6f });
+register_axis_handler("vehicle/lights/passing", &tutorial_car_plugin::passing_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
+register_axis_handler("vehicle/lights/main", &tutorial_car_plugin::main_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
+register_axis_handler("vehicle/lights/turn", &tutorial_car_plugin::turn_lights, { .minval = -1.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
+register_axis_handler("vehicle/controls/open", &tutorial_car_plugin::open_door, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 0.6f });
 ```
+
 **Ramp parameters**, that can be used: 
 * **float minval** - minimum value to clamp to, should be >= -1 for compatibility with joystick
 * **float maxval** - maximum value to clamp to, should be <= +1 for compatibility with joystick
@@ -490,35 +544,35 @@ register_axis_handler("vehicle/controls/open", &tutorial_car::open_door, { .minv
 
 You can find more about **action handlers** [here](https://github.com/Outerra/anteworld/wiki/Action-handlers)
 
-
 Return chassis parameters
 ```cpp
-ot::chassis_params chassis_params= {
+	ot::chassis_params chassis_params = {
 	//Chassis parameters that can be used: 
-	.mass = 1120.0f,			//vehicle mass [kg]
-	.com_offset = {0.0f, 0.0f, 0.3f},	//center of mass offset
-	.clearance = 0.f,			//clearance from ground, default wheel radius
-	.bumper_clearance = 0.f,		//clearance in front and back (train bumpers)
+	.mass = 1120.0f,					//vehicle mass [kg]
+	.com_offset = {0.0f, 0.0f, 0.3f},			//center of mass offset
+	.clearance = 0.f,					//clearance from ground, default wheel radius
+	.bumper_clearance = 0.f,				//clearance in front and back (train bumpers)
 	.steering = {
-	//Steering parameters that can be used: 
-		.bone_ovr = "steering_wheel",	//< steering wheel bone name override, default "steering_wheel"
-		.radius = 0.17f,		//< steering wheel radius, if 0 disabled
-		.grip_angle = 0.15f,		//< grip angular offset in degrees
-		.steering_thr = 50.f,		//< speed [km/h] at which the steering speed is reduced by 60%
-		.centering_thr = 20.f,		//< speed [km/h] when the centering acts at 60% already
-	}
-};
+		//Steering parameters that can be used: 
+		.bone_ovr = "steering_wheel",			//steering wheel bone name override, default "steering_wheel"
+		.radius = 0.17f,				//steering wheel radius, if 0 disabled
+		.grip_angle = 0.15f,				//grip angular offset in degrees
+		.steering_thr = 50.f,				//speed [km/h] at which the steering speed is reduced by 60%
+		.centering_thr = 20.f,				//speed [km/h] when the centering acts at 60% already
+		}
+	};
+
 return chassis_params;
 ```
 
 You can find more about vehicle chassis parameters [here](https://github.com/Outerra/anteworld/wiki/Vehicle%20Parameters). 
 
-### In init_vehicle
+## In init_vehicle
 **init_vehicle** function is invoked for **each new instance** of the vehicle (including the first one), it is used to define per-instance parameters.
 
-* **param reload** - true if object is being reloaded
+* **reload** - true if object is being reloaded
 ```cpp
-void tutorial_car::init_vehicle(bool reload)
+void tutorial_car_plugin::init_vehicle(bool reload)
 {
 	this->emer = false;
 	this->started = false;
@@ -534,12 +588,20 @@ void tutorial_car::init_vehicle(bool reload)
 
 	//Define FPS camera position
 	set_fps_camera_pos({ -0.4f, 0.0f, 1.2f });
+
+	//set initial sound values
+	this->sounds->set_pitch(sounds_entity::src_eng_start_stop, 1);
+	this->sounds->set_pitch(sounds_entity::src_eng_running, 1);
+	this->sounds->set_gain(sounds_entity::src_eng_start_stop, 1);
+	this->sounds->set_gain(sounds_entity::src_eng_running, 1);
+	this->sounds->set_ref_distance(sounds_entity::src_eng_start_stop, 1);
+	this->sounds->set_ref_distance(sounds_entity::src_eng_running, 1);
 }
 ```
 Use **"this"** keyword to refer to the current instance of the class. 
 
 
-### In update_frame
+## In update_frame
 **update_frame** is used, to update model instance each frame
 
 Check, if the Geom pointer is not nullptr before attempting to use it, to avoid crashing due to a null pointer
@@ -558,23 +620,35 @@ float kmh = speed * 3.6f;
 Calculate force, but only if the car has started
 ```cpp
 if (this->started == true)
-	{
-		//Calculate force value, depending on the direction
-		float redux = this->eng_dir >= 0 ? 0.2f : 0.6f;
-		//glm library can be used
-		engine = ENGINE_FORCE * glm::abs(engine);
-		float force = (kmh >= 0) == (this->eng_dir >= 0)
-			? engine / (redux * glm::abs(kmh) + 1)
-			: engine;
-		//simulate resistance
-		force -= FORCE_LOSS;
-		//Make sure, that force can not be negative
-		force = glm::max(0.0f, glm::min(force, engine));
-		//Calculate force and direction, which will be used to add force to wheels
-		engine = force * this->eng_dir;
+{
+	//Calculate force value, depending on the direction
+	float redux = this->eng_dir >= 0 ? 0.2f : 0.6f;
+	//glm library can be used
+	engine = ENGINE_FORCE * glm::abs(engine);
+	float force = (kmh >= 0) == (this->eng_dir >= 0)
+		? engine / (redux * glm::abs(kmh) + 1)
+		: engine;
+	//simulate resistance
+	force -= FORCE_LOSS;
+	//Make sure, that force can not be negative
+	force = glm::max(0.0f, glm::min(force, engine));
+	//Calculate force and direction, which will be used to add force to wheels
+	engine = force * this->eng_dir;
 ....
 ```
-Move only when there is no sound playing on given emitter (to not be able to move when car is starting, but after the starter sound ends)
+
+Set reference distance
+```cpp
+float ref_distance = this->get_camera_mode() == 0 ? 0.25f : 1.f;
+this->sounds->set_ref_distance(sounds_entity::src_eng_running, ref_distance);
+this->sounds->set_ref_distance(sounds_entity::src_eng_start_stop, ref_distance);
+```
+
+Calculate and set volume pitch and gain for src_eng_running emitter
+
+Use **set_pitch** to set pitch value on given emitter
+* **1.parameter** - emitter 
+* **2.parameter** - pitch value (this will affect all sounds emitted from this emitter)
 
 **play_loop** is used to play sound in loop, breaking other sounds
 * **1.parameter** - emitter (source ID)
@@ -582,24 +656,38 @@ Move only when there is no sound playing on given emitter (to not be able to mov
 
 **is_playing** function checks, if there is sound playing on given emitter
 
-**Note:** add this code before **wheel_force** functions
 ```cpp
 ....
-	if (this->sounds->is_playing(sound_entity::src_ON_OFF))
+	//Move only when there is no sound playing on given emitter (to not be able to move when car is starting, but after the starter sound ends)
+	if (this->sounds->is_playing(sounds_entity::src_eng_start_stop))
 	{
 		engine = 0;
 	}
-	else if (this->started == true && !this->sounds->is_looping(sound_entity::src_eng_running))
+	else if (!this->sounds->is_looping(sounds_entity::src_eng_running))
 	{
-		this->sounds->play_loop(sound_entity::src_eng_running, sound_entity::snd_eng_running);
+		//Calculate and set volume pitch and gain for emitter
+		float rpm = this->max_rpm();
+		float pitch = glm::abs(kmh / 40) + glm::abs(rpm / 200);
+		float pitchRpm = rpm > 0 ? glm::floor(pitch) : 0;
+		pitch += (0.5f * pitchRpm) - pitchRpm;
+
+		//set pitch value on given emitter
+		this->sounds->set_pitch(sounds_entity::src_eng_running, (0.5f * pitch) + 1.f);
+			
+		//set gain value on given emitter
+		this->sounds->set_gain(sounds_entity::src_eng_running, (0.25f * pitch) + 0.5f);
+
+		//play loop
+		this->sounds->play_loop(sounds_entity::src_eng_running, sounds_entity::snd_eng_running);
 	}
 }
 ```
+
 Use **wheel_force** function to apply propelling force on wheels, to move the car
 * **1.parameter** - wheel ID (in this case, the car has front-wheel drive)
 * **2.parameter** - force, you want to exert on the wheel hub in forward/backward  direction (in Newtons)
 
-As **1.parameter**, you can also use **-1** to affect **all wheels**, or **-2** to affect **first defined 2 wheels**
+As "wheel ID", you can also use **-1** to affect **all wheels**, or **-2** to affect **first defined 2 wheels**
 ```cpp
 wheel_force(bones::FL_wheel, engine);
 wheel_force(bones::FR_wheel, engine);
@@ -650,27 +738,6 @@ else
 	light_mask(lights_entity::turn_right_mask, false);
 }
 ```
-If engine has started, calculate and set volume pitch and gain for emitter
-
-Use **set_pitch** to set pitch value on given emitter
-* **1.parameter** - emitter 
-* **2.parameter** - pitch value (this will affect all sounds emitted from this emitter)
-
-Use **set_gain** to set gain value on given emitter
-* **1.parameter** - emitter 
-* **2.parameter** - gain value (this will affect all sounds emitted from this emitter)
-```cpp
-if (this->started == true)
-{
-	//max_rpm() function returns rpm of the fastest revolving wheel
-	float rpm = this->max_rpm();
-	float pitch = glm::abs(kmh / 40) + glm::abs(rpm / 200);
-	float pitchRpm = rpm > 0 ? glm::floor(pitch) : 0;
-	pitch += (0.5f * pitchRpm) - pitchRpm;
-	this->sounds->set_pitch(sound_entity::src_eng_running, (0.5f * pitch) + 1.f);
-	this->sounds->set_gain(sound_entity::src_eng_running, (0.25f * pitch) + 0.5f);
-}
-```
 
 Animate vehicle components
 ```cpp
@@ -688,41 +755,18 @@ For animating wheels is better to use **animate_wheels** function, which simplif
 animate_wheels();
 ```
 
+# Output files 
+
+After creating your code, the next step is to compile the project to generate the necessary output files, including the **.dll** and **.pdb** files.
+
+Move the **.dll** and **.pdb** files into **plugins** folder, located in your **project file's bin** folder.
+
+**Warning:** for these plugins to work, these files need to have sufix **"_plugin"**.
+
 # Mod files
 
-After building the source files, you have to add some files to the output directory, where the generated libraries are located (in this case Outerra\bin\project\Outerra World Sandbox\mods\tutorial_car ).
+You can find tutorial on mod files [here](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files#for-c-project)
 
 These files can be found in the **Outerra/anteworld "Code"** section in **"C++ tutorials/Tutorial 1 - vehicle/Mod files"** folder.
 
 https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20vehicle/Mod%20files
-
-### scripts.cfg 
-This file is used to register an cpp mod, where the first part is the name of the .dll library and second part, starting with an **"@"** as prefix, is name of the class, which is derived from **"script_module"** and used, to register the client. 
-```cpp
-[
-	"tutorial_car.dll@register_vehicle"
-]
-```
-### packages
-Here are files, which are needed for creating the model.
- 
-They are the same as those in JavaScript tutorial, the only difference is, that in **.objdef** you have to change the **"script"** parameter.  
-
-### .objdef file
-Normally, when JavaScript is used for the model functionality, we have to assign the **.js** file to **"script"** (for example **"car1.js"**), but in this case, we have to add the name of our class, which contains the functionality, with **"@"** as prefix.
-```cpp
-{
-	"obj" : "sample_car_2", 
-	"matlib" : "sample_car_2", 
-	"lod_curve" : 850.0, 
-	"lod_curve1" : 300.0, 
-	"physics" : "vehicle", 
-	"script" : "@tutorial_car",  
-	"description" : "", 
-	"parameters" : "",
-	"fdm_root_dir" : "", 
-	"tags" : "", 
-	"variants" : []
- }
-	
-```

@@ -1,16 +1,16 @@
-Tutorial on how to make basic **c++** aircraft mod in **Visual Studio**.
+Tutorial on how to make basic **C++** aircraft mod in **Visual Studio**.
 
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [C++ tutorials/Tutorial 2 - aircraft(DA40-NG)](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%202%20-%20aircraft%20(DA40-NG)).
 
-You can also find more informations in **previous c++ tutorial** ( [Tutorial ‐ Vehicle (Cpp)](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-Vehicle-(Cpp)).
+You can also find more informations in **previous C++ tutorial** ( [Tutorial ‐ Vehicle (Cpp)](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-Vehicle-(Cpp)) ).
 
 # Creating project
 You can find tutorial, on how to create and set project properties [here](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio#project-properties).
 
-# In .h file
+# In .hpp file
 Include necessary files.
 
-**aircraft_script.h** is needed for our vehicle simulation, to provide important tools and features.
+**aircraft_script.h** is needed for our aircraft simulation, to provide important tools and features.
 ```cpp
 #include "ot/aircraft_script.h"
 ```
@@ -75,22 +75,22 @@ struct sources
 };
 ```
 
-**"Static"** keyword is used, so that these **variables can be shared across all instances** (familiar to creating global variable), without it, the variables would be defined only for the 1. instance/vehicle, because they are set in **init_chassis**, which is **called only the first time**.
+**"Static"** keyword is used, so that these **variables can be shared across all instances** (familiar to creating global variable), without it, the variables would be defined only for the 1. instance, because they are set in **init_chassis**, which is **called only the first time**.
 
 Create class which inherits functionality from **ot::aircraft_script**.
 ```cpp
-class TutorialCar : public ot::vehicle_script
+class tutorial_aircraft_plugin : public ot::aircraft_script
 {
 };
 ```
 
 ### In class tutorial_aircraft_plugin
 
-You can find more about **vehicle interface** on Outerra wiki in [Vehicle](https://github.com/Outerra/anteworld/wiki/Vehicle).
+You can find more about **aircraft interface** on Outerra wiki in [Aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft).
 
 Override virtual functions from the base class **ot::aircraft_script**.  
 
-These are basic functions needed for creating an vehicle mod.
+These are basic functions needed for creating an aircraft.
 ```cpp
 // Function to initialize chassis parameters
 ot::chassis_params init_chassis(const coid::charstr& params) override;
@@ -623,3 +623,15 @@ else
 	this->snd->stop(sources::rumble_interior);
 }
 ```
+# Output files 
+
+After creating your code, the next step is to compile the project to generate the necessary output files, including the **.dll** and **.pdb** files.
+
+Move the **.dll** and **.pdb** files into **plugins** folder, located in your **project file's bin** folder.
+
+**Warning:** for these plugins to work, these files need to have sufix **"_plugin"**.
+
+# Mod files
+
+You can find tutorial on mod files [here](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files#for-c-project)
+

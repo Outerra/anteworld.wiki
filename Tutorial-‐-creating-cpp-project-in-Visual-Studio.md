@@ -10,14 +10,14 @@ Right click on your project in **"Solution Explorer"** and choose **"Add -> New 
 
 Create **.h** file and **.cpp** file.
 
-![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/VS%20project.png)
+![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20project.png)
 
 ## Reference
 Right click on your project and choose **"Add -> Reference..."**.
 
 From **"Projects"** choose **"comm_static"**. 
 
-![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/VS%20references.png)
+![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20references.png)
 
 ## Project properties
 For our mod to work, we have to set correct **project properties**, for that, use [property sheets](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/property%20sheets), which are also available in **"Code"** section for download.
@@ -30,7 +30,7 @@ The **vs_paths.props** will be added automatically.
 
 Also delete **"Debug | Win32"** and **"Release | Win32"**
 
-![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/VS%20property%20manager.png)
+![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20property%20manager.png)
 
 After that, right click on your project and choose **Properties**.
 
@@ -46,7 +46,7 @@ Dynamic Library (.dll)
 ```
 For all **other properties**, which have text in **bold** (means customized by you , or set by the wizard), choose **"inherit from parent or project defaults"** option.
 
-![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Project%20properties.png)
+![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20project%20properties.png)
 
 ## Debugging
 For debugging purposes in Visual Studio, you also have to set following properties in **Configuration Properties -> Debugging** : 
@@ -63,4 +63,4 @@ $(TargetDir)..\..\..\..\outerra.exe
 ```
 
  
-![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/VS%20debugging.png)
+![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20debugging.png)

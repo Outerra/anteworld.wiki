@@ -1,14 +1,14 @@
 # Light Parameters
 
-| type | property | description |
-| --- | --- | --- |
-| float | **size** | diameter of the light source (reflector) |
-| float | **angle** | field of light [degrees][ <br/> (ignored for point lights) |
-| float | **edge** | soft edge coefficient, 0..1 portion of the light area along the edges where light fades to make it soft <br/> (ignored for point lights) |
-| float3 | **color** | RGB color of the light emitter |
-| float | **intensity** | light intensity |
-| float | **range** | effective light range |
-| float | **fadeout** | time to fade after turning off |
+| ***type*** | ***property*** | ***description*** | ***default*** |
+| --- | --- | --- | --- |
+| float | **size** | diameter of the light source (reflector or bulb) | 0 | 
+| float | **angle** | light field angle [deg], ignored on point lights | 50 | 
+| float | **edge** | soft edge coefficient, 0..1 portion of the light area along the edges where light fades to make it soft | 0.5 |
+| float | **intensity** | light intenity (can be left 0 and use the range instead) | 0 |
+| float4 | **color** | RGB color and near-infrared component of the light emitter | float4(1,1,1,0) |
+| float | **range** | desired range of light | 0 |
+| float | **fadeout** | time to fade after turning off | 0 |
 
 If either **intensity** or **range** are specified alone, the other one is computed automatically. If neither one is specified, the **intensity** is taken from the **color** value, otherwise the colors are normalized.
 If both **intensity** and **range** are specified, the light can have shorter **range** to avoid leaking outside of cockpits etc.

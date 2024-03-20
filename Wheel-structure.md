@@ -10,6 +10,8 @@
 | **damping_compression** | damping coefficient for suspension compression | 0.06
 | **damping_relaxation** | damping coefficient for suspension relaxation | 0.04 |
 | **slip_lateral_coef** | proportion of the slip used for sideways direction | 1.5 | 
+| **grip** | relative tire grip compared to an avg.tire, +-1 | 0 | 
 | **differential** | true if the wheel is paired with another through a differential | true |
 ----
-see [[vehicle]]
+
+See also [[wheel_data]] and [[vehicle]].

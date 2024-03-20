@@ -1,0 +1,9 @@
+# chassis_params structure
+
+| ***type*** | ***property*** | ***description*** | ***default*** |
+| --- | --- | --- | --- |
+| float | **mass** | vehicle mass [kg] | 1000 |
+| float3 | **com** (JS) <br> **com_offset** (C++) | center of mass offset | { x: 0.0, y: 0.0, z: 0.0 } <br> { 0.f, 0.f, 0.f } |
+| float | **clearance** | center of mass offset | 0 |
+| float | **bumper_clearance**  | center of mass offset | 0 |
+| struct |  **steering_params** (JS) <br> **steering_cfg** (C++) | <table> <tr> <th> ***type*** </th> <th> ***property*** </th> <th> ***description*** </th> <th> ***default*** </th> </tr> <tr> <td> float </td> <td> **steering_ecf** (JS) <br>  **steering_thr** (C++) </td> <td> speed [km/h] at which the steering speed is reduced by 60% </td> <td> 50 </td> </tr> <tr> <td> float </td> <td> **centering_ecf** (JS) <br>  **centering_thr** (C++) </td> <td> speed [km/h] when the centering acts at 60% already </td> <td> 20 </td> </tr> </table> |

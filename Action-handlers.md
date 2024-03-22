@@ -134,9 +134,9 @@ Interactive elements must be pre-defined in the model with specific attributes t
 
 **register_handler** is also of type "value", same as "register_axis", but it works only with pre-defined attributes. 
 
-To modify these attributes, **register_axis** should be used, where adjustments to the "ramp" parameters can be made.
+To modify these attributes, **register_axis** should be used, where adjustments to the "**ramp**" parameters can be made.
 
-For interactive mode it is also possible to bind to an object/knob without using input action.
+For interactive mode it is also possible to bind to an object/knob without using input action. This can be achieved by using automatic generated name format **"knob_action_[name of bone]"**
 
 ```js
 this.register_handler("knob_action_front_REŽIM_LOKO", function(v){ 	
@@ -147,3 +147,5 @@ if(v === 0)
 }
 });
 ```
+
+For more information see [[Interactive elements ‐ how to use them]] and [[Vehicle IK: Interactive elements]]

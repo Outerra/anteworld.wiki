@@ -1,11 +1,24 @@
-Tutorial on how to make basic **C++** aircraft mod in **Visual Studio**.
+Tutorial on how to make basic aircraft using **C++**.
 
-You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [C++ tutorials/Tutorial 2 - aircraft(DA40-NG)](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%202%20-%20aircraft%20(DA40-NG)).
+You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/C++ tutorials/Tutorial 2 - aircraft (DA40-NG)](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%202%20-%20aircraft%20(DA40-NG)).
 
-You can also find more informations in **previous C++ tutorial** ( [Tutorial ‐ Vehicle (Cpp)](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-Vehicle-(Cpp)) ).
+You can also find more information in **previous C++ tutorial** ( [Tutorial ‐ car (Cpp)](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(Cpp)) ).
+
+# Aircraft configuration files
+
+If you are unfamiliar with creating flight model configuration files for your aircraft, you can use [Aeromatic](https://jsbsim.sourceforge.net/aeromatic2.html).
+
+For more information about using aeromatic, see [JSBSim & Aeromatic](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic#aeromatic).
+
+
+**Note**: using **Aeromatic** is not recommended, as it doesn't provide accurate aircraft configurations, but for now, it may serve as a useful starting point for generating aircraft configurations, especially for beginners or those looking to quickly get started with aircraft in **Outerra**.
+
+# Mod files
+
+For a tutorial on mod files, please refer to [mod files tutorial](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files).
 
 # Creating project
-You can find tutorial, on how to create and set project properties [here](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio#project-properties).
+To learn how to create a project and set project properties, visit [creating cpp project tutorial](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio#project-properties).
 
 # In .hpp file
 Include necessary files.
@@ -20,9 +33,7 @@ Define a constant for PI, will be used for joint rotation.
 const double PI = 3.14159265358979323846;
 ```
 
-Declare static variables, these will represent different parts and features of our aircraft.
-
-It is preferable to group related variables within structs, as it enhances modularity and creates structured and understandable codebase.
+Declare static variables, which will represent different parts and features of our aircraft.
 
 ```cpp
 //struct for bone members
@@ -86,7 +97,7 @@ class tutorial_aircraft_plugin : public ot::aircraft_script
 
 ### In class tutorial_aircraft_plugin
 
-You can find more about **aircraft interface** on Outerra wiki in [Aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft).
+You can find information about **aircraft interface** on Outerra/anteworld wiki in [aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft).
 
 Override virtual functions from the base class **ot::aircraft_script**.  
 
@@ -110,7 +121,7 @@ void landing_lights(float val, uint code, uint channel, int handler_id);
 void navigation_lights(float val, uint code, uint channel, int handler_id);	
 ```
 
-By default, the actions are handled internally, allowing gameplay without direct user intervention. However, sometimes it is needed to customize or fine-tune aircraft behavior, therefore in this case, the engine, ailerons and elevator functionality is also handled here.
+By default, JSBSim actions are handled internally, allowing gameplay without direct user intervention. However, sometimes it is needed to customize or fine-tune aircraft behavior, therefore in this case, the following handlers are also handled here.
 
 ```c
 // Function to handle events, when engine starts/stop
@@ -232,7 +243,7 @@ float tutorial_aircraft_plugin::clamp(float val, float minval, float maxval)
 }
 ```
 
-**engine** function to handle events on engine start/stop.
+**engine** function will be used, to start/stop the engine.
 
 ```cpp
 void tutorial_aircraft_plugin::engine(int flags, uint code, uint channel, int handler_id)
@@ -270,7 +281,9 @@ void tutorial_aircraft_plugin::engine(int flags, uint code, uint channel, int ha
 
 **Debug tip:** when the **magneto** isn't activated, it results in decreased piston engine power, with the rpm not exceeding 1000.
 
-You can find more about JSBSim [here](https://github.com/Outerra/anteworld/wiki/JSB).
+For information on JSBSim, visit the [JSBSim & Aeromatic page](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic).
+
+For a list of usable JSBSim properties, refer to the [JSBSim properties page](https://github.com/Outerra/anteworld/wiki/JSBSim-properties).
 
 **landing_lights** function will handle landing lights events.
 ```cpp
@@ -355,7 +368,7 @@ sources::eng_exterior = add_sound_emitter_id(bones::propeller, 0, 3.0f);
 sources::prop_exterior = add_sound_emitter_id(bones::propeller, 0, 3.0f);
 }
 ```
-**Note:** it is possible, to use one emitter for interior and exterior, but it is not recommended, because they should have different reference distances.
+**Note:** it is possible, to use one emitter for interior and exterior, like in previous tutorial.
 
 
 You can find model bones in **Scene editor -> Entity properties -> Skeleton**.
@@ -392,6 +405,7 @@ register_axis_handler("air/controls/elevator", &tutorial_aircraft_plugin::elevat
 //Register event handler
 register_event_handler("air/engines/on", &tutorial_aircraft_plugin::engine);
 ```
+
 You can find more about **action handlers** [here](https://github.com/Outerra/anteworld/wiki/Action-handlers). 
 
 Return chassis parameters.
@@ -630,8 +644,3 @@ After creating your code, the next step is to compile the project to generate th
 Move the **.dll** and **.pdb** files into **plugins** folder, located in your **project file's bin** folder.
 
 **Warning:** for these plugins to work, these files need to have sufix **"_plugin"**.
-
-# Mod files
-
-You can find tutorial on mod files [here](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files#for-c-project)
-

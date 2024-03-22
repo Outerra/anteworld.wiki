@@ -29,12 +29,16 @@ Declare static variables, which will represent different parts and features of o
 It is preferable to group related variables within structs, as it enhances modularity and creates structured and understandable code.
 
 ```cpp
-struct bones
+struct wheels
 {
 	static int FL_wheel;
 	static int FR_wheel;
 	static int RL_wheel;
 	static int RR_wheel;
+};
+
+struct bones
+{
 	static int steer_wheel;
 	static int speed_gauge;
 	static int accel_pedal;
@@ -131,10 +135,10 @@ Static members must be defined outside class body.
 
 For debugging,it's better to define them to ***-1**.
 ```cpp
-int bones::bones::FL_wheel = -1;
-int bones::bones::FR_wheel = -1;
-int bones::bones::RL_wheel = -1;
-int bones::bones::RR_wheel = -1;
+int wheels::FL_wheel = -1;
+int wheels::FR_wheel = -1;
+int wheels::RL_wheel = -1;
+int wheels::RR_wheel = -1;
 int bones::steer_wheel = -1;
 int bones::speed_gauge = -1;
 int bones::accel_pedal = -1;
@@ -379,10 +383,10 @@ You can find more about **wheel parameters** [here](https://github.com/Outerra/a
 * **2.parameter** - wheel parameters
 * **returns** ID of the wheel
 ```cpp
-bones::FL_wheel = add_wheel("wheel_l0", wheel_params);
-bones::FR_wheel = add_wheel("wheel_r0", wheel_params);
-bones::RL_wheel = add_wheel("wheel_l1", wheel_params);
-bones::RR_wheel = add_wheel("wheel_r1", wheel_params);
+wheels::FL_wheel = add_wheel("wheel_l0", wheel_params);
+wheels::FR_wheel = add_wheel("wheel_r0", wheel_params);
+wheels::RL_wheel = add_wheel("wheel_l1", wheel_params);
+wheels::RR_wheel = add_wheel("wheel_r1", wheel_params);
 ```
 **Note:** you can find model bones in **Scene editor -> Entity properties -> Skeleton**.
 
@@ -689,16 +693,16 @@ Use **wheel_force** function to apply propelling force on wheels, to move the ca
 
 As "wheel ID", you can also use **-1** to affect **all wheels**, or **-2** to affect **first defined 2 wheels**
 ```cpp
-wheel_force(bones::FL_wheel, engine);
-wheel_force(bones::FR_wheel, engine);
+wheel_force(wheels::FL_wheel, engine);
+wheel_force(wheels::FR_wheel, engine);
 ```
 Define steering sensitivity and steer wheels by setting angle, using **steer** function
 * **1.parameter** - wheel ID
 * **2.parameter** - angle in radians to steer the wheel
 ```cpp
 steering *= 0.5f;
-steer(bones::FL_wheel, steering);
-steer(bones::FR_wheel, steering);
+steer(wheels::FL_wheel, steering);
+steer(wheels::FR_wheel, steering);
 ```
 Apply brake light mask (**brake_mask**) on brake lights, when **brake** value is bigger than **0**.
 

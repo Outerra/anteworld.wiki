@@ -1,6 +1,6 @@
 Tutorial on how to make basic aircraft using **C++**.
 
-You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/C++ tutorials/Tutorial 2 - aircraft (DA40-NG)](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%202%20-%20aircraft%20(DA40-NG)).
+You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_cpp/packages/tutorial_aircraft_plugin](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_cpp/packages/tutorial_aircraft_plugin).
 
 You can also find more information in **previous C++ tutorial** ( [Tutorial ‐ car (Cpp)](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(Cpp)) ).
 
@@ -48,6 +48,8 @@ struct bones
 	static int rudder;
 	static int aileron_right;
 	static int aileron_left;
+	static int flap_right;
+	static int flap_left;
 	static int rudder_pedal_right;
 	static int rudder_pedal_left;
 	static int brake_pedal_left;
@@ -183,6 +185,8 @@ int bones::elevator_left = -1;
 int bones::rudder = -1;
 int bones::aileron_right = -1;
 int bones::aileron_left = -1;
+int bones::flap_right = -1;
+int bones::flap_left = -1;
 int bones::rudder_pedal_right = -1;
 int bones::rudder_pedal_left = -1;
 int bones::brake_pedal_left = -1;
@@ -334,8 +338,10 @@ bones::wheel_left = get_joint_id("left_wheel");
 bones::elevator_right = get_joint_id("elevator_right");
 bones::elevator_left = get_joint_id("elevator_left");
 bones::rudder = get_joint_id("rudder");
-bones::aileron_right = get_joint_id("flap_right");
-bones::aileron_left = get_joint_id("flap_left");
+bones::aileron_right = get_joint_id("aileron_right");
+bones::aileron_left = get_joint_id("aileron_left");
+bones::flap_right = get_joint_id("flap_right");
+bones::flap_left = get_joint_id("flap_left");
 bones::rudder_pedal_right = get_joint_id("rudder_pedal_right");
 bones::rudder_pedal_left = get_joint_id("rudder_pedal_left");
 bones::brake_pedal_left = get_joint_id("brake_pedal_left");
@@ -424,7 +430,7 @@ return {
 ```cpp
 void tutorial_aircraft_plugin::initialize(bool reload)
 {
-...
+//...
 }
 ```
 
@@ -496,7 +502,7 @@ if (!this->jsbsim || !this->geom || !this->snd)
 
 Store JSBSim data.
 ```cpp
-float eng_rpm = static_cast<float>(this->jsbsim->operator()("propulsion/engine[0]/engine-rpm"));
+float propeller_rpm = static_cast<float>(this->jsbsim->operator()("propulsion/engine[0]/propeller-rpm"));
 float wheel_speed = static_cast<float>(this->jsbsim->operator()("gear/unit[0]/wheel-speed-fps"));
 float elevator_pos_rad = static_cast<float>(this->jsbsim->operator()("fcs/elevator-pos-rad"));
 ```
@@ -508,7 +514,7 @@ Update the orientation of different components.
 **rotate_joint_orig** - rotate to given angle (from default orientation).
 
 ```cpp
-this->geom->rotate_joint(bones::propeller, dt * (2 * static_cast<float>(PI)) * eng_rpm, { 0.f, 1.f, 0.f });
+this->geom->rotate_joint(bones::propeller, dt * (2 * static_cast<float>(PI)) * propeller_rpm , { 0.f, 1.f, 0.f });
 this->geom->rotate_joint(bones::wheel_front, dt * static_cast<float>(PI) * (wheel_speed / 5), { -1.f, 0.f, 0.f });
 this->geom->rotate_joint(bones::wheel_right, dt * static_cast<float>(PI) * (wheel_speed / 5), { -1.f, 0.f, 0.f });
 this->geom->rotate_joint(bones::wheel_left, dt * static_cast<float>(PI) * (wheel_speed / 5), { -1.f, 0.f, 0.f });
@@ -516,6 +522,8 @@ this->geom->rotate_joint_orig(bones::elevator_right, elevator_pos_rad, { 1.f, 0.
 this->geom->rotate_joint_orig(bones::elevator_left, elevator_pos_rad, { 1.f, 0.f, 0.f });
 this->geom->rotate_joint_orig(bones::aileron_right, static_cast<float>(this->jsbsim->operator()("fcs/right-aileron-pos-rad")), { -1.f, 0.f, 0.f });
 this->geom->rotate_joint_orig(bones::aileron_left, static_cast<float>(this->jsbsim->operator()("fcs/left-aileron-pos-rad")), { 1.f, 0.f, 0.f });
+this->geom->rotate_joint_orig(bones::flap_right, static_cast<float>(this->jsbsim->operator()("fcs/flap-pos-rad")), { 1.f, 0.f, 0.f });
+this->geom->rotate_joint_orig(bones::flap_left, static_cast<float>(this->jsbsim->operator()("fcs/flap-pos-rad")), { 1.f, 0.f, 0.f });
 this->geom->rotate_joint_orig(bones::rudder, static_cast<float>(this->jsbsim->operator()("fcs/rudder-pos-rad")), { 0.f, 0.f, -1.f });
 this->geom->rotate_joint_orig(bones::brake_pedal_left, static_cast<float>(this->jsbsim->operator()("fcs/left-brake-cmd-norm")) * 0.7f, { -1.f, 0.f, 0.f });
 this->geom->rotate_joint_orig(bones::brake_pedal_right, static_cast<float>(this->jsbsim->operator()("fcs/right-brake-cmd-norm")) * 0.7f, { -1.f, 0.f, 0.f });
@@ -539,17 +547,17 @@ this->geom->move_joint_orig(bones::throttle_handle, { 0, static_cast<float>(this
 
 Update the visibility of propeller meshes, based on the engine rpm. 
 
-We want the propeller blades to not be visible, when eng_rpm is bigger than 300, so that only the propeller blur is visible).
+We want the propeller blades to not be visible, when propeller_rpm is bigger than 300, so that only the propeller blur is visible).
 ```cpp
-this->geom->set_mesh_visible_id(meshes::prop_blur, eng_rpm >= 200.f);
-this->geom->set_mesh_visible_id(meshes::blade_one, eng_rpm <= 300.f);
-this->geom->set_mesh_visible_id(meshes::blade_two, eng_rpm <= 300.f);
-this->geom->set_mesh_visible_id(meshes::blade_three, eng_rpm <= 300.f);
+this->geom->set_mesh_visible_id(meshes::prop_blur, propeller_rpm >= 200.f);
+this->geom->set_mesh_visible_id(meshes::blade_one, propeller_rpm <= 300.f);
+this->geom->set_mesh_visible_id(meshes::blade_two, propeller_rpm <= 300.f);
+this->geom->set_mesh_visible_id(meshes::blade_three, propeller_rpm <= 300.f);
 ```
 
 When engine runs, control sounds and sound effects, based on the camera position and engine RPM.
 ```cpp
-if (eng_rpm > 0)
+if (propeller_rpm > 0)
 {
 	//get_camera_mode returns 0, when the first person view, inside the plane is active
 	if (get_camera_mode() == 0)
@@ -560,30 +568,30 @@ if (eng_rpm > 0)
 		this->snd->stop(sources::prop_exterior);
 
 		//Set pitch for interior engine emitter and clamp it between 0 and 1, in these cases, the pitch & gain values are calculated denepding on the engine rpm.
-		this->snd->set_pitch(sources::eng_interior, clamp(1 + eng_rpm / 4000.f, 1.f, 2.f));
+		this->snd->set_pitch(sources::eng_interior, clamp(1 + propeller_rpm / 4000.f, 1.f, 2.f));
 		//Set gain for interior engine emitter and clamp it between 0 and 0.5
-		this->snd->set_gain(sources::eng_interior, clamp(eng_rpm / 5000.f, 0.f, 0.5f));
+		this->snd->set_gain(sources::eng_interior, clamp(propeller_rpm / 5000.f, 0.f, 0.5f));
 
 		//If there is no sound already playing on given emitter, play sound
-		if (this->snd->is_playing(sources::eng_interior))
+		if (!this->snd->is_playing(sources::eng_interior))
 		{
 			//Play interior engine sound in a loop
 			this->snd->play_loop(sources::eng_interior, sounds::eng_interior);
 		}
 
 		//Set gain for interior propeller emitter
-		this->snd->set_gain(sources::prop_interior, clamp(eng_rpm / 7000.f, 0.f, 0.5f));
+		this->snd->set_gain(sources::prop_interior, clamp(propeller_rpm / 7000.f, 0.f, 0.5f));
 
-		if (this->snd->is_playing(sources::prop_interior))
+		if (!this->snd->is_playing(sources::prop_interior))
 		{
 			//Play interior propeller sound in a loop
 			this->snd->play_loop(sources::prop_interior, sounds::rumble);
 		}
 
 		//Set gain for interior rumble emitter
-		this->snd->set_gain(sources::rumble_interior, clamp(eng_rpm / 6000.f, 0.f, 1.5f));
+		this->snd->set_gain(sources::rumble_interior, clamp(propeller_rpm / 6000.f, 0.f, 1.5f));
 
-		if (this->snd->is_playing(sources::rumble_interior))
+		if (!this->snd->is_playing(sources::rumble_interior))
 		{
 			//Play rumble sound in a loop on interior emitter
 			this->snd->play_loop(sources::rumble_interior, sounds::rumble);
@@ -597,29 +605,29 @@ if (eng_rpm > 0)
 		this->snd->stop(sources::rumble_interior);
 
 		//Set pitch for exterior engine emitter
-		this->snd->set_pitch(sources::eng_exterior, clamp(1 + eng_rpm / 1000.f, 1.f, 3.f));
+		this->snd->set_pitch(sources::eng_exterior, clamp(1 + propeller_rpm / 1000.f, 1.f, 3.f));
 		//Set gain for exterior engine emitter
-		this->snd->set_gain(sources::eng_exterior, clamp(eng_rpm / 450.f, 0.05f, 2.f));
+		this->snd->set_gain(sources::eng_exterior, clamp(propeller_rpm / 450.f, 0.05f, 2.f));
 
-		if (this->snd->is_playing(sources::eng_exterior))
+		if (!this->snd->is_playing(sources::eng_exterior))
 		{
 			//Play exterior engine sound in a loop
 			this->snd->play_loop(sources::eng_exterior, sounds::eng_exterior);
 		}
 
 		//Set gain for exterior propeller emitter
-		this->snd->set_gain(sources::prop_exterior, clamp(eng_rpm / 900.f, 0.f, 2.f));
+		this->snd->set_gain(sources::prop_exterior, clamp(propeller_rpm / 900.f, 0.f, 2.f));
 
-		if (this->snd->is_playing(sources::prop_exterior))
+		if (!this->snd->is_playing(sources::prop_exterior))
 		{
 			//Play exterior propeller sound in a loop
 			this->snd->play_loop(sources::prop_exterior, sounds::eng_exterior);
 		}
 
 		//Set gain for exterior rumble emitter
-		this->snd->set_gain(sources::rumble_exterior, clamp(eng_rpm / 1200.f, 0.f, 2.f));
+		this->snd->set_gain(sources::rumble_exterior, clamp(propeller_rpm / 1200.f, 0.f, 2.f));
 
-		if (this->snd->is_playing(sources::rumble_exterior))
+		if (!this->snd->is_playing(sources::rumble_exterior))
 		{
 			//Play rumble sound in a loop on exterior emitter
 			this->snd->play_loop(sources::rumble_exterior, sounds::rumble);

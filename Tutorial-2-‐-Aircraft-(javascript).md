@@ -1,6 +1,6 @@
 Tutorial on how to make basic aircraft (**Diamond DA40-NG**) using javascript.
 
-You can find the files belonging to this tutorial and complete code in Outerra/anteworld "Code" section in "[Tutorials/JavaScript tutorials/Tutorial 2 - aircraft](https://github.com/Outerra/anteworld/tree/master/Tutorials/JavaScript%20tutorials/Tutorial%202%20-%20aircraft)" folder.
+You can find the files belonging to this tutorial and complete code in Outerra/anteworld "Code" section in "[Tutorials/example_models_js/packages/tutorial_aircraft_js](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_js/packages/tutorial_aircraft_js)" folder.
 
 You can find information about **aircraft interface** on Outerra/anteworld wiki in [aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft).
 
@@ -46,6 +46,8 @@ let bones = {
     brake_pedal_left : -1,
     brake_pedal_right : -1,
     throttle_handle : -1,
+    flap_left : -1,
+    flap_right : -1,  
 };
 
 //Meshes
@@ -127,8 +129,10 @@ bones.wheel_left = this.get_joint_id('left_wheel');
 bones.elevator_right = this.get_joint_id('elevator_right'); 
 bones.elevator_left = this.get_joint_id('elevator_left');
 bones.rudder = this.get_joint_id('rudder');
-bones.aileron_right = this.get_joint_id('flap_right'); 
-bones.aileron_left = this.get_joint_id('flap_left');
+bones.aileron_right = this.get_joint_id('aileron_right'); 
+bones.aileron_left = this.get_joint_id('aileron_left');
+bones.flap_left = this.get_joint_id('flap_left');
+bones.flap_right = this.get_joint_id('flap_right');
 bones.rudder_pedal_left = this.get_joint_id('rudder_pedal_left');
 bones.rudder_pedal_right = this.get_joint_id('rudder_pedal_right');
 bones.brake_pedal_left = this.get_joint_id('brake_pedal_left');
@@ -186,19 +190,19 @@ sounds.rumble = this.load_sound("sounds/engine/engn1.ogg");
 ```js
 //Interior emitters
   //For interior rumbling sound
-  sources.rumble_int = this.add_sound_emitter(bones.propeller, -1, 0.5);
+  sources.rumble_int = this.add_sound_emitter_id(bones.propeller, -1, 0.5);
   //For interior engine sounds
-  sources.eng_int = this.add_sound_emitter(bones.propeller, -1, 0.5);
+  sources.eng_int = this.add_sound_emitter_id(bones.propeller, -1, 0.5);
   //For interior propeller sounds
-  sources.prop_int = this.add_sound_emitter(bones.propeller, -1, 0.5);
+  sources.prop_int = this.add_sound_emitter_id(bones.propeller, -1, 0.5);
     
 //Exterior emitters
   //For exterior rumbling sound
-  sources.rumble_ext = this.add_sound_emitter(bones.propeller, 1, 3); 
+  sources.rumble_ext = this.add_sound_emitter_id(bones.propeller, 1, 3); 
   //For exterior engine sounds 
-  sources.eng_ext = this.add_sound_emitter(bones.propeller, 1, 3);
+  sources.eng_ext = this.add_sound_emitter_id(bones.propeller, 1, 3);
   //For exterior propeller sounds 
-  sources.prop_ext = this.add_sound_emitter(bones.propeller, 1, 3);
+  sources.prop_ext = this.add_sound_emitter_id(bones.propeller, 1, 3);
 ```
 
 **Note:** it is possible, to use one emitter for interior and exterior, like in previous tutorial.
@@ -283,7 +287,7 @@ this.snd.set_gain(sources.prop_int, 1);
 **Get values from JSBSim properties**
 ```js
 //Get engine rpm from JSBSim
-let eng_rpm = this.jsbsim['propulsion/engine[0]/engine-rpm'];
+let propeller_rpm = this.jsbsim['propulsion/engine[0]/propeller-rpm'];
 //Get wheel speed from JSBSim
 let wheel_speed = this.jsbsim['gear/unit[0]/wheel-speed-fps'];
 //Get elevator rotation in radians
@@ -293,7 +297,7 @@ let elev_pos_rad = this.jsbsim['fcs/elevator-pos-rad'];
 **Rotate & move joints**
 ```js
 //rotate_joint - bone rotates by given angle every time (incremental, given angle is added to joint current orientation)
-this.geom.rotate_joint(bones.propeller, dt * (2 * PI) * (eng_rpm), {y:1});
+this.geom.rotate_joint(bones.propeller, dt * (2 * PI) * (propeller_rpm ), {y:1});
 this.geom.rotate_joint(bones.wheel_front, dt * PI * (wheel_speed / 5), {x:-1});
 this.geom.rotate_joint(bones.wheel_right, dt * PI * (wheel_speed / 5), {x:-1});
 this.geom.rotate_joint(bones.wheel_left, dt * PI * (wheel_speed / 5), {x:-1});
@@ -303,6 +307,8 @@ this.geom.rotate_joint_orig(bones.elevator_left, elev_pos_rad, {x:1});
 this.geom.rotate_joint_orig(bones.rudder, this.jsbsim['fcs/rudder-pos-rad'], {z:-1});
 this.geom.rotate_joint_orig(bones.aileron_right, this.jsbsim['fcs/right-aileron-pos-rad'], {x:-1});
 this.geom.rotate_joint_orig(bones.aileron_left, this.jsbsim['fcs/left-aileron-pos-rad'], {x:1});
+this.geom.rotate_joint_orig(bones.flap_left, this.jsbsim['fcs/flap-pos-rad'], {x:1,y:0,z:0});
+this.geom.rotate_joint_orig(bones.flap_right, this.jsbsim['fcs/flap-pos-rad'], {x:1,y:0,z:0});
 this.geom.rotate_joint_orig(bones.brake_pedal_left, this.jsbsim['fcs/left-brake-cmd-norm'] * 0.7, {x:-1});
 this.geom.rotate_joint_orig(bones.brake_pedal_right, this.jsbsim['fcs/right-brake-cmd-norm'] * 0.7, {x:-1});
 
@@ -329,16 +335,16 @@ Use **set_mesh_visible_id** function, to set propeller blur mesh visible, when c
 
 **2.parameter** - condition
 ```js
-this.geom.set_mesh_visible_id(meshes.prop_blur, eng_rpm > 200.0);
-this.geom.set_mesh_visible_id(meshes.blade_one, eng_rpm < 300.0);
-this.geom.set_mesh_visible_id(meshes.blade_two, eng_rpm < 300.0);
-this.geom.set_mesh_visible_id(meshes.blade_three, eng_rpm < 300.0);
+this.geom.set_mesh_visible_id(meshes.prop_blur, propeller_rpm > 200.0);
+this.geom.set_mesh_visible_id(meshes.blade_one, propeller_rpm < 300.0);
+this.geom.set_mesh_visible_id(meshes.blade_two, propeller_rpm < 300.0);
+this.geom.set_mesh_visible_id(meshes.blade_three, propeller_rpm < 300.0);
 ```
 
 **When engine runs, control sounds, based on the camera position & sound effects, based on engine RPM.**
 	
 ```js
-if(eng_rpm > 0)
+if(propeller_rpm > 0)
 {
 	//Interior
 	if (this.get_camera_mode() === 0 ) 
@@ -349,9 +355,9 @@ if(eng_rpm > 0)
            	this.snd.stop(sources.rumble_ext);
            
 		//Calculate and set pitch for interior engine emitter (clamped between 1 and 2)
-		this.snd.set_pitch(sources.eng_int, clamp(1 + eng_rpm/4000, 1, 2));
+		this.snd.set_pitch(sources.eng_int, clamp(1 + propeller_rpm /4000, 1, 2));
 		//Calculate and set gain for interior engine emitter (clamped between 0 and 0.5)
-		this.snd.set_gain(sources.eng_int, clamp(eng_rpm/5000, 0, 0.5));
+		this.snd.set_gain(sources.eng_int, clamp(propeller_rpm /5000, 0, 0.5));
 			
                 //If there is no sound already playing on given emitter, play loop
 		if(!this.snd.is_playing(sources.eng_int)) 
@@ -361,7 +367,7 @@ if(eng_rpm > 0)
 		}
             
 		//Set gain for interior propeller emitter
-		this.snd.set_gain(sources.prop_int, clamp(eng_rpm/7000, 0, 0.5));
+		this.snd.set_gain(sources.prop_int, clamp(propeller_rpm /7000, 0, 0.5));
 			
 		if(!this.snd.is_playing(sources.prop_int)) 
 		{
@@ -370,7 +376,7 @@ if(eng_rpm > 0)
 		}
 			
 		//Set gain for interior rumble emitter
-		this.snd.set_gain (sources.rumble_int, clamp(eng_rpm/6000, 0, 0.5));
+		this.snd.set_gain (sources.rumble_int, clamp(propeller_rpm /6000, 0, 0.5));
 			
             	if(!this.snd.is_playing(sources.rumble_int)) 
 		{
@@ -387,9 +393,9 @@ if(eng_rpm > 0)
 		this.snd.stop (sources.rumble_int);
             
 		//Set pitch for exterior engine emitter
-		this.snd.set_pitch(sources.eng_ext, clamp(1 + eng_rpm/1000, 1, 3));
+		this.snd.set_pitch(sources.eng_ext, clamp(1 + propeller_rpm /1000, 1, 3));
 		//Set gain for exterior engine emitter
-		this.snd.set_gain (sources.eng_ext, clamp(eng_rpm/450, 0.05, 2));
+		this.snd.set_gain (sources.eng_ext, clamp(propeller_rpm /450, 0.05, 2));
 			
             	if(!this.snd.is_playing(sources.eng_ext)) 
 		{
@@ -398,7 +404,7 @@ if(eng_rpm > 0)
 		}
             
             	//Set gain for exterior propeller emitter
-		this.snd.set_gain (sources.prop_ext, clamp(eng_rpm/900, 0, 2));
+		this.snd.set_gain (sources.prop_ext, clamp(propeller_rpm /900, 0, 2));
            
             	if(!this.snd.is_playing(sources.prop_ext)) 
 		{
@@ -407,7 +413,7 @@ if(eng_rpm > 0)
 		}
 			
 		//Set gain for exterior rumble emitter
-		this.snd.set_gain (sources.rumble_ext, clamp(eng_rpm/1200, 0, 2));
+		this.snd.set_gain (sources.rumble_ext, clamp(propeller_rpm /1200, 0, 2));
 		
 		if(!this.snd.is_playing(sources.rumble_ext)) 
 		{

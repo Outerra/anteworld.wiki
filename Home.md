@@ -9,7 +9,7 @@ Welcome to the Outerra wiki!
 ### Javascript
 
 ***Vehicles***
-* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-Vehicle-(javascript))
+* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(javascript))
 
 ***Aircrafts***
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-Aircraft-(javascript))
@@ -19,10 +19,10 @@ Welcome to the Outerra wiki!
 * [Creating cpp project in Visual Studio](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
 
 ***Vehicles***
-* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-Vehicle-(Cpp))
+* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(Cpp))
 
 ***Aircrafts***
-* [Aircraft (DA40-NG)](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-aircraft-(Cpp))
+* [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-aircraft-(Cpp))
 
 ## Mod files
 [Mod files](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files)
@@ -39,11 +39,12 @@ Welcome to the Outerra wiki!
 * [Recolorizing models](https://github.com/Outerra/anteworld/wiki/Recolorizing-models)
 
 ## Model parameters & handlers
-* [Vehicle chassis parameters](https://github.com/Outerra/anteworld/wiki/Vehicle%20Parameters)
+* [Vehicle chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters)
 * [Wheel parameters](https://github.com/Outerra/anteworld/wiki/wheel-structure)
 * [Light parameters](https://github.com/Outerra/anteworld/wiki/light_params)
-* [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers)
+* [Watercraft parameters](https://github.com/Outerra/anteworld/wiki/Watercraft-parameters)
 * [Control elements parameters](https://github.com/Outerra/anteworld/wiki/Input-system)
+* [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers)
 
 ## Vehicles
 * [Vehicle interface](https://github.com/Outerra/anteworld/wiki/Vehicle)
@@ -53,7 +54,8 @@ Welcome to the Outerra wiki!
 
 ## Aircrafts
 * [Aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft)
-* [JSBSim](https://github.com/Outerra/anteworld/wiki/JSB)
+* [JSBSim & Aeromatic](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic)
+* [JSBSim properties](https://github.com/Outerra/anteworld/wiki/JSBSim-properties)
 
 ## Character
 * [About character](https://github.com/Outerra/anteworld/wiki/Character:-About)

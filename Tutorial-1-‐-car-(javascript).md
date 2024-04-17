@@ -1,8 +1,6 @@
 Tutorial on how to make basic car using javascript.
 
-You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in **"Tutorial 1 - car"** folder. 
-
-https://github.com/Outerra/anteworld/tree/master/Tutorials/JavaScript%20tutorials/Tutorial%201%20-%20car
+You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_js/packages/tutorial_car_js](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_js/packages/tutorial_car_js) folder. 
 
 # Version 0 - Info
 
@@ -10,7 +8,7 @@ You should use at least **init_chassis**, **init_vehicle** and **update_frame** 
 
 ## init_chassis()
 
-Function **init_chassis** is invoked when the model is first time loaded. 
+Function **init_chassis** is invoked when the model is first time loaded 
 
 * Can take extra parameters (**string "param"**) from **.objdef** file.
 

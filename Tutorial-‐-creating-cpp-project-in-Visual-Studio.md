@@ -20,7 +20,7 @@ From **"Projects"** choose **"comm_static"**.
 ![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20references.png)
 
 ## Project properties
-For our mod to work, we have to set correct **project properties**, for that, use [property sheets](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/property%20sheets), which are also available in **"Code"** section for download.
+For our mod to work, we have to set correct **project properties**, for that, use [property sheets](https://github.com/Outerra/anteworld/tree/master/property%20sheets), which are also available in **"Code"** section for download.
 
 In **Visual Studio** go to **Property manager**, and in your project, right click on **"Debug | x64"**, choose **"Add Existing Property Sheet"** and select **vs_debug.props**. 
 

@@ -2,6 +2,10 @@ Tutorial on how to make basic **C++** car.
 
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_cpp/packages/tutorial_car_plugin](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_cpp/packages/tutorial_car_plugin) folder. 
 
+# Mod files
+
+You can find tutorial on mod files [here](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files#for-c-project)
+
 # Creating project
 You can find tutorial, on how to create and set project properties [here](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
 
@@ -566,7 +570,7 @@ Return chassis parameters
 return chassis_params;
 ```
 
-You can find more about vehicle chassis parameters [here](https://github.com/Outerra/anteworld/wiki/Vehicle%20Parameters). 
+You can find more about vehicle chassis parameters [here](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters). 
 
 ## In init_vehicle
 **init_vehicle** function is invoked for **each new instance** of the vehicle (including the first one), it is used to define per-instance parameters.
@@ -763,11 +767,3 @@ After creating your code, the next step is to compile the project to generate th
 Move the **.dll** and **.pdb** files into **plugins** folder, located in your **project file's bin** folder.
 
 **Warning:** for these plugins to work, these files need to have sufix **"_plugin"**.
-
-# Mod files
-
-You can find tutorial on mod files [here](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files#for-c-project)
-
-These files can be found in the **Outerra/anteworld "Code"** section in **"C++ tutorials/Tutorial 1 - vehicle/Mod files"** folder.
-
-https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20vehicle/Mod%20files

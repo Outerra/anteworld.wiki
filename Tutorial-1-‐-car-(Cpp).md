@@ -1,6 +1,6 @@
 Tutorial on how to make basic **C++** car.
 
-You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [C++ tutorials/Tutorial 1 - car](https://github.com/Outerra/anteworld/tree/master/Tutorials/C%2B%2B%20tutorials/Tutorial%201%20-%20car) folder. 
+You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_cpp/packages/tutorial_car_plugin](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_cpp/packages/tutorial_car_plugin) folder. 
 
 # Creating project
 You can find tutorial, on how to create and set project properties [here](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-project-in-Visual-Studio)
@@ -558,9 +558,6 @@ Return chassis parameters
 	.bumper_clearance = 0.f,				//clearance in front and back (train bumpers)
 	.steering = {
 		//Steering parameters that can be used: 
-		.bone_ovr = "steering_wheel",			//steering wheel bone name override, default "steering_wheel"
-		.radius = 0.17f,				//steering wheel radius, if 0 disabled
-		.grip_angle = 0.15f,				//grip angular offset in degrees
 		.steering_thr = 50.f,				//speed [km/h] at which the steering speed is reduced by 60%
 		.centering_thr = 20.f,				//speed [km/h] when the centering acts at 60% already
 		}

@@ -6,7 +6,7 @@ You can find the files belonging to this tutorial and complete code in **Outerra
 
 You should use at least **init_chassis**, **init_vehicle** and **update_frame** functions.
 
-## init_chassis()
+## init_chassis
 
 Function **init_chassis** is invoked when the model is first time loaded 
 
@@ -70,7 +70,7 @@ this.register_event("vehicle/lights/emergency", function() {
 	}); 
 ```
 
-**Warning:** action handlers can be handled by engine or by user (but not both), some handlers are automatically handled by engine (for example default parameters used by **update_frame()** function, such as: **dt, engine, brake, steering** and **parking**).
+**Warning:** action handlers can be handled by engine or by user (but not both), some handlers are automatically handled by engine (for example default parameters used by **update_frame** function, such as: **dt, engine, brake, steering** and **parking**).
 
 When you declare an action handler for an event, that the engine already handles internally, you take over control of handling that event, and the engine will no longer manage it internally
 
@@ -105,12 +105,6 @@ function init_vehicle()
 ```
 Fps camera position should be defined in **init_vehicle** function.
 
-Camera position can be also set at camera bone location, if model has any.
-
-**Example:**
-```js
-this.set_fps_camera_pos(cam_fps_bone);
-```
 ***
 
 ## update_frame
@@ -178,12 +172,12 @@ let wheels = {
 
 ***
 
-### In function reverse_action
+### Create function reverse_action
 This function will change the direction when reverse button is pressed ( in this case 'R').
 
 Function can take "**v**" parameter through action handler (not used in this case).
 
-**fade()** function is used, to write fading message on screen.
+**fade** function is used, to write fading message on screen.
 ```js
 function reverse_action(v)
 {
@@ -193,7 +187,7 @@ function reverse_action(v)
 }
 ```
 ***
-### In function engine_action()
+### Create function engine_action
 This function will start/stop the vehicle when corresponding button is pressed (in this case 'E')).
 ```js
 function engine_action()
@@ -205,7 +199,7 @@ function engine_action()
 ***
 
 ***
-### In function init_chassis
+### Create function init_chassis
 Define physical [wheel parameters](https://github.com/Outerra/anteworld/wiki/Wheel-structure).
 ```js
 let wheel_params = {
@@ -259,7 +253,7 @@ return {
 ```
 
 ***
-### In function init_vehicle
+### Create function init_vehicle
 It is required to initialize instance-related variables within **init_vehicle** function.
 ```js
 function init_vehicle()
@@ -271,7 +265,7 @@ this.set_fps_camera_pos({x:-0.4, y:0.0, z:1.2});
 ```
 
 ***
-### In function update_frame
+### Create function update_frame
 
 Define local variable and use **"speed"** function to get current speed in m/s (multiplied by 3.6 to get km/h) 
 ```js
@@ -383,7 +377,7 @@ For rotating joint/bone, you can use **rotate_joint_orig** or **rotate_joint**.
 
 **3.param** - rotation axis vector (must be normalized) - axis around which the bone rotates(in this case around Z axis) and the direction of rotation (-1...1).
 
-* **rotate_joint()** - for bone to rotate by given angle every time it's invoked (given angle is added to joint current orientation (incremental)). 
+* **rotate_joint** - for bone to rotate by given angle every time it's invoked (given angle is added to joint current orientation (incremental)). 
 
 This function takes same 3 parameters as **rotate_joint_orig**, but can also take 
 
@@ -461,7 +455,7 @@ let light_entity = {
 ```
 
 ***
-### In function reverse_action()
+### In function reverse_action
 Apply reverse light mask (rev_mask) on reverse lights, when engine direction has value -1 (activate reverse lights)
 
 **light_mask** function is used to turn lights on/off
@@ -469,10 +463,10 @@ Apply reverse light mask (rev_mask) on reverse lights, when engine direction has
 **1.parameter** - light mask value - which bits/lights should be affected 
 
 **2.parameter** - condition, when true, given bits/lights will be affected 
-```js
-this.light_mask(light_entity.rev_mask, this.eng_dir < 0);
 
 Every time you press reverse button, parameter "v" switches it's value (in this case between minval and maxval, but it can also switch between positions, if they are defined)	
+```js
+this.light_mask(light_entity.rev_mask, this.eng_dir < 0);
 ```
 ***
 ### In function init_chassis
@@ -523,6 +517,9 @@ Now we have to specify bit mask (brake_mask), for that we have to use bit logic.
 You can find informations **about light parameters** and **bitmasking** on Outerra wiki in [Light parameters](https://github.com/Outerra/anteworld/wiki/light_params)
 
 We want the bit mask (brake_mask) to affect both lights, therefore the given value will be "0b11" (in this case, the value is written in **binary** system, but it can also be written in decimal or hexadecimal system).
+
+Also we want, that the mask starts affecting lights from the first brake light, therefore we have to "left shift" the bit mask by brake light offset
+
 ```js
 //Binary system used
 light_entity.brake_mask = 0b11 << brake_light_offset;
@@ -609,7 +606,7 @@ this.register_event("vehicle/lights/emergency", function(v) {
 ```
 ```
 ***
-### In function init_vehicle()
+### In function init_vehicle
 Initialize additional variables.
 ```js
 this.Time = 0;
@@ -714,8 +711,8 @@ if(this.started)
 ```
 
 ***
-### In function init_chassis()
-Load sound samples (located in "sounds" folder) using **load_sound()** function
+### In function init_chassis
+Load sound samples (located in "sounds" folder) using **load_sound** function
 
 **1.parameter** - string filename (audio file name, possibly with path)
 
@@ -740,7 +737,7 @@ sound_entity.src_eng_start_stop = this.add_sound_emitter("exhaust_0_end");	//wil
 sound_entity.src_eng_running = this.add_sound_emitter("exhaust_0_end");	    //will have ID 1
 ```
 ***
-### In function init_vehicle()
+### In function init_vehicle
 Use **sound** function to get sound interface.
 ```js
 this.snd = this.sound();
@@ -758,7 +755,7 @@ this.snd.set_ref_distance(sound_entity.src_eng_running, 1);
 
 ***
 
-### In function update_frame() 
+### In function update_frame
 
 Set reference distance
 ```js
@@ -769,7 +766,7 @@ this.snd.set_ref_distance(sound_entity.src_eng_start_stop, ref_distance);
 
 Inside the **"if(this.started === 1)"** statement add code, to move only when there is no sound playing on given emitter (to not be able to move when car is starting, but after the starter sound ends).
 
-Function **max_rpm()** returns rpm of the fastest revolving wheel.
+Function **max_rpm** returns rpm of the fastest revolving wheel.
 
 Function **set_pitch** is used, to set pitch value on given emitter
 
@@ -810,7 +807,7 @@ if(this.started === 1)
 
 ```
 
-Another loop function, that can be used is **enqueue_loop()** to enqueue looped sound
+Another loop function, that can be used is **enqueue_loop** to enqueue looped sound
 
 **1.parameter** - emitter (source ID)
 
@@ -820,3 +817,4 @@ Another loop function, that can be used is **enqueue_loop()** to enqueue looped 
 ```js
 this.snd.enqueue_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running);
 ```
+

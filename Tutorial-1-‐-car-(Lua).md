@@ -4,17 +4,17 @@ You can find the files belonging to this tutorial and complete code in **Outerra
 
 # Version 0 - Info
 
-It is needed to implement interface, to be able to use interface functionality (in this case ot.vehicle_script), such as init_chassis, init_vehicle, update_frame etc.
+It is needed to implement interface, to be able to use interface functionality (in this case ot.vehicle_script), such as **"init_chassis", "init_vehicle", "update_frame"**, **"simulation_step"** etc.
 
 ```lua
 implements("ot.vehicle_script")
 ```
 
-You should use at least **init_chassis**, **init_vehicle** and **update_frame** functions.
+You should use at least **"init_chassis"**, **"init_vehicle"** and **"update_frame"** or **"simulation_step"** functions.
 
 ## init_chassis
 
-Function **init_chassis** is invoked when the model is first time loaded 
+Function **"init_chassis"** is invoked when the model is first time loaded 
 
 * Can take extra parameters (**string "param"**) from **.objdef** file.
 
@@ -22,9 +22,9 @@ Function **init_chassis** is invoked when the model is first time loaded
 
 It is used to define the vehicle construction, binding bones, adding wheels, lights, sounds, sound emitters, action handlers, etc. 
 
-Those can be defined only in **init_chassis**.
+Those can be defined only in **"init_chassis"**.
 
-When using functions implemented from ot.vehicle_script, use following syntax: 
+When using functions implemented from **"ot.vehicle_script"**, use following syntax: 
 
 **ot.vehicle_script:function_name(parameters)** 
 
@@ -69,7 +69,7 @@ Action handlers are events, which are called, when binded input/object changed i
 
 You can find information about action handlers [here](https://github.com/Outerra/anteworld/wiki/Action-handlers).
 
-When using action handlers in Lua, you have to specify the **"handler"** function, using an existing function:
+When using action handlers in Lua, you have to specify the **"handler"**, using an existing function:
 
 ```lua
 self:register_event("vehicle/engine/reverse", reverse_action); 
@@ -77,7 +77,7 @@ self:register_event("vehicle/engine/reverse", reverse_action);
 
 **Warning:** action handlers can be handled by engine or by user (but not both).
 
-Some handlers are automatically handled by engine (for example default parameters used by **update_frame** function, such as **dt, engine, brake, steering** and **parking**).
+Some handlers are automatically handled by engine (for example default parameters used by **"update_frame"** function, such as **dt, engine, brake, steering** and **parking**).
 
 When you declare an action handler for an event, that the engine already handles internally, you take over control of handling that event, and the engine will no longer manage it internally
 
@@ -87,7 +87,7 @@ When you declare an action handler for an event, that the engine already handles
 self:register_event("vehicle/engine/brake", brake_action);
 ```
 
-Example: here we have action handler, that checks, if user pressed brake button ('S'), originally it would be automatically handled by engine, and in **update_frame** function you would get the braking value from **"brake"** parameter, which can be then used, but now the **"brake"** value will be always 0.
+Example: here we have action handler, that checks, if user pressed brake button ('S'), originally it would be automatically handled by engine, and in **"update_frame"** function you would get the braking value from **"brake"** parameter, which can be then used, but now the **"brake"** value will be always 0.
 
 ### init_chassis return parameters
 You should assign some return parameters, because if not, they will be set to default parameters.
@@ -97,7 +97,7 @@ You can find information about chassis structure [here](https://github.com/Outer
 Effective steering angle is reduced with vehicle speed by **exp(-kmh/steering_threshold)**. Wheel auto-centering speed depends on the vehicle speed by **1 - exp(-kmh/centering_threshold)**, e.g with higher speed the wheel centers faster.
 ***
 ## init_vehicle
-Function **init_vehicle** is invoked for each new instance of the vehicle (including the first one) and it can be used to define per-instance parameters.
+Function **"init_vehicle"** is invoked for each new instance of the vehicle (including the first one) and it can be used to define per-instance parameters.
 
 When initializing variables within your object or model instance, use the **"self"** keyword (with dot). This ensures that changes affect only the specific instance of your object/model where the code is being executed.
 
@@ -116,42 +116,42 @@ function ot.vehicle_script:init_vehicle()
 	self:set_fps_camera_pos({x = -0.4, y = 0.0, z = 1.2});
 end
 ```
-Fps camera position should be defined in **init_vehicle** function.
+Fps camera position should be defined in **"init_vehicle"** function.
 
 ***
 
 ## update_frame
-Function **update_frame** is invoked each frame to handle the internal state of the object
+Function **"update_frame"** is invoked each frame to handle the internal state of the object
 ```lua
 function ot.vehicle_script:update_frame(dt, engine, brake, steering, parking)
 
 end
 ```
-Function takes following parameters: 	
+Function has following parameters: 	
 * **dt** - delta time from previous frame 
 * **engine** - gas pedal state (0..1)
 * **brake** - brake pedal state (0..1)
 * **steering** - steering state (-1..1)
 * **parking** - hand brake state (0..1)
 
-**Warning: update_frame** updates these parameters only in case, they are not handled by user (mentioned in init_chassis, while declaring action handlers). 
+**Warning: "update_frame"** updates these parameters only in case, they are not handled by user (mentioned in init_chassis, while declaring action handlers). 
 
 ***
 ## simulation_step
-Function **simulation_step** can be used instead of **update_frame**. The difference is, that this function is invoked **60 times per second** and has only parameter **dt**.
+Function **"simulation_step"** can be used instead of **"update_frame"**. The difference is, that this function is invoked **60 times per second** and has only parameter **dt**.
+
+**Note:** this function can not be used in aircraft interface.
 ```lua
 function ot.vehicle_script:simulation_step(dt)
 
 end
 ```
 
-**Note:** for debugging purposes, you can use **log()** to write info on console. For example, in **update_frame** function, you can write the brake value on console each frame.
+**Note:** for debugging purposes, you can use **"log()"** to write info on console. For example, in **"update_frame"** function, you can write the brake value on console each frame.
 
 ```lua
 log("Brake value: " .. brake); 
 ```
-
-More about logging [here](https://github.com/Outerra/anteworld/wiki/Javascript-log-messages)
 
 # Version 1 - Moving
 
@@ -161,9 +161,11 @@ For our vehicle to work, it is needed, to make some configuration in .objdef fil
 
 For information on how to configure the .obfdej file, refer to [mod files](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files) tutorial.
 
+**Warning:** mods working with models (in this case, we are working with car model), need to have the files located under **"packages"** folder (example: Outerra World Sandbox\mods\example_models_lua\packages\tutorial_car_lua)
+
 ### In .lua script
 
-Define global variables (global variables will be mainly used to store values, that don't change at runtime by given instance, like const used for calculations, ID of wheels, sounds, emitters, bones etc.).
+**Define global variables** (global variables will be mainly used to store values, that don't change at runtime by given instance, like const used for calculations, ID of wheels, sounds, emitters, bones etc.).
 
 It is better to group related variables within tables, as it enhances modularity and creates structured and understandable code.
 
@@ -189,14 +191,14 @@ This function will start/stop the vehicle when corresponding button is pressed (
 
 Function takes "**self**" as parameter, to be able to refer to the current instance of an object.
 
-**fade** function is used, to write fading message on screen.
+**"fade"** function is used, to write fading message on screen.
 
 ```lua
 function engine_action(self)
-	-- Check the actual "started" value and toggle it
-	self.started = self.started == false and true or false;
+	-- Toggle the "started" value each time this function is called
+	self.started = not self.started;
 	-- Write fading message on the screen
-	self:fade(self.started == true  and "Engine start" or "Engine stop");
+	self:fade(self.started and "Engine start" or "Engine stop");
     
 	-- To not apply force on wheels, when the engine has stopped 
 	if self.started == false then
@@ -215,7 +217,7 @@ Can take "**v**" as parameter through action handler (not used in this function)
 ```lua
 function reverse_action(self, v)
 	-- Switch the direction every time this function is called
-	self.eng_dir = self.eng_dir >= 0 and -1 or 1;
+	self.eng_dir = (self.eng_dir >= 0) and -1 or 1;
 	self:fade(self.eng_dir > 0 and "Forward" or "Reverse");
 end
 ```
@@ -224,7 +226,14 @@ end
 
 ***
 ### Create function init_chassis
-Define physical [wheel parameters](https://github.com/Outerra/anteworld/wiki/Wheel-structure).
+```lua
+function ot.vehicle_script:init_chassis()	
+
+end
+```
+
+### In function init_chassis
+**Define physical** [wheel parameters](https://github.com/Outerra/anteworld/wiki/Wheel-structure).
 ```lua
 local wheel_params = {
 	radius = 0.31515,
@@ -238,9 +247,9 @@ local wheel_params = {
 };
 ```
 
-Bind model wheel joint/bone and add wheel parameters.
+**Bind model wheel joint/bone and add wheel parameters**
 
-Function **add_wheel** returns ID of the wheel
+Function **"add_wheel"** returns ID of the wheel
 
 **1.parameter** - wheel joint/bone to which you want to bind 
 
@@ -257,7 +266,7 @@ wheels.RRwheel = self:add_wheel('wheel_r1', wheel_params ); -- rear right wheel 
 
 ![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Outerra%20-%20entity%20props%20skeleton.png)
 
-Create [action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers).
+**Create** [action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers).
 ```lua
 -- engine_action function will be called, when engine toggle button is presssed ('E')
 self:register_event("vehicle/engine/on", engine_action);
@@ -266,7 +275,7 @@ self:register_event("vehicle/engine/on", engine_action);
 self:register_event("vehicle/engine/reverse", reverse_action);
 
 ```
-Define [chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters) (if not defined, they will be set to default parameters).
+**Define** [chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters) (if not defined, they will be set to default parameters).
 
 ```lua
 return {
@@ -279,25 +288,48 @@ return {
 
 ***
 ### Create function init_vehicle
-It is required to initialize instance-related variables within **init_vehicle** function.
 ```lua
-function ot.vehicle_script:init_vehicle()	
-    self.started = false;
-    self.eng_dir = 1;
-    self.braking_power = 0;
-    self:set_fps_camera_pos({x = -0.4, y = 0.0, z = 1.3});
+function ot.vehicle_script:init_vehicle()
+
 end
+```
+### In function init_vehicle
+**Initialize instance-related variables** ( should be initialized within **"init_vehicle"** function)
+```lua	
+self.started = false;
+self.eng_dir = 1;
+self.braking_power = 0;
+```
+**Set FPS camera position**
+
+Function **"set_fps_camera_pos"** set's the camera position, when FPS mode is active
+**1.parameter** - model-space position from the pivot (when the joint id as 2. parameter is not specified, otherwise it works as offset, relative to the joint position)
+**2.parameter** - bone/joint id (optional), to set fps camera position to joint position 
+**3.parameter** - joint rotation mode (if the offset should be set based on joint orientation or not, where 0 - Enabled, 1 - Disabled )
+
+```lua
+self:set_fps_camera_pos({x = -0.4, y = 0.0, z = 1.3});
+
+-- Example of using bone, to set the FPS camera position
+-- self:set_fps_camera_pos({x = 0, y = 0, z = 0}, self:get_joint_id("fps_cam_bone"), 1);
 ```
 
 ***
 ### Create function update_frame
+```lua
+function ot.vehicle_script:update_frame(dt, engine, brake, steering, parking)
 
-Define local variable and use **"speed"** function to get current speed in m/s (multiplied by 3.6 to get km/h) 
+end
+```
+
+### In function update_frame
+
+**Define local variable and and get current speed**, using **"speed"** function, that returns current speed in m/s (multiplied by 3.6 to get km/h) 
 ```lua
 local kmh = math.abs(self:speed() * 3.6);
 ```
 
-When the car has started, calculate force and direction, which will be applied on wheels to move the car.
+**Calculate force and direction** (which will be applied on wheels to move the car, when the car has started)
 
 For calculations, you can use **math** library.
 ```lua
@@ -315,7 +347,7 @@ if self.started == true then
 	engine = force * self.eng_dir;
 end
 ```
-Use **wheel_force** function to apply propelling force on given wheel
+**Apply propelling force on given wheel**, for that use **"wheel_force"** function
 
 **1.parameter** - wheel, you want to affect (takes the wheel ID, in this case, the car has front-wheel drive) 
 
@@ -325,7 +357,7 @@ Use **wheel_force** function to apply propelling force on given wheel
 	self:wheel_force(wheels.FLwheel, engine);
 	self:wheel_force(wheels.FRwheel, engine);
 ```
-Define steering sensitivity and use **steer** function to steer wheels by setting angle
+**Define steering sensitivity and the steering**, using **"steer"** function, which steers wheels by given angle
 
 **1.parameter** - wheel ID
 
@@ -336,11 +368,11 @@ steering = steering * 0.3;
 self:steer(wheels.FLwheel, steering);	-- front left wheel
 self:steer(wheels.FRwheel, steering);	-- front right wheel
 
-As **"wheel ID"**, you can also use **-1** to affect **all wheels**, or **-2** to affect **first 2 defined wheels**.
+**Note:** as **"wheel ID"**, you can also use **-1** to affect **all wheels**, or **-2** to affect **first 2 defined wheels**.
 
 ```
 
-Set the braking value, which will be applied on wheels, based on the type of brake (parking or regular brake)
+**Set the braking value, which will be applied on wheels, based on the type of brake** (parking or regular brake)
 
 Originally "**brake**" has value between 0..1, you have to multiply it by "**BRAKE_FORCE**" to have enough force.
 ```lua
@@ -356,9 +388,9 @@ Originally "**brake**" has value between 0..1, you have to multiply it by "**BRA
 ```
 
 
-Add some resistance, so that the car slowly stops, when not accelerating.
+**Add some resistance**, so that the car slowly stops, when not accelerating.
 
-Use the self.braking_power in **wheel_brake** function, to apply braking force on given wheels
+Use the self.braking_power in **"wheel_brake"** function, to apply braking force on given wheels
 
 **1.parameter** - wheel ID (in this case we want to affect all wheels, therefore -1)
 
@@ -375,7 +407,7 @@ self:wheel_brake(-1, self.braking_power);
 
 **This tutorial focused on rotating/moving bones using geomob.** 
 
-Create additional global variables.
+**Create additional global variables**
 ```lua
 SPEED_GAUGE_MIN = 10.0;
 RAD_PER_KMH = 0.018325957;
@@ -396,7 +428,7 @@ Create additional function for opening/closing door.
 
 For rotating joint/bone, you can use **rotate_joint_orig** or **rotate_joint**. 
 
-* **rotate_joint_orig** - for bone to rotate to given angle (from default orientation)
+**rotate_joint_orig** - for bone to rotate to given angle (from default orientation)
 
 **1.param** - bone/joint ID
 
@@ -404,13 +436,13 @@ For rotating joint/bone, you can use **rotate_joint_orig** or **rotate_joint**.
 
 **3.param** - rotation axis vector (must be normalized) - axis around which the bone rotates (in this case around Z axis) and the direction of rotation (-1...1).
 
-* **rotate_joint** - for bone to rotate by given angle every time it's invoked (given angle is added to joint current orientation (incremental)). 
+**rotate_joint** - for bone to rotate by given angle every time it's invoked (given angle is added to joint current orientation (incremental)). 
 
-This function takes same 3 parameters as **rotate_joint_orig**, but can also take 
+This function takes same 3 parameters as **"rotate_joint_orig"**, but can also take 
 
 **4.parameter** - bool value - true if rotation should go from the bind pose, otherwise accumulate (false by default).
 
-**Note:** action handlers (in our case) use geomob (geom) functionality for current instance, which was initialized in **init_vehicle** function.
+**Note:** action handlers (in our case) use geomob (geom) functionality for current instance, which was initialized in **"init_vehicle"** function.
 
 ```lua
 function door_action(self, v)
@@ -424,9 +456,9 @@ end
 
 ***
 ### In function init_chassis
-Use **get_joint_id** to get joint/bone ID
+**Get joint/bone ID **, for that use **"get_joint_id"** function 
 
-**1.parameter** - bone name
+**parameter** - bone name
 ```lua
 bones.steer_wheel = self:get_joint_id('steering_wheel');	-- Steering wheel
 bones.speed_gauge = self:get_joint_id('dial_speed');		-- Speed gauge 
@@ -434,7 +466,7 @@ bones.accel_pedal = self:get_joint_id('pedal_accelerator');	-- Accelerator pedal
 bones.brake_pedal = self:get_joint_id('pedal_brake');		-- Brake pedal
 bones.driver_door = self:get_joint_id('door_l0');		-- Driver's door
 ```
-Declare additional action handler for opening/closing door.
+**Declare additional action handler for opening/closing door**
 
 ```lua
 -- open/close driver's door (when 'O' is pressed)
@@ -443,18 +475,18 @@ self:register_axis("vehicle/controls/open", {minval = 0, maxval = 1, center = 0,
 
 ***
 ### In function init_vehicle
-Get instance geometry interface, which will be used for current instance (to rotate bone, move bone, etc. )
+**Get instance geometry interface**, which will be used for current instance (to rotate bone, move bone, etc. )
 
-**get_geomob** function is used to get instance geometry interface
+**"get_geomob"** function is used to get instance geometry interface
 
-**1.parameter** - ID of geometry object (default 0)
+**parameter** - ID of geometry object (default 0)
 ```lua
 self.geom = self:get_geomob(0);	
 ```
 ***
 
 ### In function update_frame
-Define additional local variables.
+**Define additional local variables**
 ```lua
 local brake_dir = {x = 1};
 -- Brake pedal rotation angle will depend on the brake value
@@ -462,9 +494,9 @@ local brake_angle = brake * 0.4;
 -- You can also use more than one axis
 local accel_dir= {y = (-engine * 0.02), z = (-engine * 0.02)}
 ```
-Use geomob functions to rotate/move joints.
+**Use geomob functions to rotate/move joints**
 
-Function **move_joint_orig** is used to move joint to given position
+Function **"move_joint_orig"** is used to move joint to given position
 
 **1.parameter** - joint you want to move  
 
@@ -492,7 +524,7 @@ self:animate_wheels();
 
 **To add lights, you have to do following steps**.
 
-Create object containing light related members
+**Create object containing light related members**
 ```lua
 light_entity = {
     brake_mask = 0, 
@@ -505,9 +537,9 @@ light_entity = {
 
 ***
 ### In function reverse_action
-Apply reverse light mask (rev_mask) on reverse lights, when engine direction has value -1 (activate reverse lights)
+**Apply reverse light mask (rev_mask) on reverse lights**, when engine direction has value -1 (activate reverse lights)
 
-**light_mask** function is used to turn lights on/off
+**"light_mask"** function is used to turn lights on/off
 
 **1.parameter** - light mask value - which bits/lights should be affected 
 
@@ -529,7 +561,7 @@ end
 ``` 
 
 ### Create function main_lights_action
-Another way to use light mask, is to give light offset (in this case light_entity.main_light_offset) as 3. parameter, from this offset the bit mask will affect next bits/lights
+Another way to use light mask, is to give light offset (in this case main_light_offset) as 3. parameter, from this offset the bit mask will affect next bits/lights
 
 ```lua
 function main_lights_action(self, v)
@@ -565,14 +597,14 @@ end
 ***
 ### In function init_chassis
 
-Define light parameters and assign them to "**light_props**".
+**Define light parameters** and assign them to "**light_props**".
 
 While defining light parameters, you can use parameters specified [here](https://github.com/Outerra/anteworld/wiki/light_params#light-parameters).
 
 ```lua
 local light_props = {size = 0.05, angle = 120, edge = 0.2, fadeout = 0.05, range = 70 };
 ```
-Use **add_spot_light** function to add lights
+Use **"add_spot_light"** function to add lights
 
 **1.parameter** - model-space offset relative to bone or model pivot
 
@@ -586,7 +618,7 @@ Use **add_spot_light** function to add lights
 self:add_spot_light({x = -0.55, y = 2.2, z = 0.68}, {y = 1}, light_props);  -- left front light
 self:add_spot_light({x = 0.55, y = 2.2, z = 0.68}, {y = 1}, light_props);   -- right front light
 ```
-Add tail lights.
+**Add tail lights**
 
 ```lua
 -- Change the light properties in "lightProp" and use them for another lights
@@ -595,11 +627,11 @@ light_props = { size = 0.07, angle = 160, edge = 0.8, fadeout = 0.05, range = 15
 self:add_spot_light({x = -0.05, y = -0.06, z = 0}, {y = 1}, light_props, "tail_light_l0");  -- left tail light
 self:add_spot_light({x = 0.05, y = -0.06, z = 0}, {y = 1}, light_props, "tail_light_r0");   -- right tail light 		
 ```
-Warning: In this case, the **direction** of this light is **now opposite** to front lights, even though direction is still {y = 1}, because the light is **now relative to tail light bone**, which has opposite direction.
+**Warning:** In this case, the **direction** of this light is **now opposite** to front lights, even though direction is still {y = 1}, because the light is **now relative to tail light bone**, which has opposite direction.
 
 Here's another example regarding light direction: while the brake lights are relative to the model pivot, the direction is specified as **{y = -1}**, indicating the opposite direction, therefore the lights will illuminate in the backward direction.
 
-Add brake lights and store the offset of the first light in **"brake_light_offset"**
+**Add brake lights** and store the offset of the first light in **"brake_light_offset"**
 ```lua
 light_props = { size = 0.04, angle = 120, edge = 0.8, fadeout = 0.05, range = 100, color = { x = 1.0 } };
 local brake_light_offset =  
@@ -619,7 +651,7 @@ For bit shifting, you can use **bit library**
 ```lua
 light_entity.brake_mask = bit.lshift(3, brake_light_offset)
 ```
-Add reverse lights, we want to manipulate both lights, when we hit the reverse button (in this case, the value is written in **decimal** system)
+**Add reverse lights**, we want to manipulate both lights, when we hit the reverse button (in this case, the value is written in **decimal** system)
 
 ```lua
 light_props = { size = 0.04, angle = 120, edge = 0.8, fadeout = 0.05, range = 100 };
@@ -629,9 +661,9 @@ self:add_spot_light({x = 0.5, y = -2.11, z = 0.715}, {y = -1}, light_props);	 --
 -- Decimal system used
 light_entity.rev_mask = bit.lshift(3, rev_light_offset);
 ```
-Add turn signal lights, we want lights on the side of the car to glow, when we hit the corresponding turn signal button (left or right) (in this case, the value is written in **hexadecimal** system )
+**Add turn signal lights**, we want lights on the side of the car to glow, when we hit the corresponding turn signal button (left or right) (in this case, the value is written in **hexadecimal** system )
 
-In this case I used **add_point_light** function, because we don't need this light to shine in specific direction.
+In this case I used **"add_point_light"** function, because we don't need this light to shine in specific direction.
 	
 **add_point_light** also takes position and light properties as parameters, same as **add_spot_light**, but without direction.
 ```lua
@@ -649,14 +681,14 @@ light_entity.turn_right_mask = bit.lshift(0x3, turn_light_offset + 2);
 ```
 **Note:** in "**turn_right_mask**" we added previous left turn lights to the offset (you can also make another offset for right turn lights and use that...).
 
-Add main lights, here you don't have to identify lights for bit mask, because they were added as **4.parameter** in **add_spot_light** function while creating action handler.
+**Add main lights**, here you don't have to identify lights for bit mask, because they were added as **4.parameter** in **"add_spot_light"** function while creating action handler.
 ```lua
 light_props = { size = 0.05, angle = 110, edge = 0.08, fadeout = 0.05, range = 110 };
 light_entity.main_light_offset = 
 self:add_spot_light({x = -0.45, y = 2.2, z = 0.68}, {y = 1}, light_props);  -- left main light
 self:add_spot_light({x = 0.45, y = 2.2, z = 0.68}, {y = 1}, light_props);   -- right main light
 
-Add following action handlers
+**Add following action handlers**
 
 ```lua
 -- Handle this action, when passing lights button is pressed ('L')
@@ -674,7 +706,7 @@ self:register_event("vehicle/lights/emergency", emergency_lights_action);
 ```
 ***
 ### In function init_vehicle
-Initialize additional variables.
+**Initialize additional variables**
 ```lua
 self.time = 0;
 self.left_turn = 0;
@@ -685,13 +717,13 @@ self.emer = 0;
 
 ### In function update_frame
 
-Apply brake light mask (brake_mask) on brake lights, when brake value is bigger than 0.
+**Apply brake light mask (brake_mask) on brake lights**, when brake value is bigger than 0.
 
 **Note:** add this code **before** adding **rolling friction** to brakes.
 ```lua
 self:light_mask(light_entity.brake_mask, brake > 0);
 ```
-Calculate blinking time, which will affect turn signal lights and apply light mask for turn lights, depending of which action was handled (left turn lights, right turn lights or all turn lights (emergency)), they will then turn on and off, depending on the "blink" value (true or false).
+**Calculate blinking time**, which will affect turn signal lights and **apply light mask for turn lights**, depending of which action was handled (left turn lights, right turn lights or all turn lights (emergency)), they will then turn on and off, depending on the "blink" value (true or false).
 
 ```lua
 if self.left_turn or self.right_turn or self.emer then
@@ -718,7 +750,7 @@ end
 # Version 4 - Sounds
 **To add sounds, you have to do following steps**.
 
-Create object containing sound related members
+**Create object containing sound related members**
 ```lua
 sound_entity = {
     snd_starter = -1, 
@@ -731,7 +763,7 @@ sound_entity = {
 ***
 ### In function engine_action
 
-Get camera mode, using function **get_camera_mode** and based on that, set the sound gain value 
+**Get camera mode**, using function **"get_camera_mode"** and based on that, **set the sound gain value** 
  
 **returns** - camera mode (0, when the first person view, inside the vehicle is active)
 
@@ -739,7 +771,7 @@ Get camera mode, using function **get_camera_mode** and based on that, set the s
 local sound_gain = self.current_camera_mode == 0 and 0.5 or 1;
 ```
 
-Use **set_gain** function to set gain value on given emitter
+Use **"set_gain"** function to set gain value on given emitter
 
 **1.parameter** - emitter
 
@@ -749,7 +781,7 @@ Use **set_gain** function to set gain value on given emitter
 self.snd:set_gain(sound_entity.src_eng_start_stop, sound_gain);
 ```
 
-Based on the camera mode, choose reference distance value
+**Set reference distance value**, based on the camera mode
 ```lua
 local ref_distance = self.current_camera_mode == 0 and 0.25 or 1;
 ```
@@ -761,15 +793,15 @@ Use **set_ref_distance** to set reference distance on given emitter (how far sho
 self.snd:set_ref_distance(sound_entity.src_eng_start_stop, ref_distance);
 ```
 
-Add functionality to play/stop engine sounds.
+**Add functionality to play/stop engine sounds**
 
-**play_sound** is used to play sound once, discarding older sounds
+**"play_sound"** is used to play sound once, discarding older sounds
 
 **1.parameter** - emitter (source ID) 
 
 **2.parameter** - sound (sound ID)) 
 
-Function **stop** discards all sounds playing on given emitter.
+Function **"stop"** discards all sounds playing on given emitter.
 
 ```lua
 if self.started == true then 
@@ -786,9 +818,9 @@ end
 
 ***
 ### In function init_chassis
-Load sound samples (located in "Sounds" folder) using **load_sound** function
+**Load sound samples** (located in "Sounds" folder) using **"load_sound"** function
 
-**1.parameter** - string filename (audio file name, possibly with path)
+**parameter** - string filename (audio file name, possibly with path)
 
 **returns**- sound ID
 
@@ -797,7 +829,7 @@ sound_entity.snd_starter = self:load_sound("Sounds/starter.ogg");		-- will have 
 sound_entity.snd_eng_running = self:load_sound("Sounds/eng_running.ogg");	-- will have ID 1
 sound_entity.snd_eng_stop = self:load_sound("Sounds/eng_stop.ogg");	        -- will have ID 2
 ```
-Create sound emitters, using **add_sound_emitter** function
+**Create sound emitters**, using **"add_sound_emitter"** function
 
 **1.parameter** - joint/bone name to attach to 
 
@@ -812,12 +844,12 @@ sound_entity.src_eng_running = self:add_sound_emitter("exhaust_0_end");	    -- w
 ```
 ***
 ### In function init_vehicle
-Use **sound** function to get sound interface.
+**Get sound interface**, using **"sound"** function.
 ```lua
 self.snd = self:sound();
 ```
 
-Set initial sound values
+**Set initial sound values**
 ```lua
 self.snd:set_pitch(sound_entity.src_eng_start_stop, 1);
 self.snd:set_pitch(sound_entity.src_eng_running, 1);
@@ -831,13 +863,19 @@ self.snd:set_ref_distance(sound_entity.src_eng_running, 1);
 
 ### In function update_frame
 
-Get_camera_mode returns current camera mode (0 - FPS camera mode, 1 - TPS camera mode, 2 - TPS follow camera mod )
+**Get camera mode**
 
+Function **"get_camera_mode"** 
+
+**returns** - current camera mode (0 - FPS camera mode, 1 - TPS camera mode, 2 - TPS follow camera mod )
+                                
 ```lua
 self.current_camera_mode = self:get_camera_mode();
 ```
 
-To not set reference distance every frame, check if the camera mode has changed. If the camera mode has changed, change the ref_distance
+**Check if the camera mode has changed**, to not set reference distance every frame. 
+
+**Change the ref_distance**, if the camera mode has changed. 
 ```lua
 if self.previous_cam_mode ~= self.current_camera_mode then   
     local ref_distance;
@@ -857,17 +895,17 @@ end
 
 Inside the **"if self.started == true"** statement add code, to move only when there is no sound playing on given emitter (to not be able to move when car is starting, but after the starter sound ends).
 
-If the car has started and there isn't active loop on given emitter, calculate pitch and gain, afterward play loop
+**Calculate pitch and gain, and play loop** if the car has started and there isn't active loop on given emitter.
 
-Function **max_rpm()** returns rpm of the fastest revolving wheel.
+Function **"max_rpm"** returns rpm of the fastest revolving wheel.
 
-Function **set_pitch** is used, to set pitch value on given emitter
+Function **"set_pitch"** is used, to set pitch value on given emitter
 
 **1.parameter** - emitter 
 
 **2.parameter** - pitch value (this will affect all sounds emitted from this emitter)
 
-Function **play_loop**is used, to play sound in loop, breaking previous sounds
+Function **"play_loop"**is used, to play sound in loop, breaking previous sounds
 
 **1.parameter** - emitter (source ID)
 
@@ -880,13 +918,13 @@ if self.started == true then
         engine = 0;
     else
         local rpm = self:max_rpm();
-        local pitch = kmh/40 + math.abs(rpm/200.0);
-        local pitch_rpm = rpm > 0 and math.floor(pitch) or 0;
-        pitch = pitch + (0.5 * pitch_rpm) - pitch_rpm;
-        self.snd:set_pitch(sound_entity.src_eng_running, (0.5 * pitch) + 1.0);
+        local speed_modulation = kmh/40 + math.abs(rpm/200.0);
+        local pitch_gain_factor= rpm > 0 and math.floor(speed_modulation) or 0;
+        local pitch_gain= speed_modulation + (0.5 * pitch_gain_factor) - pitch_gain_factor;
+        self.snd:set_pitch(sound_entity.src_eng_running, (0.5 * pitch_gain) + 1.0);
 
         -- Set gain
-        self.snd:set_gain(sound_entity.src_eng_running, (0.25 * pitch) + 0.5);    
+        self.snd:set_gain(sound_entity.src_eng_running, (0.25 * pitch_gain) + 0.5);    
 
         if self.snd:is_looping(sound_entity.src_eng_running) == false then
             self.snd:play_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running);
@@ -895,7 +933,7 @@ if self.started == true then
 end  
 ```
 
-Another loop function, that can be used is **enqueue_loop** to enqueue looped sound
+Another loop function, that can be used is **"enqueue_loop"** to enqueue looped sound
 
 **1.parameter** - emitter (source ID)
 

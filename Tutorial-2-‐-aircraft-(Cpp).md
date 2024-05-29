@@ -1,8 +1,12 @@
 Tutorial on how to make basic aircraft using **C++**.
 
+![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/DA40-NG(cpp).png)
+
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_cpp/packages/tutorial_aircraft_plugin](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_cpp/packages/tutorial_aircraft_plugin).
 
 You can also find more information in **previous C++ tutorial** ( [Tutorial ‐ car (Cpp)](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(Cpp)) ).
+
+**Warning:** aircraft interface does not contain **"simulation_step"** function.
 
 # Aircraft configuration files
 
@@ -17,6 +21,8 @@ For more information about using aeromatic, see [JSBSim & Aeromatic](https://git
 
 For a tutorial on mod files, please refer to [mod files tutorial](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files).
 
+**Warning:** mods working with models (in this case, we are working with Diamond DA40-NG model), need to have the files located under **"packages"** folder (example: Outerra World Sandbox\mods\example_models_cpp\packages\tutorial_aircraft_cpp)
+
 # Creating project
 To learn how to create a project and set project properties, visit [creating cpp project tutorial](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio#project-properties).
 
@@ -28,12 +34,12 @@ Include necessary files.
 #include "ot/aircraft_script.h"
 ```
 
-Define a constant for PI, will be used for joint rotation.
+**Define a constant for PI (will be used for joint rotation)**
 ```cpp
 const double PI = 3.14159265358979323846;
 ```
 
-Declare static variables, which will represent different parts and features of our aircraft.
+**Declare static variables**, which will represent different parts and features of our aircraft.
 
 ```cpp
 //struct for bone members
@@ -101,7 +107,7 @@ class tutorial_aircraft_plugin : public ot::aircraft_script
 
 You can find information about **aircraft interface** on Outerra/anteworld wiki in [aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft).
 
-Override virtual functions from the base class **ot::aircraft_script**.  
+Override virtual functions from the base class **"ot::aircraft_script"**.  
 
 These are basic functions needed for creating an aircraft.
 ```cpp
@@ -110,8 +116,9 @@ ot::chassis_params init_chassis(const coid::charstr& params) override;
 // Function to initialize the aircraft (called on startup or reload)
 void initialize(bool reload) override;
 // Function to handle functionality each frame
-void update_frame(float dt, float engine, float brake, float steering, float parking) override;
+void update_frame(float dt) override;
 ``` 
+**Note:** function **"update_frame"** in aircraft_script interface receives only the **"dt"** (delta time) parameter.
 
 Declare additional functions.
 ```cpp
@@ -128,6 +135,8 @@ By default, JSBSim actions are handled internally, allowing gameplay without dir
 ```c
 // Function to handle events, when engine starts/stop
 void engine(int flags, uint code, uint channel, int handler_id);
+// Function to handle event, when brake button is pressed
+void brakes(float val, uint code, uint channel, int handler_id);
 // Function to handle ailerons 
 void ailerons(float val, uint code, uint channel, int handler_id);
 // Function to handle elevator
@@ -146,8 +155,8 @@ Declare variables.
 ```cpp
 // Flag indicating whether the aircraft has started
 bool started;
-// Parameters for lights
-ot::light_params light_params;
+// Braking value
+float braking;
 // Offset for navigation lights
 uint nav_light_offset;
 
@@ -158,13 +167,8 @@ iref<ot::geomob> geom = nullptr;
 // Reference to the sound group
 iref<ot::sndgrp> snd = nullptr;
 ```
-**Notes:** 
+**Note:** **jsbsim**, **geom** and **sounds** are smart pointers, pointing to geomob and sound groups, they are used for managing reference-counted objects.
 
-* **ot::light_params** is a user-defined type created from struct **"light_params"** that encapsulates the properties or parameters associated with light source.
-
-* **jsbsim**, **geom** and **sounds** are smart pointers, pointing to geomob and sound groups, they are used for managing reference-counted objects.
-
-* **Initializing pointers** with **nullptr** means, these pointers initially don't point to anything, avoiding potential issues when using them later.
 
 # In .cpp file
 
@@ -228,7 +232,7 @@ namespace
 
 ### Define additional functions 
 
-**clamp** function will be used to clamp a value within a specific range.
+**"clamp"** function will be used to clamp a value within a specific range.
 ```cpp
 float tutorial_aircraft_plugin::clamp(float val, float minval, float maxval)
 {
@@ -247,7 +251,7 @@ float tutorial_aircraft_plugin::clamp(float val, float minval, float maxval)
 }
 ```
 
-**engine** function will be used, to start/stop the engine.
+**"engine"** function will be used, to start/stop the engine.
 
 ```cpp
 void tutorial_aircraft_plugin::engine(int flags, uint code, uint channel, int handler_id)
@@ -283,13 +287,25 @@ void tutorial_aircraft_plugin::engine(int flags, uint code, uint channel, int ha
 
 **2.parameter** -  value to be assigned to the property (only if the property can be set).
 
-**Debug tip:** when the **magneto** isn't activated, it results in decreased piston engine power, with the rpm not exceeding 1000.
+**Debug tip:** when the **magneto** isn't activated, it results in decreased piston engine power, with the rpm probably not exceeding 1000.
 
 For information on JSBSim, visit the [JSBSim & Aeromatic page](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic).
 
 For a list of usable JSBSim properties, refer to the [JSBSim properties page](https://github.com/Outerra/anteworld/wiki/JSBSim-properties).
 
-**landing_lights** function will handle landing lights events.
+**"brakes"** function will handle braking event.
+
+```js
+void tutorial_aircraft_plugin::brakes(float val, uint code, uint channel, int handler_id)
+{
+	this->braking = val;
+	this->jsbsim->operator()("fcs/center-brake-cmd-norm", val);
+	this->jsbsim->operator()("fcs/left-brake-cmd-norm", val);
+	this->jsbsim->operator()("fcs/right-brake-cmd-norm", val);
+};
+```
+
+**"landing_lights"** function will handle landing lights events.
 ```cpp
 void tutorial_aircraft_plugin::landing_lights(float val, uint code, uint channel, int handler_id)
 {
@@ -298,7 +314,7 @@ void tutorial_aircraft_plugin::landing_lights(float val, uint code, uint channel
 };
 ```
 
-**navigation_lights** function will handle navigation lights events.
+**"navigation_lights"** function will handle navigation lights events.
 ```cpp
 void tutorial_aircraft_plugin::navigation_lights(float val, uint code, uint channel, int handler_id)
 {
@@ -307,7 +323,7 @@ void tutorial_aircraft_plugin::navigation_lights(float val, uint code, uint chan
 }
 ```
 
-**ailerons** function will handle ailerons events.
+**"ailerons"** function will handle ailerons events.
 ```cpp
 void tutorial_aircraft_plugin::ailerons(float val, uint code, uint channel, int handler_id)
 {
@@ -315,7 +331,7 @@ void tutorial_aircraft_plugin::ailerons(float val, uint code, uint channel, int 
 }
 ```
 
-**elevator** function will handle elevator events.
+**"elevator"** function will handle elevator events.
 ```cpp
 void tutorial_aircraft_plugin::elevator(float val, uint code, uint channel, int handler_id)
 {
@@ -381,35 +397,38 @@ You can find model bones in **Scene editor -> Entity properties -> Skeleton**.
 
 ![](https://github.com/Outerra/anteworld/blob/master/Tutorials/C%2B%2B%20tutorials/Images/Entity%20props%20-%20skeleton.png).
 
+**"ot::light_params"** is a user-defined type that encapsulates the properties or parameters associated with light source.
+
 Set up landing lights.
 ```cpp
-light_params = { .size = 0.1f, .angle = 100.f, .edge = 0.25f, .intensity = 5.f, .color = { 1.0f, 1.0f, 1.0f, 0.0f }, .fadeout = 0.05f,  };
-add_spot_light({ 4.5f, 1.08f, 0.98f }, {-0.1f, 1.f, 0.3f}, light_params);
-add_spot_light({ -4.5f, 1.08f, 0.98f }, {0.1f, 1.f, 0.3f}, light_params);
+ot::light_params light_parameters = { .size = 0.1f, .angle = 100.f, .edge = 0.25f, .intensity = 5.f, .color = { 1.0f, 1.0f, 1.0f, 0.0f }, .fadeout = 0.05f,  };
+add_spot_light({ 4.5f, 1.08f, 0.98f }, {-0.1f, 1.f, 0.3f}, light_parameters );
+add_spot_light({ -4.5f, 1.08f, 0.98f }, {0.1f, 1.f, 0.3f}, light_parameters );
 ```
 
 Set up navigation lights.
 ```cpp
-light_params = { .size = 0.035f, .angle = 100.f, .edge = 1.f, .intensity = 20.f, .color = { 1.0f, 1.0f, 1.0f, 0.0f }, .range = 0.0001f, .fadeout = 0.1f, };
-nav_light_offset = add_point_light({ 5.08f, 0.18f, 1.33f }, light_params);
+light_parameters = { .size = 0.035f, .angle = 100.f, .edge = 1.f, .intensity = 20.f, .color = { 1.0f, 1.0f, 1.0f, 0.0f }, .range = 0.0001f, .fadeout = 0.1f, };
+nav_light_offset = add_point_light({ 5.08f, 0.18f, 1.33f }, light_parameters );
 
-light_params.color = { 0.f, 1.f, 0.f, 0.f };
-add_point_light({-5.05f, 0.18f, 1.33f}, light_params);
+light_parameters.color = { 0.f, 1.f, 0.f, 0.f };
+add_point_light({-5.05f, 0.18f, 1.33f}, light_parameters );
 ```
 
-You can find more about **lights** and **light parameters** [here](https://github.com/Outerra/anteworld/wiki/light_params). 
+You can find more about **lights** and **light parameters** [here](https://github.com/Outerra/anteworld/wiki/light_parameters ). 
 
 **Note:** class/struct members need to be defined in the same order, as they are declared. This is the case for **light parameters**, **wheel parameters**, init_chassis **return parameters** etc. 
 
 Register **action handlers**, which are called, when binded input/object changed it's state.
 ```cpp
+//Register event handler
+register_event_handler("air/engines/on", &tutorial_aircraft_plugin::engine);
 //Register axis handlers
+register_axis_handler("air/controls/brake", &tutorial_aircraft_plugin::brakes, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.5f, .vel = 1.f, .positions = 0 });
 register_axis_handler("air/lights/landing_lights", &tutorial_aircraft_plugin::landing_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
 register_axis_handler("air/lights/nav_lights", &tutorial_aircraft_plugin::navigation_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
 register_axis_handler("air/controls/aileron", &tutorial_aircraft_plugin::ailerons, { .minval = -1.f, .maxval = 1.f, .cenvel = 0.5f, .vel = 0.5f, .positions = 0 });
 register_axis_handler("air/controls/elevator", &tutorial_aircraft_plugin::elevator, { .minval = -1.f, .maxval = 1.f, .cenvel = 0.5f, .vel = 0.5f, .positions = 0 });
-//Register event handler
-register_event_handler("air/engines/on", &tutorial_aircraft_plugin::engine);
 ```
 
 You can find more about **action handlers** [here](https://github.com/Outerra/anteworld/wiki/Action-handlers). 
@@ -430,7 +449,7 @@ return {
 ```cpp
 void tutorial_aircraft_plugin::initialize(bool reload)
 {
-//...
+
 }
 ```
 
@@ -452,6 +471,7 @@ set_fps_camera_pos({ 0.f, 1.f, 1.4f });
 
 // Set initial values for the aircraft
 this->started = false;
+this->braking = 0;
 
 //Safety check for jsbsim pointer to avoid crash
 if (!this->jsbsim)
@@ -645,6 +665,22 @@ else
 	this->snd->stop(sources::rumble_interior);
 }
 ```
+Add (temporary) parking brake
+```js
+//Active when in idle state
+if (!this->started && propeller_rpm < 5)
+{
+	this->jsbsim->operator()("fcs/center-brake-cmd-norm", 1);
+	this->jsbsim->operator()("fcs/left-brake-cmd-norm", 1);
+	this->jsbsim->operator()("fcs/right-brake-cmd-norm", 1);
+}
+else if (this->braking < 0.1)
+{
+	this->jsbsim->operator()("fcs/center-brake-cmd-norm", 0);
+	this->jsbsim->operator()("fcs/left-brake-cmd-norm", 0);
+	this->jsbsim->operator()("fcs/right-brake-cmd-norm", 0);
+}
+```
 # Output files 
 
 After creating your code, the next step is to compile the project to generate the necessary output files, including the **.dll** and **.pdb** files.
@@ -652,3 +688,5 @@ After creating your code, the next step is to compile the project to generate th
 Move the **.dll** and **.pdb** files into **plugins** folder, located in your **project file's bin** folder.
 
 **Warning:** for these plugins to work, these files need to have sufix **"_plugin"**.
+
+You can find example output files [here](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_cpp/packages/tutorial_aircraft_plugin/Output%20files)

@@ -1,5 +1,7 @@
 Tutorial on how to make basic aircraft (**Diamond DA40-NG**) using javascript.
 
+![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/DA40-NG%20(js).png)
+
 You can find the files belonging to this tutorial and complete code in Outerra/anteworld "Code" section in "[Tutorials/example_models_js/packages/tutorial_aircraft_js](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_js/packages/tutorial_aircraft_js)" folder.
 
 You can find information about **aircraft interface** on Outerra/anteworld wiki in [aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft).
@@ -12,6 +14,8 @@ If you are unfamiliar with creating flight model configuration files for your ai
 
 For more information about using aeromatic, see [JSBSim & Aeromatic](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic#aeromatic).
 
+**Warning:** aircraft interface does not contain **"simulation_step"** function.
+
 
 **Note**: using **Aeromatic** is not recommended, as it doesn't provide accurate aircraft configurations, but for now, it may serve as a useful starting point for generating aircraft configurations, especially for beginners or those looking to quickly get started with aircraft in **Outerra**.
 
@@ -19,11 +23,13 @@ For more information about using aeromatic, see [JSBSim & Aeromatic](https://git
 
 For a tutorial on mod files, please refer to [mod files](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files) tutorial.
 
+**Warning:** mods working with models (in this case, we are working with Diamond DA40-NG model), need to have the files located under **"packages"** folder (example: Outerra World Sandbox\mods\example_models_js\packages\tutorial_aircraft_js)
+
 ***
 
 ## In .js script
 
-**Define a constant for PI, will be used for joint rotation**
+**Define a constant for PI (will be used for joint rotation)**
 ```js
 const PI = 3.14159265358979323846;
 ```
@@ -77,7 +83,8 @@ let sources = {
     prop_ext : -1,
 };
 ```
-**Create function to clamp values**
+### Create function clamp 
+Function will be used to clamp values
 ```js
 function clamp(val, min, max) 
 {
@@ -87,7 +94,8 @@ function clamp(val, min, max)
 }
 ```
 
-**Create function, that will be used, to start/stop the engine**
+### Create function engine 
+Function will be used, to start/stop the engine
 
 ```js
 function engine()
@@ -116,9 +124,17 @@ For information on JSBSim, visit the [JSBSim & Aeromatic page](https://github.co
 
 For a list of usable JSBSim properties, refer to the [JSBSim properties page](https://github.com/Outerra/anteworld/wiki/JSBSim-properties).
 
-**Debug tip:** when the **magneto** isn't activated, it results in decreased piston engine power, with the rpm not exceeding 1000.
+**Debug tip:** when the **magneto** isn't activated, it results in decreased piston engine power, with the rpm probably not exceeding 1000.
 
-### In function init_chassis
+### Create function init_chassis
+```js
+function init_chassis()
+{
+
+}
+```
+
+### In funciton init_chassis
 
 **Get joints/bones**
 ```js
@@ -141,7 +157,7 @@ bones.throttle_handle = this.get_joint_id('throttle_lever');
 ```	
 **Get meshes**, for that use function **get_mesh_id**
 
-**1.Parameter:** - mesh name.
+**parameter:** - mesh name.
 
 **Note:** you can find model meshes in **"Scene editor"->"Entity properties"->"Visual LODs"**.  
 ```js
@@ -218,13 +234,26 @@ this.register_axis("air/controls/aileron", { minval: -1, maxval: 1, cenvel: 0.5,
 this.register_axis("air/controls/elevator", { minval: -1, maxval: 1, cenvel: 0.5, vel: 0.5, positions: 0 }, function(v){
     this.jsbsim['fcs/elevator-cmd-norm'] = -v;
 });
+
+this.register_axis("air/controls/brake", { minval: 0}, function(v) { 
+    this.braking = v;
+    this.jsbsim['fcs/center-brake-cmd-norm'] = v;
+    this.jsbsim['fcs/left-brake-cmd-norm'] = v;
+    this.jsbsim['fcs/right-brake-cmd-norm'] = v;
+});
 ```
 
 **Note:** by default, JSBSim actions are handled internally, allowing gameplay without direct user intervention. However, sometimes it is needed to customize or fine-tune aircraft behavior, therefore in this case, the engine, ailerons and elevator functionality is handled in script
     
+### Create function initialize
+Function **initialize** is used to define per-instance parameters (same as **init_vehicle** in vehicle interface)
+```js
+function initialize()
+{
+}
+```
 
 ### In function initialize
-Function **initialize** is used to define per-instance parameters (same as **init_vehicle** in vehicle interface)
 
 **Get geomob interface**
 ```js
@@ -246,8 +275,12 @@ this.snd = this.sound();
 this.set_fps_camera_pos({x:0, y:1, z:1.4});
 ```
 
-**Set initial value for JSBSim properties.**
+**Set initial values.**
 ```js
+this.started;
+this.braking;
+
+//JSBSim properties
 //Turn off engine (commands are normalized)
 this.jsbsim['propulsion/starter_cmd'] = 0;
 //Turn off magneto
@@ -280,6 +313,14 @@ this.snd.set_gain(sources.eng_ext, 1);
 this.snd.set_gain(sources.eng_int, 1);
 this.snd.set_gain(sources.prop_ext, 1);
 this.snd.set_gain(sources.prop_int, 1);
+```
+
+Create function update_frame
+**Note:** function **"update_frame"** in aircraft interface receives only the **"dt"** (delta time) parameter.
+```js
+function update_frame(dt)
+{
+}
 ```
 
 ### In function update_frame
@@ -433,3 +474,17 @@ else
 	this.snd.stop(sources.rumble_int);
 }		
 ```
+
+Add "parking brake" (temporary for now) .
+if(!this.started && propeller_rpm < 5)
+{
+    this.jsbsim['fcs/center-brake-cmd-norm'] = 1;
+    this.jsbsim['fcs/left-brake-cmd-norm'] = 1;
+    this.jsbsim['fcs/right-brake-cmd-norm'] = 1;
+}
+else if (this.braking < 0.1)
+{  
+    this.jsbsim['fcs/center-brake-cmd-norm'] = 0;
+    this.jsbsim['fcs/left-brake-cmd-norm'] = 0;
+    this.jsbsim['fcs/right-brake-cmd-norm'] = 0;
+} 

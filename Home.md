@@ -14,6 +14,14 @@ Welcome to the Outerra wiki!
 ***Aircrafts***
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-Aircraft-(javascript))
 
+### Lua
+
+***Vehicles***
+* [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(Lua))
+
+***Aircrafts***
+* [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-aircraft-(Lua))
+
 ### C++
 
 * [Creating cpp project in Visual Studio](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
@@ -76,6 +84,6 @@ Welcome to the Outerra wiki!
 * [Brejlovec - interaction guide](https://github.com/Outerra/anteworld/wiki/Brejlovec-%E2%80%90-interaction-guide)
 
 ## Misc
-* [Javascript log messages](https://github.com/Outerra/anteworld/wiki/Javascript-log-messages)
+* [Message logging](https://github.com/Outerra/anteworld/wiki/Message-logging)
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)

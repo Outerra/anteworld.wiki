@@ -87,3 +87,4 @@ Welcome to the Outerra wiki!
 * [Message logging](https://github.com/Outerra/anteworld/wiki/Message-logging)
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
+* [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)

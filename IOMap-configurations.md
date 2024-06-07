@@ -4,10 +4,10 @@ These configurations are designed to control specific operations within the simu
 
 For instance:
 
-* **vehicle.cfg** - used for vehicles and trains.
-* **train.cfg** - used for trains, to add additional bindings.
-* **air.cfg** - used for aircraft.
-* **ot.cfg** - used for player, character, camera (ufo) and development tools
+* [vehicle.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#vehicle-configuration) - used for vehicles and trains.
+* [train.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#train-configuration) - used for trains, to add additional bindings.
+* [air.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#air-configuration) - used for aircraft.
+* [ot.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#ot-configuration) - used for player, character, camera (ufo) and development tools
 
 For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers#action-handler-parameters).
 
@@ -297,11 +297,6 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 **Description**: Landing lights on/off
 - **Bindings**:
   - **L**
-
-### taxi_lights
-**Description**: Taxi lights on/off
-- **Bindings**:
-  - 
 
 ### strobe_lights
 **Description**: Strobe lights on/off

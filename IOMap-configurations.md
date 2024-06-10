@@ -7,9 +7,9 @@ For instance:
 * [vehicle.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#vehicle-configuration) - used for vehicles and trains.
 * [train.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#train-configuration) - used for trains, to add additional bindings.
 * [air.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#air-configuration) - used for aircraft.
-* [rocket](https://github.com/Outerra/anteworld/wiki/IOMap-configurations/_edit#rocket-configuration) - used for rockets
+* [rocket](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#rocket-configuration) - used for rockets
 * [ot.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#ot-configuration) - used for player, character, camera (ufo) and development tools
-* [base.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations/_edit#base-configuration)
+* [base.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations/#base-configuration)
 
 For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers#action-handler-parameters).
 

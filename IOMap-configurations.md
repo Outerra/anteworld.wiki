@@ -7,7 +7,9 @@ For instance:
 * [vehicle.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#vehicle-configuration) - used for vehicles and trains.
 * [train.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#train-configuration) - used for trains, to add additional bindings.
 * [air.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#air-configuration) - used for aircraft.
+* [rocket](https://github.com/Outerra/anteworld/wiki/IOMap-configurations/_edit#rocket-configuration) - used for rockets
 * [ot.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations#ot-configuration) - used for player, character, camera (ufo) and development tools
+* [base.cfg](https://github.com/Outerra/anteworld/wiki/IOMap-configurations/_edit#base-configuration)
 
 For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers#action-handler-parameters).
 
@@ -468,6 +470,64 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 
 
 
+
+
+
+
+# rocket (configuration)
+
+**Note**: this configuration is used for rockets
+
+## rcs (group)
+
+### attitude_hold
+**Description**: RCS Attitude Hold on/off.
+- **Binding**: **H**
+
+### translate_lateral
+**Description**: RCS Lateral Translation (Y Axis).
+- **Bindings**:
+  - **Shift + A** (Mode: -)
+  - **Shift + D** (Mode: +)
+
+### translate_longitudinal
+**Description**: RCS Longitudinal Translation (X Axis).
+- **Bindings**:
+  - **Shift + W** (Mode: -)
+  - **Shift + S** (Mode: +)
+
+### translate_vertical
+**Description**: RCS Vertical Translation (Z Axis).
+- **Bindings**:
+  - **Shift + F** (Mode: -)
+  - **Shift + R** (Mode: +)
+
+### rotate_pitch
+**Description**: RCS Pitch Rotation (Y Axis).
+- **Bindings**:
+  - **W** (Mode: -)
+  - **S** (Mode: +)
+
+### rotate_roll
+**Description**: RCS Roll Rotation (X Axis).
+- **Bindings**:
+  - **A** (Mode: -)
+  - **D** (Mode: +)
+
+### rotate_yaw
+**Description**: RCS Yaw Rotation (Z Axis).
+- **Bindings**:
+  - **X** (Mode: -)
+  - **Z** (Mode: +)
+
+
+
+
+
+
+
+
+
 # ot (configuration)
 **Note:** ot is used for player, character, camera (ufo) and development tools
 ## player (group)
@@ -828,4 +888,82 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 ## reload_script_on_object
 **Description**: Reload script on object.
 - **Binding**: **Alt + Ctrl + R**
+
+
+
+
+
+
+
+
+
+
+
+
+# base (configuration)
+
+## movement (group)
+
+### look_down
+**Description**: Look down.
+- **Binding**: 
+
+### look_left
+**Description**: Look left.
+- **Binding**: 
+
+### look_right
+**Description**: Look right.
+- **Binding**: 
+### look_up
+**Description**: Look up.
+- **Binding**: 
+
+### move_back
+**Description**: Move backward.
+- **Binding**: **S**
+
+### move_forward
+**Description**: Move forward.
+- **Binding**: **W**
+
+### move_left
+**Description**: Move left.
+- **Binding**: **A**
+
+### move_right
+**Description**: Move right.
+- **Binding**: **D**
+
+## ufo (group)
+
+### move_up
+**Description**: Move the UFO up.
+- **Binding**: **R**
+
+### move_down
+**Description**: Move the UFO down.
+- **Binding**: **F**
+
+### roll_left
+**Description**: Roll the UFO left.
+- **Binding**: **Q**
+
+### roll_right
+**Description**: Roll the UFO right.
+- **Binding**: **E**
+
+### speed_up
+**Description**: Increase the UFO's speed.
+- **Binding**: **PageUp**
+
+### speed_down
+**Description**: Decrease the UFO's speed.
+- **Binding**: **PageDown**
+
+
+
+
+
+
 

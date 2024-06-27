@@ -39,6 +39,7 @@ Welcome to the Outerra wiki!
 
 ## Importer
 * [Importer](https://github.com/Outerra/anteworld/wiki/Importer)
+* [Asset importer](https://github.com/Outerra/anteworld/wiki/Asset-importer)
 
 ## Materials
 * [Materials](https://github.com/Outerra/anteworld/wiki/Materials)
@@ -55,13 +56,13 @@ Welcome to the Outerra wiki!
 * [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers)
 
 ## Vehicles
-* [Vehicle interface](https://github.com/Outerra/anteworld/wiki/Vehicle)
+* [Vehicle_script interface](https://github.com/Outerra/anteworld/wiki/vehicle_script-interface)
 * [Displays](https://github.com/Outerra/anteworld/wiki/Displays)
 * [Connecting vehicles](https://github.com/Outerra/anteworld/wiki/Connecting-vehicles)
 * [Wheel run-time data](https://github.com/Outerra/anteworld/wiki/wheel_data)
 
 ## Aircrafts
-* [Aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft)
+* [Aircraft_script interface](https://github.com/Outerra/anteworld/wiki/Aircraft_script)
 * [JSBSim & Aeromatic](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic)
 * [JSBSim properties](https://github.com/Outerra/anteworld/wiki/JSBSim-properties)
 
@@ -88,3 +89,4 @@ Welcome to the Outerra wiki!
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
 * [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)
+* [Intergen](https://github.com/Outerra/anteworld/wiki/Intergen)

@@ -30,7 +30,7 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 | **controls** | **speed_limit_inc** | **Ctrl + NumAdd** (Mode: toggle)     | Increases the speed limit.          |
 | **controls** | **speed_limit_dec** | **Ctrl + NumSub** (Mode: toggle)     | Decreases the speed limit.          |
 | **engine**   | **on**              | **E**                                | Turns the engine on/off.            |
-| **engine**   | **shift**           | **X** (Mode: inc)<br>**Z** (Mode: dec) | Shifts gears.                       |
+| **engine**   | **shift**           | **X** (Mode: +)<br>**Z** (Mode: -) | Shifts gears.                       |
 | **engine**   | **reverse**         | **R**                                | Toggles between forward and reverse.|
 | **engine**   | **differential**    | **Shift + R**                        | Locks the differential.             |
 | **lights**   | **main**            | **Ctrl + L**                         | Toggle main beam lamps.             |
@@ -192,7 +192,7 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 | **instruments**   | **ah_ref**                | None                     | Artificial horizon reference up/down a bit|
 | **instruments**   | **dh_ref**                | None                     | Decision-height reference up/down a bit|
 | **weapons**       | **master_arm**            | **J**                    | Master Arm on/off                      |
-| **weapons**       | **weapon_select**         | **SqBracketRight** (Mode: inc)<br> **SqBracketLeft** (Mode: dec) | Weapon select up/down |
+| **weapons**       | **weapon_select**         | **SqBracketRight** (Mode: +)<br> **SqBracketLeft** (Mode: -) | Weapon select up/down |
 | **weapons**       | **weapon_target**         | None                     | Target select up/down                  |
 | **weapons**       | **fire_guns**             | None                     | Fire guns                              |
 | **weapons**       | **fire_air_to_air**       | None                     | Fire air-air selection                 |
@@ -266,8 +266,8 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 | **radios**    | **select_audio_com**    | None                           | Select audio: COM#.                       |
 | **radios**    | **select_audio_adf**    | None                           | Select audio: ADF#.                       |
 | **sensor**    | **sensor_view**         | **M**                          | Switch to sensor view mode                |
-| **sensor**    | **mode_select**         | **NumMul** (Mode: inc) <br> **NumDiv** (Mode: dec) | Sensor mode select (DTV, LLTV, FLIR) |
-| **sensor**    | **fov_select**          | **Shift + NumAdd** (Mode: inc) <br> **Shift + NumSub** (Mode: dec) | Sensor FOV gate zoom in/out |
+| **sensor**    | **mode_select**         | **NumMul** (Mode: +) <br> **NumDiv** (Mode: -) | Sensor mode select (DTV, LLTV, FLIR) |
+| **sensor**    | **fov_select**          | **Shift + NumAdd** (Mode: +) <br> **Shift + NumSub** (Mode: -) | Sensor FOV gate zoom in/out |
 | **sensor**    | **fov_zoom**            | **NumSub** (Mode: -) <br> **NumAdd** (Mode: +) | Camera dynamic zoom in/out |
 | **sensor**    | **slew_azimuth**        | **Left** (Mode: -) <br> **Right** (Mode: +) | Slew azimuth command          |
 | **sensor**    | **slew_elevation**      | **Up** (Mode: +) <br> **Down** (Mode: -)   | Slew elevation command         |

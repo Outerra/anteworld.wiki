@@ -67,23 +67,23 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 # air (configuration)
 **Note:** air configuration is used for aircraft.
 
-| Group          | Name                  | Bindings                             | Description                          |
-|----------------|-----------------------|--------------------------------------|--------------------------------------|
-| **controls**   | **elevator**          | **W** (Mode: -)<br>**S** (Mode: +)   | Elevator up/center/down              |
-| **controls**   | **aileron**           | **A** (Mode: -)<br>**D** (Mode: +)   | Aileron up/center/down               |
-| **controls**   | **rudder**            | **Z** (Mode: -)<br>**X** (Mode: +)   | Rudder left/center/right             |
-| **controls**   | **elevator_trim**     | **Shift + W** (Mode: -)<br>**Shift + S** (Mode: +)  | Pitch trim up/down                   |
-| **controls**   | **aileron_trim**      | **Shift + A** (Mode: -)<br>**Shift + D** (Mode: +)  | Aileron trim left/center/right       |
-| **controls**   | **rudder_trim**       | **Shift + Z** (Mode: -)<br>**Shift + X** (Mode: +) | Rudder trim left/center/right        |
-| **controls**   | **flaps**             | **Insert** (Mode: -)<br>**Delete** (Mode: +) | Flaps up/down                        |
+| Group          | Name                  | Bindings                             | Description                          | JSBSim property | Range |
+|----------------|-----------------------|--------------------------------------|--------------------------------------|-----------------|-------|
+| **controls**   | **elevator**          | **W** (Mode: -)<br>**S** (Mode: +)   | Elevator up/center/down              | fcs/elevator/cmd/norm | -1 to 1 |
+| **controls**   | **aileron**           | **A** (Mode: -)<br>**D** (Mode: +)   | Aileron up/center/down               | fcs/aileron/cmd/norm | -1 to 1 |
+| **controls**   | **rudder**            | **Z** (Mode: -)<br>**X** (Mode: +)   | Rudder left/center/right             | fcs/rudder/cmd/norm | -1 to 1 | 
+| **controls**   | **elevator_trim**     | **Shift + W** (Mode: -)<br>**Shift + S** (Mode: +)  | Pitch trim up/down     | fcs/pitch-trim-cmd-norm | -1 to 1 |
+| **controls**   | **aileron_trim**      | **Shift + A** (Mode: -)<br>**Shift + D** (Mode: +)  | Aileron trim left/center/right | fcs/roll-trim-cmd-norm | -1 to 1 | 
+| **controls**   | **rudder_trim**       | **Shift + Z** (Mode: -)<br>**Shift + X** (Mode: +) | Rudder trim left/center/right | fcs/yaw-trim-cmd-norm | -1 to 1 | 
+| **controls**   | **flaps**             | **Insert** (Mode: -)<br>**Delete** (Mode: +) | Flaps up/down                 | fcs/flap-cmd-norm | 0 to 1 | 
 | **controls**   | **cowl_flaps**        | None                                 | Cowl flaps open/closed               |
-| **controls**   | **gear**              | **Period**                           | Landing gear down/up                 |
+| **controls**   | **gear**              | **Period**                           | Landing gear down/up                 | gear/gear-cmd-norm | 0 to 1 | 
 | **controls**   | **pump_flaps_and_gear** | None                               | Pump flaps/gear up/down              |
-| **controls**   | **nosewheel_steer_toggle** | **Ctrl + Z**                    | Nosewheel steer toggle               |
-| **controls**   | **speed_brakes**      | **Shift + B**                       | Speedbrakes extend/retract           |
+| **controls**   | **nosewheel_steer_toggle** | **Ctrl + Z**                    | Nosewheel steer toggle               | gear/unit[0]/wheel_lock | 0 or 1 |
+| **controls**   | **speed_brakes**      | **Shift + B**                       | Speedbrakes extend/retract           | fcs/speedbrake-cmd-norm | 0 to 1 |
 | **controls**   | **brake**             | **B**                               | Activate brakes                      |
-| **controls**   | **left_brake**        | None                                | Hold brake left                      |
-| **controls**   | **right_brake**       | None                                | Hold brake right                     |
+| **controls**   | **left_brake**        | None                                | Hold brake left                      | fcs/left-brake-cmd-norm | 0 to 1 | 
+| **controls**   | **right_brake**       | None                                | Hold brake right                     | fcs/right-brake-cmd-norm | 0 to 1 | 
 | **controls**   | **canopy**            | **O**                               | Canopy open/close                    |
 | **controls**   | **crew_door**         | **SqBracketLeft**                   | Crew door open/close                 |
 | **controls**   | **cargo_door**        | **SqBracketRight**                  | Cargo door open/close                |
@@ -91,10 +91,10 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 | **controls**   | **eject**             | **Ctrl + B**                        | Eject                                |
 | **controls**   | **glider_tow_release**| None                                 | Release tow-plane cable (for gliders)|
 | **controls**   | **winch_release**     | None                                | Release winch (for gliders)          |
-| **engines**    | **throttle**          | **PageDown** (Mode: -)<br>**PageUp** (Mode: +)| Throttle up/down for engine # (0 - global) |
+| **engines**    | **throttle**          | **PageDown** (Mode: -)<br>**PageUp** (Mode: +)| Throttle up/down for engine # (0 - global) | fcs/throttle-cmd-norm[n] | 0 to 1 | 
 | **engines**    | **governor_toggle**   | None                                | Throttle-governor toggle             |
-| **engines**    | **on**                | **E**                               | Engine on/off                        |
-| **engines**    | **engage_starters**   | None                                | Engage starters                      |
+| **engines**    | **on**                | **E**                               | Engine on/off                        | propulsion/engine[n]/fuel_isolation-cock | 0 or 1 | 
+| **engines**    | **engage_starters**   | None                                | Engage starters                      | propulsion/engine[n]/starter-norm | 0 or 1 | 
 | **engines**    | **igniter_arm**       | None                                | Igniter # arm on/off                 |
 | **engines**    | **igniter_cont**      | None                                | Igniter # continuous ignition on/off |
 | **engines**    | **carb_heat**         | None                                | Carb heat on/off                     |
@@ -102,10 +102,10 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 | **engines**    | **TOGA_power**        | None                                | Engage TOGA power                    |
 | **engines**    | **thrust_reverse**    | None                                | Toggle thrust reversers              |
 | **engines**    | **fire_ext**          | None                                | Fire extinguisher on/off             |
-| **engines**    | **prop**              | None                                | Prop up/down a bit for engine #      |
-| **engines**    | **mixture**           | **Home** (Mode: +)<br>**End** (Mode: -) | Mixture up/down                      |
-| **magnetos**   | **magnetos_select**   | None                                | Magnetos left/both/right for engine #|
-| **magnetos**   | **magnetos**          | None                                | Magnetos on/off for engine #         |
+| **engines**    | **prop**              | None                                | Prop up/down a bit for engine #      | propulsion/engine[n]/rmp_governor-cmd | 0 or inf | 
+| **engines**    | **mixture**           | **Home** (Mode: +)<br>**End** (Mode: -) | Mixture up/down                 | fcs/mixture-cmd-norm[n] | 0 to 1 | 
+| **magnetos**   | **magnetos_select**   | None                                | Magnetos left/both/right for engine # | propulsion/magneto_cmd | 0 to 3 | 
+| **magnetos**   | **magnetos**          | None                                | Magnetos on/off for engine #         | propulsion/active_engine | -1 to 3 | 
 | **electrical** | **generator**         | None                                | Generator # on/off                   |
 | **electrical** | **dc_volt_ext**       | None                                | DC Voltmeter external power          |
 | **electrical** | **dc_volt_ctr**       | None                                | DC Voltmeter center                  |
@@ -136,8 +136,8 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 | **fuel**       | **crossfeed**         | None                              | Cross-feed fuel from left/off/center tank |
 | **fuel**       | **firewall_valve_left** | None                            | Firewall fuel valve left open/close  |
 | **fuel**       | **firewall_valve_right**| None                            | Firewall fuel valve right open/close |
-| **fuel**       | **pump**              | None                              | Fuel pump for engine # on/off        |
-| **fuel**       | **shut_down**         | None                              | Pull fuel for shut-down # (0 - all)  |
+| **fuel**       | **pump**              | None                              | Fuel pump for engine # on/off        | propulsion/engine[n]/boost-pump | 0 or 1 |
+| **fuel**       | **shut_down**         | None                              | Pull fuel for shut-down # (0 - all)  | propulsion/engine[n]/fuel-isolation-cock | 0 or 1 | 
 | **lights**     | **landing_lights**    | **L**                              | Landing lights on/off                |
 | **lights**     | **taxi_lights**       | None                              | Taxi lights on/off                   |
 | **lights**     | **strobe_lights**     | **Ctrl + L**                     | Strobe lights on/off                 |
@@ -204,12 +204,12 @@ For usage in script, see [Action handlers](https://github.com/Outerra/anteworld/
 | **autopilot**     | **hsi_select_gps**        | None                     | HSI shows GPS                          |
 | **autopilot**     | **control_wheel_steer**   | None                     | Control-wheel steer                    |
 | **autopilot**     | **auto_throttle**         | None                     | Autopilot auto-throttle on/off         |
-| **autopilot**     | **wing_leveler**          | **Ctrl + W**             | Autopilot wing-level                   |
-| **autopilot**     | **heading_hold**          | **Ctrl + D**             | Autopilot heading-hold                 |
+| **autopilot**     | **wing_leveler**          | **Ctrl + W**             | Autopilot wing-level                   | OWS/MkII-pilot/lateral_damping_execute | 0 or 1 | 
+| **autopilot**     | **heading_hold**          | **Ctrl + D**             | Autopilot heading-hold                 | OWS/MkII-pilot/heading_execute | 0 or 1 | 
 | **autopilot**     | **pitch_sync**            | None                     | Autopilot pitch-sync                   |
 | **autopilot**     | **level_change**          | None                     | Autopilot level change                 |
 | **autopilot**     | **vertical_speed**        | None                     | Autopilot vertical speed               |
-| **autopilot**     | **altitude_hold**         | **Ctrl + A**             | Autopilot altitude select or hold      |
+| **autopilot**     | **altitude_hold**         | **Ctrl + A**             | Autopilot altitude select or hold      | OWS/MkII-pilot/altitude_hold_execute | 0 or 1 |
 | **autopilot**     | **altitude_arm**          | None                     | Autopilot altitude-hold ARM            |
 | **autopilot**     | **SAS**                   | **Ctrl + S**             | Stability Augmentation System          |
 | **autopilot**     | **NAV**                   | None                     | Autopilot VOR/LOC arm                  |

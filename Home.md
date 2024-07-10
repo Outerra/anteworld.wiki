@@ -33,7 +33,7 @@ Welcome to the Outerra wiki!
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-aircraft-(Cpp))
 
 ## Mod files
-[Mod files](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files)
+* [Mod files](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files)
 
 # Documentation
 
@@ -81,6 +81,7 @@ Welcome to the Outerra wiki!
 ## Interactive
 * [Vehicle Interactive elements setup (Vehicle IK)](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Interactive-elements)
 * [Interactive elements - how to use them in script](https://github.com/Outerra/anteworld/wiki/Interactive-elements-%E2%80%90-how-to-use-them)
+* [Knobs - positions table](https://github.com/Outerra/anteworld/wiki/Input-system)
 * [Vehicle IK - steering wheel](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
 * [Brejlovec - interaction guide](https://github.com/Outerra/anteworld/wiki/Brejlovec-%E2%80%90-interaction-guide)
 
@@ -90,3 +91,5 @@ Welcome to the Outerra wiki!
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
 * [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)
 * [Intergen](https://github.com/Outerra/anteworld/wiki/Intergen)
+* [Entity properties](https://github.com/Outerra/anteworld/wiki/Entity-properties)
+

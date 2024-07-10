@@ -56,3 +56,6 @@ for more info see [Interactive elements](https://github.com/Outerra/anteworld/wi
 ![image](https://github.com/Outerra/anteworld/assets/119661778/3b5d472b-253b-41af-ae6a-6dadb72d6ef6)
 
 
+**Collision Meshes**
+
+**Note:** when you hide the collision mesh it also disables the collision of given mesh.

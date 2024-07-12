@@ -4,7 +4,7 @@ If you want to open this tab, go to **F9 -> Plugins -> Entity properties** (mode
 
 **Entity properties** panel allows you to view the properties of an entity within the game, where: 
 - **Entity ID** - the unique identifier for the entity.
-- **Visible** - checkbox to toggle the entity's visibility.
+- **Visible** - checkbox to toggle the entity's visibility (when you set the entity to be invisible, it will also deactivate the collisions)
 - **URL** - the path to the entity's objdef file.
 - **Category** - defines the type or category of the entity.
 - **States** - Permanent - saved to cache
@@ -28,6 +28,8 @@ If you want to open this tab, go to **F9 -> Plugins -> Entity properties** (mode
 **Visual LODs** has options, to control the visibility and shadows of the meshes. Each mesh can be toggled to be visible or invisible, and similarly, shadows can be turned on or off.
 
 Meshes are grouped according to their **LOD** (Level of Detail) quality.
+
+**Note:** turning off the visibility does not deactivate the collisions.
 
 ![image](https://github.com/Outerra/anteworld/assets/119661778/020dbb22-b3c9-4505-a2e3-850c2c80aa69)
 
@@ -54,8 +56,3 @@ In this example, the bone **[1]brake_light_0(1)** includes the sub-bone **[39]br
 for more info see [Interactive elements](https://github.com/Outerra/anteworld/wiki/Interactive-elements-%E2%80%90-how-to-use-them) and [Vehicle-IK](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Interactive-elements)
 
 ![image](https://github.com/Outerra/anteworld/assets/119661778/3b5d472b-253b-41af-ae6a-6dadb72d6ef6)
-
-
-**Collision Meshes**
-
-**Note:** when you hide the collision mesh it also disables the collision of given mesh.

@@ -31,3 +31,5 @@ For a more customized import, go to **"Import Custom"** where you can specify th
 ![image](https://github.com/Outerra/anteworld/assets/119661778/01f73492-8247-4b25-a5a9-9d8c421b66ae)
 
 The files will be imported into the packages folder.
+
+**Note:** after the model has been imported, Outerra needs to be restarted.

@@ -246,5 +246,5 @@ function update_frame(dt, engine, brake, steering)
 }
 }}}
 
-See [[Vehicle Parameters]] for getting further information about vehicle parameters.
+See [[Vehicle chassis parameters]] for getting further information about vehicle parameters.
 

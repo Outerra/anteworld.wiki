@@ -2,7 +2,7 @@
 
 | ***type*** | ***property*** | ***description*** |***default*** |
 | --- | --- | --- | --- |
-| float | **radius** (JS) <br/> **radius1** (C++) | outer tire radius [m] | 1 |
+| float | **radius** (JS/Lua) <br/> **radius1** (C++) | outer tire radius [m] | 1 |
 | float | **width** | tire width [m] | 0.2 |
 | float | **suspension_max** | max.movement up from default position [m] | 0.01 |
 | float | **suspension_min** | max.movement down from default position [m] | -0.01 |
@@ -14,4 +14,4 @@
 | bool| **differential** | true if the wheel is paired with another through a differential | true |
 ----
 
-See also [[wheel_data]] and [[vehicle]].
+See also [[wheel_data]] and [[vehicle_script interface]].

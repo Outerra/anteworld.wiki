@@ -1,7 +1,7 @@
 Outerra now has material shaders that allow the models to be recoloured dynamically in runtime. At the moment those shaders are:
-•	recolor3 (most lightweight, supports 3 colour channels)
-•	recolor7 (supports up to 7 colours, preserves shadows)
-•	recolor6 (supports up to 6 colours, preserves highlights as well as shadows).
+* recolor3 (most lightweight, supports 3 colour channels),
+* recolor7 (supports up to 7 colours, preserves shadows),
+* recolor6 (supports up to 6 colours, preserves highlights as well as shadows).
 
 # Texture setup
 To use recolouring, the textures need to be authored in a special way. 
@@ -10,7 +10,7 @@ Firstly, a mask needs to be created to define (all) parts of the texture that wo
 Secondly, individual recolourable parts need to be defined on albedo map. Basically, each part that you want to have its own changeable colour, needs to be defined on albedo map using one of the following solid colours, a concept similar to an ID map:
 
 * red - 255, 0, 0 
-* green - 0, 255, 0 
+* green - 0, 255, 0
 * blue - 0, 0, 255 
 * cyan - 0, 255, 255 
 * magenta - 255, 0, 255 

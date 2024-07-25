@@ -9,13 +9,13 @@ Firstly, a mask needs to be created to define (all) parts of the texture that wo
 
 Secondly, individual recolourable parts need to be defined on albedo map. Basically, each part that you want to have its own changeable colour, needs to be defined on albedo map using one of the following solid colours, a concept similar to an ID map:
 
-•	red - 255, 0, 0 
-•	green - 0, 255, 0 
-•	blue - 0, 0, 255 
-•	cyan - 0, 255, 255 
-•	magenta - 255, 0, 255 
-•	yellow - 255, 255, 0
-•	white – 0, 0, 0
+* red - 255, 0, 0 
+* green - 0, 255, 0 
+* blue - 0, 0, 255 
+* cyan - 0, 255, 255 
+* magenta - 255, 0, 255 
+* yellow - 255, 255, 0
+* white – 0, 0, 0
 
 Number of available colour channels depends on the shader used. 
 
@@ -25,10 +25,10 @@ Recolor7 shader would to some degree preserve darker colour gradients if present
 In the visual material editor, select appropriate variant of recolor shader and plug in the textures, including _CDR mask.
 After that, go into Recoloring tab. This will allow you to create a colour table to assign various material properties for each channel of the colour mask. As well as albedo colour, roughness and reflectivity could be modulated as well. 4 modes are available:
 
-•	Dielectric with modulated roughness
-•	Dielectric with forced roughness
-•	Metallic with modulated roughness
-•	Metallic with forced roughness
+* Dielectric with modulated roughness
+* Dielectric with forced roughness
+* Metallic with modulated roughness
+* Metallic with forced roughness
 
 Use dielectric for most materials, and metallic for non-coated metal. If you have an existing roughness map that you wish to preserve, use option with modulated roughness and set Rg slider to 0.
 

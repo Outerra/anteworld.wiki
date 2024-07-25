@@ -5,7 +5,7 @@ Outerra now has material shaders that allow the models to be recoloured dynamica
 
 # Texture setup
 To use recolouring, the textures need to be authored in a special way. 
-Firstly, a mask needs to be created to define (all) parts of the texture that would be recoloured. This mask should be put into the red channel of a _CDR map. Black parts of that mask would be unaffected, white parts would be treated by shader as recolourable.
+Firstly, a mask needs to be created to define (all) parts of the texture that would be recoloured. This mask should be put into the red channel of a _CDR map. Black parts of that mask would be unaffected, white parts would be treated by shader as recolourable. If no CDR mask is present, the whole model would be considered as recolourable.
 
 Secondly, individual recolourable parts need to be defined on albedo map. Basically, each part that you want to have its own changeable colour, needs to be defined on albedo map using one of the following solid colours, a concept similar to an ID map:
 

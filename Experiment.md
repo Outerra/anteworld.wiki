@@ -2,7 +2,12 @@
 const ot::objdef_params& get_objdef_params() const 
 ```
 
-  <table> 
+  <table>
+   <tr>
+<td colspan="3">
+ <pre lang="cpp"><code>const ot::objdef_params& get_objdef_params() const</code></pre>
+ </td>
+</tr>
     <tr> 
        <th width="500"> Parameter Description </th> 
        <th width="500"> Returns </th> 

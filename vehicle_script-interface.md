@@ -1,6 +1,6 @@
 # vehicle_script
 
-vehicle_script interface is used to define physics parameters and behavior for ground vehicles.
+This interface is used to define physics parameters and behavior for ground vehicles.
 
 When the vehicle is created for the first time, the engine invokes the **init_chassis** event in the script. This is expected to define the vehicle construction, adding wheels and returning vehicle parameters. The **init_vehicle** event is invoked for each new instance of the vehicle (including the first one), and it can be used to define per-instance parameters. Fps camera position should be defined here.
 
@@ -311,7 +311,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void fire(const float3& pos, const float3& dir, float speed, float caliber, const float3& color, uint joint = pkg::InvalidBoneId) const</code></pre>
@@ -326,12 +329,14 @@ The vehicle interface defines the following methods and events:
     <td><strong> pos </strong> - Position<br><strong> dir </strong> - Direction<br><strong> speed </strong> - Speed<br><strong> caliber </strong> - Caliber<br><strong> color </strong> - Color<br><strong> joint </strong> - Joint ID</td>
     <td></td> 
     <td> Fire a colored plasma projectile </td>
-  </tr>
   <tr>
     <td colspan="3">
     </td>
   </tr>
+</table>
 
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void explode_ground(const ot::ground_explosion& ge) const</code></pre>
@@ -351,7 +356,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>float elevation_test(const float3& pos, float maxdist, float negdist = -FLT_MIN, uint joint = pkg::InvalidBoneId) const</code></pre>
@@ -371,8 +379,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>float elevation_test_ext(const float3& pos, float maxdist, float negdist = -FLT_MIN, uint joint = pkg::InvalidBoneId, ot::elevation_test_result& info)</code></pre>
@@ -398,12 +408,13 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>float ray_test(const float3& pos, const float3& dir, float maxdist, float negdist = -FLT_MIN,
-      ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true}, uint joint = pkg::InvalidBoneId)</code></pre>
+      <pre lang="cpp"><code>float ray_test(const float3& pos, const float3& dir, float maxdist, float negdist = -FLT_MIN, ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true}, uint joint = pkg::InvalidBoneId)</code></pre>
     </td>
   </tr>
   <tr>
@@ -428,12 +439,13 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> object_test(const float3& pos, const float3& dir, float maxdist, ot::hitpoint* hp = 0,
-      ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}, uint joint)</code></pre>
+      <pre lang="cpp"><code>iref<ot::object> object_test(const float3& pos, const float3& dir, float maxdist, ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}, uint joint)</code></pre>
     </td>
   </tr>
   <tr>
@@ -457,8 +469,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void attach_object(const iref<ot::object>& obj, uint joint_id, const float3& pos, const quat& rot, uint custom_id)</code></pre>
@@ -532,8 +546,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void set_fps_camera_pos(const float3& pos, uint joint_id = UMAX32, ot::EJointRotationMode joint_rotation = ot::JointRotModeEnable)</code></pre>
@@ -557,8 +573,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void set_fps_camera_rot(const quat& rot, ot::ERotationMode mouse_rotation)</code></pre>
@@ -902,12 +920,13 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>int register_handler_default(const coid::token& name, ot::fn_event_action&& handler, 
-      const ot::ramp_params& def_ramp, int handler_id, const float* def_val, uint group)</code></pre>
+      <pre lang="cpp"><code>int register_handler_default(const coid::token& name, ot::fn_event_action&& handler, const ot::ramp_params& def_ramp, int handler_id, const float* def_val, uint group)</code></pre>
     </td>
   </tr>
   <tr>
@@ -931,8 +950,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>int register_event(const coid::token& name, ot::fn_event_action&& handler, bool release_event, int handler_id, uint group)</code></pre>
@@ -958,8 +979,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>int register_axis(const coid::token& name, ot::fn_axis_action&& handler, const ot::ramp_params& ramp, int handler_id, uint group)</code></pre>
@@ -985,9 +1008,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
-
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void pause_emitter(uint emitter, bool pause)</code></pre>
@@ -1240,8 +1264,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>int add_track(const coid::token& linkurl, uint nlinks, float x_pos, const coid::dynarray<uint>& wheels, const coid::token& joint = coid::token())</code></pre>
@@ -1267,8 +1293,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void steer(int wheel, float angle)</code></pre>
@@ -2152,9 +2180,8 @@ The vehicle interface defines the following methods and events:
 </table> 
 
 
+See also [[geomob interface]], [[Vehicle chassis parameters]] for further information.
 
-
-See also the [[geomob interface]] interface, for things to do with the underlying geometry object
-
-See [[Vehicle chassis parameters]] for getting further information about vehicle parameters
-
+You can see the usage of this interface in following tutorials, based on your programming language preference
+* [[Tutorial 1 ‐ car (Cpp)]]
+ * [[Tutorial 1 ‐ car (Cpp)]]

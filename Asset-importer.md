@@ -20,6 +20,8 @@ In first layer of the asset hierarchy, you can set **"Package name"**, which wil
 
 In third layer you can set names of imported files.
 
+**Note:** **"Object name"** is assigned to **"obj"** in **.objdef** file.
+
 ![image](https://github.com/Outerra/anteworld/assets/119661778/8f04771d-ee97-4d1b-a596-7b5ff0cc2a43)
 
 To begin importing, navigate to **"Import"** and choose the appropriate import option based on what you wish to import.

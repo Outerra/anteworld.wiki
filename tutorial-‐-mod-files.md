@@ -1,26 +1,34 @@
 # .objdef file
 
-To "**obj**" assign model name (not the name of .obj file).
+To "**obj**" assign "Object name" ( not the .pkg file name, see [[Asset importer]]).
 
 To "**matlib**" assign your **.mtl file**, which defines materials and textures.
 
 To "**physics**" assign predefined physical properties (if you don't do this, you won't be able to even enter the vehicle).
 
-* for **vehicles** - assign **"vehicle"**
+* for **vehicles** and **trains** - assign **"vehicle"** ( [[vehicle_script]] events and methods will be available to use in script with this setting )
 
 ```js
 "physics" : "vehicle", 
 ```
 
-* for **aircraft** - assign **"jsbsim/xml_file_name**, where "**xml_file_name**" is the file name of your flight model configuration file, located in the flight model configuration folder (FDM).
+* for **aircraft** - assign **"jsbsim/xml_file_name**, where "**xml_file_name**" is the file name of your flight model configuration file, located in the flight model configuration folder (FDM). ( [[aircraft_script]] events and methods will be available to use in script with this setting )
 
 ```js
 "physics" : "jsbsim/DA40-NG",
 ```
 
+* for static game objects - assign **gameob** ( [[gameob_script]] events and methods will be available to use in script with this setting )
+
+```js
+"physics" : "gameob",
+```
+
 To "**script**" assign the script or C++ class, you want to use for your model. 
 
 * for **JavaScript** - assign the **.js** file (e.g. **"car1.js"**)
+
+* for **Lua** - assign the **.lua** file (e.g. **"car1.lua"**)
 
 * for **C++** - assign the name of C++ class, that implements interface, with **"@"** as prefix (e.g. **"@tutorial_car"**)
 

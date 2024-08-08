@@ -5,12 +5,18 @@ You can find the files belonging to this tutorial and complete code in **Outerra
 
 # Version 0 - Info
 
-You should use at least **"init_chassis"**, **"init_vehicle"** and **"update_frame"** functions.
+You should use at least **"init_chassis"**, **"init_vehicle"** and **"update_frame"** events.
+
+## vehicle_script
+**vehicle_script** API provides pre-defined events (e.g. **init_chassis**, **init_vehicle**, **update_frame**, etc.) and methods (**wheel_force**, **wheel_brake**, etc.), which can be used in vehicle script. 
+
+You can find these events and methods in [[vehicle_script]].
+
+To be able to use **vehicle_script** events and methods in script, the belonging **.objdef** file needs to have **"physics"** set to **"vehicle"** (see [[tutorial ‐ mod files]]).
 
 ## init_chassis
 
-
-Function **"init_chassis"** is invoked when the model is first time loaded 
+Event **"init_chassis"** is invoked when the model is first time loaded 
 
 * Can take extra parameters (**string "param"**) from **.objdef** file.
 
@@ -18,7 +24,7 @@ Function **"init_chassis"** is invoked when the model is first time loaded
 
 It is used to define the vehicle construction, binding bones, adding wheels, lights, sounds, sound emitters, action handlers, etc. 
 
-Those can be defined only in **"init_chassis"**.
+Those can be defined only in **init_chassis**.
 
 
 **Example:**
@@ -38,7 +44,7 @@ function init_chassis(param)
 	this.register_event("vehicle/engine/reverse", reverse_action);
 	return {
 		mass: 1120.0,
-		com: {x: 0.0, y: -0.2, z: 0.3},
+		com: {x: 0.0, y: 0.0, z: 0.3},
 		steering_params:{
 			steering_ecf: 50,
 		},
@@ -49,14 +55,14 @@ function init_chassis(param)
 
 For ground vehicles to work correctly, they need to have defined wheel parameters. 
 
-You can find wheel parameters [here](https://github.com/Outerra/anteworld/wiki/Wheel-structure)
+For more information, see [[Wheel structure]].
 
 
 ### Action handlers 
 
 Action handlers are events, which are called, when binded input/object changed it's state.
 
-You can find information about action handlers [here](https://github.com/Outerra/anteworld/wiki/Action-handlers).
+For more information, see [[Action handlers]].
 
 When using action handlers in Javascript, you have two options for specifying the **"handler"** function:
 
@@ -74,7 +80,7 @@ this.register_event("vehicle/lights/emergency", function() {
 
 **Warning:** action handlers can be handled by engine or by user (but not both).
 
-Some handlers are automatically handled by engine (for example default parameters used by **"update_frame"** function, such as **dt, engine, brake, steering** and **parking**).
+Some handlers are automatically handled by engine (for example default parameters used by **"update_frame"**, such as **dt, engine, brake, steering** and **parking**).
 
 When you declare an action handler for an event, that the engine already handles internally, you take over control of handling that event, and the engine will no longer manage it internally
 
@@ -84,39 +90,38 @@ When you declare an action handler for an event, that the engine already handles
 this.register_event("vehicle/engine/brake", brake_action);
 ```
 
-Example: here we have action handler, that checks, if user pressed brake button ('S'), originally it would be automatically handled by engine, and in **"update_frame"** function you would get the braking value from **"brake"** parameter, which can be then used, but now the **"brake"** value will be always 0.
+Example: here we have action handler, that checks, if user pressed brake button ('S'), originally it would be automatically handled by engine, and in **"update_frame"** you would get the braking value from **"brake"** parameter, which can be then used, but now the **"brake"** value will be always 0.
+
 
 ### init_chassis return parameters
 You should assign some return parameters, because if not, they will be set to default parameters.
 
-You can find information about chassis structure [here](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters).
+You can find information about chassis structure in [[Vehicle chassis parameters]].
 
 Effective steering angle is reduced with vehicle speed by **exp(-kmh/steering_threshold)**. Wheel auto-centering speed depends on the vehicle speed by **1 - exp(-kmh/centering_threshold)**, e.g with higher speed the wheel centers faster.
 ***
 
 ## init_vehicle
-Function **"init_vehicle"** is invoked for each new instance of the vehicle (including the first one) and it can be used to define per-instance parameters.
+**"init_vehicle"** is invoked for each new instance of the vehicle (including the first one) and it can be used to define per-instance parameters.
 
 When initializing variables within your object or model instance, use the **"this"** keyword. This ensures that changes affect only the specific instance of your object/model where the code is being executed.
 
 Additionally, **"this"** is used to reference **Outerra's internal interface**, which provides various methods that can be invoked using **this.method_name()**. 
 
-You can find more information about these member functions and about vehicle interface [here](https://github.com/Outerra/anteworld/wiki/Vehicle).
-
 ```js
 function init_vehicle()
 {	
 	this.started = 0;
-	this.set_fps_camera_pos({x:-0.4, y:0.0, z:1.3});
+	this.set_fps_camera_pos({x:-0.4, y:0.16, z:1.3});
 }
 ```
-Fps camera position should be defined in **"init_vehicle"** function.
+Fps camera position should be defined in **"init_vehicle"**.
 
 ***
 
 ## update_frame
 
-Function **"update_frame"** is invoked each frame to handle the internal state of the object
+**"update_frame"** is invoked each frame to handle the internal state of the object
 
 ```js
 function update_frame(dt, engine, brake, steering, parking)
@@ -124,7 +129,7 @@ function update_frame(dt, engine, brake, steering, parking)
 }
 ```
 
-Function has following parameters: 	
+**update_frame** has following parameters: 	
 * **dt** - delta time from previous frame 
 * **engine** - gas pedal state (0..1)
 * **brake** - brake pedal state (0..1)
@@ -135,9 +140,9 @@ Function has following parameters:
 
 ***
 ## simulation_step
-Function **"simulation_step"** can be used instead of **"update_frame"**. The difference is, that this function is invoked **60 times per second** and has only parameter **dt**.
+**"simulation_step"** can be used instead of **"update_frame"**, but it is invoked **60 times per second** and has only parameter **dt**.
 
-**Note:** this function can not be used in aircraft interface.
+**Note:** **simulation_step** can not be used in aircraft interface.
 
 ```js
 function simulation_step(dt)
@@ -157,7 +162,7 @@ $log("Brake value: " + brake);
 
 For our vehicle to work, it is needed, to make some configuration in .objdef file of our model.
 
-For information on how to configure the .obfdej file, refer to [mod files](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files) tutorial.
+For information on how to configure the .**obfdej** file, refer to [[tutorial ‐ mod files]].
 
 **Warning:** mods working with models (in this case, we are working with car model), need to have the files located under **"packages"** folder (example: Outerra World Sandbox\mods\example_models_js\packages\tutorial_car_js)
 
@@ -174,10 +179,10 @@ const MAX_KMH = 200;
 const FORCE_LOSS = ENGINE_FORCE / (0.2*MAX_KMH + 1);
 
 let wheels = {
-    FLwheel : -1, 
-    FRwheel : -1, 
-    RLwheel : -1, 
-    RRwheel : -1, 
+	FLwheel : -1, 
+	FRwheel : -1, 
+	RLwheel : -1, 
+	RRwheel : -1, 
 };
 ```
 **Note:** for debug purpose, it's better to define these variables to **-1**.
@@ -192,47 +197,44 @@ This function will start/stop the vehicle when corresponding button is pressed (
 ```js
 function engine_action()
 {
-	// Toggle the "started" value each time this function is called
+	//Check the actual "started" value and toggle it (using ternary operator)
 	this.started = this.started === 0 ? 1 : 0;
-	// Write fading message on the screen
+	 //Write fading message on the screen using "fade" funciton
 	this.fade(this.started  === 1  ? "Engine start" : "Engine stop");
     
-	// To not apply force on wheels, when the engine has stopped 
-	if (this.started === 0)
+	//To not apply force on wheels, when the engine has stopped 
+	if(this.started === 0)
 	{
-            this.wheel_force(wheels.FLwheel, 0);
-            this.wheel_force(wheels.FRwheel, 0);
+		this.wheel_force(wheels.FLwheel, 0);
+		this.wheel_force(wheels.FRwheel, 0);
 	}
 }
 ```
 ***
 
 ### Create function reverse_action
-This function will change the direction when reverse button is pressed ( in this case 'R').
+This function will change the direction of the vehicle, when reverse button is pressed ( in this case 'R').
 
 Can take "**v**" as parameter through action handler.
 
 ```js
 function reverse_action(v)
 {
-	//Ternary operator
 	this.eng_dir= this.eng_dir >=0 ? -1 : 1;
 	this.fade(this.eng_dir > 0 ? "Forward" : "Reverse");
 }
 ```
-***
-
 
 ***
-### Create function init_chassis
+### Create init_chassis
 ```js
 function init_chassis()	
 {
 }
 ```
 
-### In function init_chassis
-**Define physical** [wheel parameters](https://github.com/Outerra/anteworld/wiki/Wheel-structure).
+### In init_chassis
+**Define physical** wheel parameters (see [[Wheel structure]]).
 ```js
 let wheel_params = {
 	radius: 0.31515,
@@ -265,7 +267,8 @@ wheels.RRwheel = this.add_wheel('wheel_r1', wheel_params ); //rear right wheel (
 
 ![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Outerra%20-%20entity%20props%20skeleton.png)
 
-**Create** [action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers).
+**Create** [[Action handlers]].
+
 ```js
 //engine_action function will be called, when engine toggle button is presssed ('E')
 this.register_event("vehicle/engine/on", engine_action);
@@ -286,14 +289,14 @@ return {
 ```
 
 ***
-### Create function init_vehicle
+### Create init_vehicle
 ```js
 function init_vehicle()
 {
 }
 ```
-### In function init_vehicle
-**Initialize instance-related variables** ( should be initialized within **"init_vehicle"** function)
+### In init_vehicle
+**Initialize instance-related variables** ( should be initialized within **"init_vehicle"**)
 ```js
 this.started = 0;
 this.eng_dir = 1;
@@ -307,14 +310,14 @@ Function **"set_fps_camera_pos"** set's the camera position, when FPS mode is ac
 **3.parameter** - joint rotation mode (if the offset should be set based on joint orientation or not, where 0 - Enabled, 1 - Disabled )
 
 ```js
-this.set_fps_camera_pos({x = -0.4, y = 0.0, z = 1.3});
+this.set_fps_camera_pos({x = -0.4, y = 0.16, z = 1.3});
 
 -- Example of using bone, to set the FPS camera position
 -- this.set_fps_camera_pos({x = 0, y = 0, z = 0}, this.get_joint_id("fps_cam_bone"), 1);
 ```
 
 ***
-### Create function update_frame
+### Create update_frame
 ```js
 function update_frame(dt, engine, brake, steering, parking)
 {
@@ -329,14 +332,21 @@ function update_frame(dt, engine, brake, steering, parking)
 let kmh = Math.abs(this.speed() * 3.6);
 ```
 
-**Calculate force and direction** (which will be applied on wheels to move the car, when the car has started)
+**Calculate force and direction** (which will be applied on wheels to move the car, when the car has started) and **apply propelling force on given wheel**.
 
-For calculations, you can use **Math** library.
+For applying force, use **"wheel_force"** function
+
+**1.parameter** - wheel, you want to affect (takes the wheel ID, in this case, the car has front-wheel drive) 
+
+**2.parameter** - force, you want to exert on the wheel hub in forward/backward direction (in Newtons)
+
+**Note:** for calculations, you can use **Math** library.
+
 ```js
 if (this.started === 1)
 { 
 	// Calculate force, which will be applied on wheels to move the car
-	let redux = this.eng_dir >= 0 ?0.2 : 0.6;
+	let redux = this.eng_dir >= 0 ? 0.2 : 0.6;
 	engine = ENGINE_FORCE * Math.abs(engine);
 	// Determine the force value based on whether the car should move forward or backward
 	let force = (kmh >= 0) == (this.eng_dir >= 0) ? (engine / (redux * kmh + 1)) : engine; 
@@ -346,18 +356,13 @@ if (this.started === 1)
 	force = Math.max(0.0, Math.min(force, engine));
 	// Calculate force and direction, which will be used to add force to wheels
 	engine = force * this.eng_dir;
+
+	// Apply propelling force on given wheel
+	this.wheel_force(wheels.FLwheel, engine);
+	this.wheel_force(wheels.FRwheel, engine);
 }
 ```
-**Apply propelling force on given wheel**, for that use **"wheel_force"** function
 
-**1.parameter** - wheel, you want to affect (takes the wheel ID, in this case, the car has front-wheel drive) 
-
-**2.parameter** - force, you want to exert on the wheel hub in forward/backward direction (in Newtons)
-
-```js
-this.wheel_force(wheels.FLwheel, engine);
-this.wheel_force(wheels.FRwheel, engine);
-```
 **Define steering sensitivity and the steering**, using **"steer"** function, which steers wheels by given angle
 
 **1.parameter** - wheel ID
@@ -379,17 +384,17 @@ Originally "**brake**" has value between 0..1, you have to multiply it by "**BRA
 ```js
 if (parking != 0) 
 {    
-    // Apply full braking force when the parking brake is engaged 
-    this.braking_power = BRAKE_FORCE; 
+	// Apply full braking force when the parking brake is engaged 
+	this.braking_power = BRAKE_FORCE; 
 }
 else if (brake != 0)
 {
-    // Apply proportional braking force when the regular brake is engaged
-    this.braking_power = brake * BRAKE_FORCE;
+	// Apply proportional braking force when the regular brake is engaged
+	this.braking_power = brake * BRAKE_FORCE;
 }
 else 
 {
-    this.braking_power = 0;
+	this.braking_power = 0;
 }
 ```
 
@@ -420,16 +425,16 @@ const RAD_PER_KMH = 0.018325957;
 
 //create object containing bones/joints
 let bones = {
-    steer_wheel : -1, 
-    speed_gauge : -1, 
-    accel_pedal : -1, 
-    brake_pedal : -1, 
-    driver_door : -1,
+	steer_wheel : -1, 
+	speed_gauge : -1, 
+	accel_pedal : -1, 
+	brake_pedal : -1, 
+	driver_door : -1,
 };
 ```
 
 ***
-### In function init_chassis
+### In init_chassis
 **Get joint/bone ID **, for that use **"get_joint_id"** function 
 
 **parameter** - bone name
@@ -468,21 +473,21 @@ this.register_axis("vehicle/controls/open", {minval:0, maxval: 1, center:0, vel:
 	this.geom.rotate_joint_orig(bones.driver_door, door_angle, door_dir);
 }); 
 ```
-**Note:** action handlers use geomob (geom) functionality for current instance, which was initialized in **init_vehicle** function.
+**Note:** action handlers use geomob (geom) functionality for current instance, which was initialized in **init_vehicle**.
 
 ***
-### In function init_vehicle
+### In init_vehicle
 **Get instance geometry interface**, which will be used for current instance (to rotate bone, move bone, etc. )
 
-**"get_geomob"** function is used to get instance geometry interface
+**"get_geomob"** function is used to get geometry interface
 
-**parameter** - ID of geometry object (default 0)
+**parameter** - ID of geometry object (default 0, which is the main body)
 ```js
 this.geom = this.get_geomob(0);	
 ```
 ***
 
-### In function update_frame
+### In update_frame
 **Define additional local variables**
 ```js
 let brake_dir = {x: 1};
@@ -525,10 +530,11 @@ this.animate_wheels();
 **Create object containing light related members**
 ```js
 let light_entity = {
-    brake_mask : 0, 
-    rev_mask : 0, 
-    turn_left_mask : 0, 
-    turn_right_mask : 0,
+	brake_mask : 0, 
+	rev_mask : 0, 
+	turn_left_mask : 0, 
+	turn_right_mask : 0,
+	main_light_offset : 0
 };
 ```
 
@@ -547,19 +553,15 @@ this.light_mask(light_entity.rev_mask, this.eng_dir < 0);
 
 Every time you press reverse button, parameter "v" switches it's value (in this case between minval and maxval, but it can also switch between positions, if they are defined)	
 
-### Create function passing_lights_action
-
-**Note:** this affects first 4 defined lights (because we didn't give an offset as 3. parameter). In this case it will affect 2 front lights and 2 tail lights, because every light is represented as 1 bit and as 1.parameter we used hexadecimal 0x0..0xf which works with 4 bits (0000....1111), we can also use 0x00..0xff which will work with first 8 bits
-
 ***
-### In function init_chassis
+### In init_chassis
 
 **Define light parameters** and assign them to "**light_props**".
 
-While defining light parameters, you can use parameters specified [here](https://github.com/Outerra/anteworld/wiki/light_params#light-parameters).
+While defining light parameters, you can use parameters specified in [[light_params]].
 
 ```js
-let light_props = {size: 0.05, angle: 120, edge: 0.2, fadeout: 0.05, range: 70 };
+let light_props = {size: 0.05, angle: 120, edge: 0.2, range: 70, fadeout: 0.05 };
 ```
 Use **"add_spot_light"** function to add lights
 
@@ -572,17 +574,17 @@ Use **"add_spot_light"** function to add lights
 **4.parameter** - string name of the bone, to which you want to bind the light (this will make the **lights offset** and **direction** to be **relative to the defined bone** instead of model pivot)
 ```js
 // Add front lights (offset relative to model pivot is given for the lights and direction is set to forward by {y: 1})
-this.add_spot_light({x: -0.55, y: 2.2, z: 0.68}, {y: 1}, light_props);  // left front light
-this.add_spot_light({x: 0.55, y: 2.2, z: 0.68}, {y: 1}, light_props);   // right front light
+this.add_spot_light({x: -0.55, y: 2.2, z: 0.68}, {y: 1.0}, light_props);  // left front light
+this.add_spot_light({x: 0.55, y: 2.2, z: 0.68}, {y: 1.0}, light_props);   // right front light
 ```
 **Add tail lights**
 
 ```js
 // Change the light properties in "lightProp" and use them for another lights
-light_props = { size: 0.07, angle: 160, edge: 0.8, fadeout: 0.05, range: 150, color: { x: 1.0 } };
+light_props = { size: 0.1, angle: 160, edge: 0.8, color: { x: 1.0 }, range: 150, fadeout: 0.05 };
 // add tail lights
-this.add_spot_light({x: -0.05, y: -0.06, z: 0}, {y: 1}, light_props, "tail_light_l0");  // left tail light
-this.add_spot_light({x: 0.05, y: -0.06, z: 0}, {y: 1}, light_props, "tail_light_r0");   // right tail light 		
+this.add_spot_light({x: -0.05, y: -0.06, z: 0.0}, {y: 1.0}, light_props, "tail_light_l0");  // left tail light
+this.add_spot_light({x: 0.05, y: -0.06, z: 0.0}, {y: 1.0}, light_props, "tail_light_r0");   // right tail light 		
 ```
 **Warning:** In this case, the **direction** of this light is **now opposite** to front lights, even though direction is still {y: 1}, because the light is **now relative to tail light bone**, which has opposite direction.
 
@@ -590,15 +592,15 @@ Here's another example regarding light direction: while the brake lights are rel
 
 **Add brake lights** and store the offset of the first light in **"brake_light_offset"**
 ```js
-light_props = { size: 0.04, angle: 120, edge: 0.8, fadeout: 0.05, range: 100, color: { x: 1.0 } };
+light_props = { size: 0.04, angle: 120, edge: 0.8, color: { x: 1.0 }, range: 100, fadeout: 0.05 };
 let brake_light_offset =  
-this.add_spot_light({x: -0.43, y: -2.11, z: 0.62}, {y: -1}, light_props);   // left brake light (0b01)
-this.add_spot_light({x: 0.43, y: -2.11, z: 0.62}, {y: -1}, light_props);    // right brake light (0b10)
+this.add_spot_light({x: -0.43, y: -2.11, z: 0.62}, {y: -1.0}, light_props);   // left brake light (0b01)
+this.add_spot_light({x: 0.43, y: -2.11, z: 0.62}, {y: -1.0}, light_props);    // right brake light (0b10)
 	
 ```
 Now we have to specify bit mask (brake_mask), for that we have to use bit logic.
 
-You can find informations **about light parameters** and **bitmasking** on Outerra wiki in [Light parameters](https://github.com/Outerra/anteworld/wiki/light_params)
+You can find informations about **bitmasking** on Outerra wiki in [light_params](https://github.com/Outerra/anteworld/wiki/light_params#bitmasking)
 
 We want the bit mask (brake_mask) to affect both lights, therefore the given value will be "0b11" (in this case, the value is written in **binary** system, but it can also be written in decimal or hexadecimal system).
 
@@ -612,10 +614,10 @@ light_entity.brake_mask = 0b11 << brake_light_offset;
 **Add reverse lights**, we want to manipulate both lights, when we hit the reverse button (in this case, the value is written in **decimal** system)
 
 ```js
-light_props = { size: 0.04, angle: 120, edge: 0.8, fadeout: 0.05, range: 100 };
+light_props = { size: 0.04, angle: 120, edge: 0.8, range: 100, fadeout: 0.05 };
 let rev_light_offset =
-this.add_spot_light({x: -0.5, y: -2.11, z: 0.715}, {y: -1}, light_props);	 // left reverse light (0b01)
-this.add_spot_light({x: 0.5, y: -2.11, z: 0.715}, {y: -1}, light_props);	 // right reverse light (0b10)
+this.add_spot_light({x: -0.5, y: -2.11, z: 0.715}, {y: -1.0}, light_props);	 // left reverse light (0b01)
+this.add_spot_light({x: 0.5, y: -2.11, z: 0.715}, {y: -1.0}, light_props);	 // right reverse light (0b10)
 // Decimal system used
 light_entity.rev_mask = 3 << rev_light_offset;
 ```
@@ -625,7 +627,7 @@ In this case the **"add_point_light"** function is used, because we don't need t
 	
 **add_point_light** also takes position and light properties as parameters, same as **add_spot_light**, but without direction.
 ```js
-light_props = {size: 0.1, edge: 0.8, fadeout: 0, color: {x: 0.4, y: 0.1, z: 0}, range: 0.004,  intensity: 1 };
+light_props = {size: 0.1, edge: 0.8, intensity: 1, color:{x: 0.4, y: 0.1, z: 0}, range: 0.004, fadeout: 0 };
 let turn_light_offset =
 this.add_point_light({x: -0.71, y: 2.23, z: 0.62}, light_props); 	// left front turn light (0b0001)
 this.add_point_light({x: -0.66, y: -2.11, z: 0.715}, light_props); 	// left rear turn light (0b0010)
@@ -641,33 +643,35 @@ light_entity.turn_right_mask = 0x3 << turn_light_offset + 2;
 
 **Add main lights**, here you don't have to identify lights for bit mask, because they were added as **4.parameter** in **"add_spot_light"** function while creating action handler.
 ```js
-light_props = { size: 0.05, angle: 110, edge: 0.08, fadeout: 0.05, range: 110 };
+light_props = { size: 0.05, angle: 110, edge: 0.08, range: 110, fadeout: 0.05 };
 light_entity.main_light_offset = 
-this.add_spot_light({x: -0.45, y: 2.2, z: 0.68}, {y: 1}, light_props);  // left main light
-this.add_spot_light({x: 0.45, y: 2.2, z: 0.68}, {y: 1}, light_props);   // right main light
+this.add_spot_light({x: -0.45, y: 2.2, z: 0.68}, {y: 1.0}, light_props);  // left main light
+this.add_spot_light({x: 0.45, y: 2.2, z: 0.68}, {y: 1.0}, light_props);   // right main light
 
 **Add following action handlers**
 ```js
 //Handle this action, when passing lights button is pressed ('L')
-this.register_axis("vehicle/lights/passing", {minval: 0, maxval: 1, vel: 10, center: 0, positions: 2 }, function(v) {	
+this.register_axis("vehicle/lights/passing", {minval: 0, maxval: 1, center: 0, vel: 10, positions: 2  }, function(v) {	
 	this.light_mask(0xf, v === 1); 
 });
 ```
+
 **Note:** this action handler affects first 4 defined lights (because we didn't give an offset as **3.parameter**). In this case it will affect 2 front lights and 2 tail lights, because every light is represented as 1 bit and as **1. parameter** we used hexadecimal **0x0...0xf** which works with **4 bits** (0000....1111), we can also use **0x00...0xff** which will work with first 8 bits.
 
 Another way to use light mask, is to give the light offset as **3.parameter** in **light_mask**.
 ```js
 //This action is handled, when you press Ctrl + L 
-this.register_axis("vehicle/lights/main", {minval: 0, maxval: 1, vel: 10, center: 0, positions: 2 }, function(v) {	
-	this.light_mask(0x3, v === 1, main_light_offset);
+this.register_axis("vehicle/lights/main", {minval: 0, maxval: 1, center: 0, vel: 10, positions: 2 }, function(v) {	
+	this.light_mask(0x3, v === 1, light_entity.main_light_offset);
 });
 ```
 Turn signals can have -1/0/1 values, when 'Shift' + 'A' is pressed, the "**v**" value switches between 0 and -1, but when 'Shift' + 'D' is pressed, the value moves between 0 and 1. 
 ```js
-this.register_axis("vehicle/lights/turn", {minval: -1, maxval: 1, vel: 10, center: 0 }, function(v) {
+this.register_axis("vehicle/lights/turn", {minval: -1, maxval: 1, center: 0, vel: 10}, function(v) {
 	if(v === 0)
 	{
-		this.left_turn = this.right_turn = 0;
+		this.left_turn = 0;
+		this.right_turn = 0;
 	}
 	else if(v < 0)
 	{
@@ -687,12 +691,12 @@ this.register_axis("vehicle/lights/turn", {minval: -1, maxval: 1, vel: 10, cente
 ```js
 //Handle this action, when emergency lights buttons are pressed ('Shift' + 'W')
 this.register_event("vehicle/lights/emergency", function(v) { 
-    this.emer ^= 1; 
+	this.emer ^= 1; 
 });
 ```
 
 ***
-### In function init_vehicle
+### In init_vehicle
 **Initialize additional variables**
 ```js
 this.time = 0;
@@ -702,7 +706,7 @@ this.emer = 0;
 ```
 ***
 
-### In function update_frame
+### In update_frame
 
 **Apply brake light mask (brake_mask) on brake lights**, when brake value is bigger than 0.
 
@@ -716,7 +720,7 @@ this.light_mask(light_entity.brake_mask, brake > 0);
 if (this.left_turn || this.right_turn || this.emer)
 {
         // When turn/emergency lights are turned on, calculate blinking time (in this case between 0 and 1) for turn signal lights
-	this.time *= dt;
+	this.time += dt;
         this.time %= 1;
 
         -- For turn lights blinking effect
@@ -740,11 +744,11 @@ else
 **Create object containing sound related members**
 ```js
 let sound_entity = {
-    snd_starter : -1, 
-    snd_eng_running : -1, 
-    snd_eng_stop : -1, 
-    src_eng_start_stop : -1, 
-    src_eng_running : -1,
+	snd_starter : -1, 
+	snd_eng_running : -1, 
+	snd_eng_stop : -1, 
+	src_eng_start_stop : -1, 
+	src_eng_running : -1,
 };
 ```
 ***
@@ -791,23 +795,22 @@ this.snd.set_ref_distance(sound_entity.src_eng_start_stop, ref_distance);
 Function **"stop"** discards all sounds playing on given emitter.
 
 ```js
-if (this.started === 1) 
+if(this.started === 0)
 {
-    this.snd.play_sound(sound_entity.src_eng_start_stop, sound_entity.snd_starter);
-}
-else
-{ 
-    this.snd.stop(sound_entity.src_eng_running);
-    this.snd.play_sound(sound_entity.src_eng_start_stop, sound_entity.snd_eng_stop);
+	this.snd.stop(sound_entity.src_eng_running);
+	this.snd.play_sound(sound_entity.src_eng_start_stop, sound_entity.snd_eng_stop);
         
-    this.wheel_force(wheels.FLwheel, 0);
-    this.wheel_force(wheels.FRwheel, 0);
+        this.wheel_force(wheels.FLwheel, 0);
+        this.wheel_force(wheels.FRwheel, 0);
+}
+else if(this.started === 1) 
+{
+	this.snd.play_sound(sound_entity.src_eng_start_stop, sound_entity.snd_starter);
 }
 ```
-**Note**: previously this was "if (this.started === 1)" statement, but it was changed for better readability 
 
 ***
-### In function init_chassis
+### In init_chassis
 **Load sound samples** (located in "Sounds" folder) using **"load_sound"** function
 
 **parameter** - string filename (audio file name, possibly with path)
@@ -832,8 +835,10 @@ sound_entity.snd_eng_stop = this.load_sound("Sounds/eng_stop.ogg");	        // w
 sound_entity.src_eng_start_stop = this.add_sound_emitter("exhaust_0_end");  // will have ID 0
 sound_entity.src_eng_running = this.add_sound_emitter("exhaust_0_end");	    // will have ID 1
 ```
+
 ***
-### In function init_vehicle
+
+### In init_vehicle
 **Get sound interface**, using **"sound"** function.
 ```js
 this.snd = this.sound();
@@ -851,7 +856,7 @@ this.snd.set_ref_distance(sound_entity.src_eng_running, 1);
 
 ***
 
-### In function update_frame
+### In update_frame
 
 **Get camera mode**
 
@@ -867,16 +872,23 @@ this.current_camera_mode = this.get_camera_mode();
 
 **Change the ref_distance**, if the camera mode has changed. 
 ```js
-if (this.previous_cam_mode != this.current_camera_mode) 
+if (this.previous_cam_mode != this.current_camera_mode)
 {   
-    // Choose reference distance, based on current camera mode
-    let ref_distance = this.current_camera_mode == 0 ? 0.25 : 1;
-    
-    // Set reference distance
-    this.snd.set_ref_distance(sound_entity.src_eng_running, ref_distance);
+        let ref_distance;
+        //Choose reference distance, based on current camera mode
+        if(this.current_camera_mode == 0)
+        {
+		ref_distance = 0.25;
+        }
+        else
+        {
+		ref_distance = 1;
+        }
+        //Set reference distance
+        this.snd.set_ref_distance(sound_entity.src_eng_running, ref_distance);
 
-    -- set previous_cam_mode to current camera mode
-    this.previous_cam_mode = this.current_camera_mode;
+        //set this.previous_cam_mode to current camera mode
+        this.previous_cam_mode = this.current_camera_mode;
 }
 ```
 
@@ -902,26 +914,29 @@ Function **"play_loop"**is used, to play sound in loop, breaking previous sounds
 if (this.started === 1)
 {
 ...
-    if (this.snd.is_playing(sound_entity.src_eng_start_stop))
-    {
-        engine = 0;
-    }
-    else
-    {
-        let rpm = this.max_rpm();
-        let speed_modulation = kmh/40 + Math.abs(rpm/200.0);
-        let pitch_gain_factor= rpm > 0 ? Math.floor(speed_modulation) : 0; 
-        let pitch_gain = speed_modulation + (0.5 * pitch_gain_factor) - pitch_gain_factor;
-        this.snd.set_pitch(sound_entity.src_eng_running, (0.5 * pitch_gain) + 1.0);
+	if(this.snd.is_playing(sound_entity.src_eng_start_stop))
+	{
+		engine = 0;
+	} //If car has started and there isn't active loop on given emitter, play loop
+	else
+	{
+		//Calculate and set volume pitch and gain for emitter
+		let rpm = this.max_rpm();
+		let speed_modulation = kmh / 40 + Math.abs(rpm / 200.0);
+		let pitch_gain_factor = rpm > 0 ? Math.floor(speed_modulation) : 0;
+		let pitch_gain = speed_modulation + (0.5 * pitch_gain_factor) - pitch_gain_factor;
 
-        // Set gain
-        this.snd.set_gain(sound_entity.src_eng_running, (0.25 * pitch_gain) + 0.5);    
+		// Set pitch
+		this.snd.set_pitch(sound_entity.src_eng_running, (0.5 * pitch_gain) + 1.0);
 
-        if (!this.snd.is_looping(sound_entity.src_eng_running))
-        {
-            this.snd.play_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running);
-        }
-    }
+		// Set gain
+		this.snd.set_gain(sound_entity.src_eng_running, (0.25 * pitch_gain) + 0.5);    
+
+		if(!this.snd.is_looping(sound_entity.src_eng_running))
+		{
+   		         this.snd.play_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running);
+		}
+	}
 }  
 ```
 

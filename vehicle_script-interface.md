@@ -2180,8 +2180,9 @@ The vehicle interface defines the following methods and events:
 </table> 
 
 
-See also [[geomob interface]], [[Vehicle chassis parameters]] for further information.
+See also [[geomob interface]] and [[Vehicle chassis parameters]] for further information.
 
-You can see the usage of this interface in following tutorials, based on your programming language preference
+You can see the usage of this interface in the following tutorials, based on your programming language preference
 * [[Tutorial 1 ‐ car (Cpp)]]
- * [[Tutorial 1 ‐ car (Cpp)]]
+* [[Tutorial 1 ‐ car (JavaScript)]]
+* [[Tutorial 1 ‐ car (Lua)]]

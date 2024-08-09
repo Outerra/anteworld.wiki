@@ -1,17 +1,373 @@
-| Type   | Name | Parameters | Parameter Description | Returns | Description |
-|--------|------|------------|-----------------------|---------|-------------|
-| method | **launch_combo**  | const double3& **pos** <br> const float3& **speed**  <br> float **size** <br> const float3& **color** <br> const float3& **smoke_color** <br> float **emitter_radius** <br> float **emitter_speed** <br> float **particle_size** <br> float **smoke_timeout** <br> bool **crater** <br> bool **solids** <br> bool **smoke** <br> bool **shadows** = false | **pos** - launch position<br>**speed** - launch speed vector<br>**size** - size<br>**color** - color<br>**smoke_color** - smoke color<br>**emitter_radius** - emitter radius<br>**emitter_speed** - emitter speed<br>**particle_size** - particle size<br>**smoke_timeout** - smoke timeout<br>**crater** - flag for crater creation<br>**solids** - flag for solids<br>**smoke** - flag for smoke<br>**shadows** - flag for shadows | **return:** combo ID | Launch projectile with combination of effects. |
-| method | **launch_tracer**           | const double3& **pos** <br> const float3& **speed** <br> float **size** <br> const float3& **color** <br> float **fadeout** = 0.5f <br> float **trail** = 0.2f <br> float **timeout** = 0.0f <br> float **age** = 0 <br> uint **tracer_id** = UMAX32 <br> entity_handle **entid** = entity_handle() <br> uint **uservalue** = 0 | **pos** - launch position<br>**speed** - launch speed vector<br>**size** - tracer size<br>**color** - tracer color<br>**fadeout** - emission reduction parameter<br>**trail** - length of the trail<br>**timeout** - tracer existence time<br>**age** - age of the tracer<br>**tracer_id** - tracer ID to reuse<br>**entid** - object ID to be dragged by tracer<br>**uservalue** - custom value | **return:** tracer ID | Launch a ballistic tracer with an explosion on impact. |
-| method | **flash**                   | const double3& **pos** <br> float **intensity** <br> const float4& **color** <br> float **range**  <br> float **timeout** | **pos** - position<br>**intensity** - flash intensity<br>**color** - flash color<br>**range** - flash range<br>**timeout** - flash duration | -  | Create a flash effect. |
-| method | **landed_tracers**   | -  | -    | **return:** array of impact_info | Get array of landed tracers. |
-| method | **destroy_tracer**    | uint **tracer**  | **tracer** - tracer ID   | -    | Destroy a tracer object before its lifetime ends. |
-| method | **make_crater**    | const double3& **pos** <br> float **radius**   | **pos** - ECEF world position<br>**radius** - approximate crater radius   | -  | Create a crater directly. |
-| method | **create_smoke**   | const double3& **pos** <br> const float3& **norm** <br> float **radius** <br> float **speed** <br> float **density** <br> float **fade_time** <br> float **timeout** <br> const float3& **color** <br> float **age** = 0 <br> uint **id** = UMAX32 | **pos** - ECEF world position<br>**norm** - smoke ejection direction<br>**radius** - emitter radius<br>**speed** - ejection speed<br>**density** - smoke density<br>**fade_time** - smoke effect duration<br>**timeout** - effect timeout<br>**color** - smoke color<br>**age** - age in seconds<br>**id** - emitter ID | **return:** emitter ID | Create a smoke emitter. |
-| method | **destroy_smoke**  | uint **id**   | **id** - smoke emitter ID                                                                                   | -   | Destroy a smoke emitter. |
-| method | **create_solid_particles**  | const double3& **pos** <br> const float3& **norm** <br> float **emitter_radius** <br> float **particle_radius** <br> float **speed** <br> float **spread** = 0.4f <br> float **highlight** = 0.0f <br> float **age** = 0 <br> const float3& **bcolor** = float3(0.03, 0.02, 0.01) <br> const float4& **hcolor** = float4(40, 6, 0, 10) <br> uint **id** = UMAX32 | **pos** - ECEF world position<br>**norm** - ejection direction<br>**emitter_radius** - emitter radius<br>**particle_radius** - max particle radius<br>**speed** - ejection speed<br>**spread** - direction dissipation<br>**highlight** - highlight factor<br>**age** - age in seconds<br>**bcolor** - base particle color<br>**hcolor** - highlight color<br>**id** - emitter ID | **return:** emitter ID | Create an explosion of solid particles. |
-| method | **destroy_solid_particles** | uint **id** | **id** - particle emitter ID  | -   | Destroy solid particles emitter. |
-| method | **reset**  | bool **smoke** <br> bool **craters**  | **smoke** - flag for resetting smoke effects<br>**craters** - flag for resetting craters  | -  | Reset effects for smoke and craters. |
-| method | **create_beam**    | float **brightness** = 100.0f <br> float **half_distance** = 7000.0f   | **brightness** - beam light power<br>**half_distance** - distance at which beam loses half its power       | **return:** device ID | Create an infra beam device. |
-| method | **destroy_beam**   | uint **id** | **id** - beam ID    | -  | Destroy an infra beam device. |
-| method | **beam_on**   | uint **beam** <br> const double3& **from** <br> const double3& **to** <br> float **brightness** = 0      | **beam** - beam ID<br>**from** - start position<br>**to** - end position<br>**brightness** - beam brightness | - | Turn the beam on. |
-| method | **beam_off** | uint **beam**   | **beam** - beam ID  | -  | Turn the beam off. |
+<table>
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>uint launch_combo(const double3& pos, const float3& speed, float size, const float3& color, const float3& smoke_color, float emitter_radius, float emitter_speed, float particle_size, float smoke_timeout, bool crater, bool solids, bool smoke, bool shadows = false);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+	<strong>pos:</strong> Launch position<br>
+        <strong>speed:</strong> Launch speed vector<br>
+        <strong>size:</strong> Size<br>
+        <strong>color:</strong> Color<br>
+        <strong>smoke_color:</strong> Smoke color<br>
+        <strong>emitter_radius:</strong> Emitter radius<br>
+        <strong>emitter_speed:</strong> Emitter speed<br>
+        <strong>particle_size:</strong> Particle size<br>
+        <strong>smoke_timeout:</strong> Smoke timeout<br>
+        <strong>crater:</strong> Flag for crater creation<br>
+        <strong>solids:</strong> Flag for solids<br>
+        <strong>smoke:</strong> Flag for smoke<br>
+        <strong>shadows:</strong> Flag for shadows
+    </td>
+    <td><strong>return:</strong> Combo ID</td>
+    <td>Launch projectile with a combination of effects</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>uint launch_tracer(const double3& pos, const float3& speed, float size, const float3& color, float fadeout = 0.5f, float trail = 0.2f, float timeout = 0.0f, float age = 0, uint tracer_id = UMAX32, entity_handle entid = entity_handle(), uint uservalue = 0);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>pos:</strong> Launch position<br>
+        <strong>speed:</strong> Launch speed vector<br>
+        <strong>size:</strong> Tracer size<br>
+        <strong>color:</strong> Tracer color<br>
+        <strong>fadeout:</strong> Emission reduction parameter<br>
+        <strong>trail:</strong> Length of the trail<br>
+        <strong>timeout:</strong> Tracer existence time<br>
+        <strong>age:</strong> Age of the tracer<br>
+        <strong>tracer_id:</strong> Tracer ID to reuse<br>
+        <strong>entid:</strong> Object ID to be dragged by tracer<br>
+        <strong>uservalue:</strong> Custom value
+    </td>
+    <td><strong>return:</strong> Tracer ID</td>
+    <td>Launch a ballistic tracer with an explosion on impact</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void flash(const double3& pos, float intensity, const float4& color, float range, float timeout);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>pos:</strong> Position<br>
+        <strong>intensity:</strong> Flash intensity<br>
+        <strong>color:</strong> Flash color<br>
+        <strong>range:</strong> Flash range<br>
+        <strong>timeout:</strong> Flash duration
+    </td>
+    <td></td>
+    <td>Create a flash effect</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>const coid::dynarray<ot::impact_info>& landed_tracers() const;</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td></td>
+    <td><strong>return:</strong> Array of impact_info</td>
+    <td>Get array of landed tracers</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void destroy_tracer(uint tracer);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td><strong>tracer:</strong> Tracer ID</td>
+    <td></td>
+    <td>Destroy a tracer object before its lifetime ends</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void make_crater(const double3& pos, float radius);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>pos:</strong> ECEF world position<br>
+        <strong>radius:</strong> Approximate crater radius
+    </td>
+    <td></td>
+    <td>Create a crater directly</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>uint create_smoke(const double3& pos, const float3& norm, float radius, float speed, float density, float fade_time, float timeout, const float3& color, float age = 0, uint id = UMAX32);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>pos:</strong> ECEF world position<br>
+        <strong>norm:</strong> Smoke ejection direction<br>
+        <strong>radius:</strong> Emitter radius<br>
+        <strong>speed:</strong> Ejection speed<br>
+        <strong>density:</strong> Smoke density<br>
+        <strong>fade_time:</strong> Smoke effect duration<br>
+        <strong>timeout:</strong> Effect timeout<br>
+        <strong>color:</strong> Smoke color<br>
+        <strong>age:</strong> Age in seconds<br>
+        <strong>id:</strong> Emitter ID
+    </td>
+    <td><strong>return:</strong> Emitter ID</td>
+    <td>Create a smoke emitter</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void destroy_smoke(uint id);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td><strong>id:</strong> Smoke emitter ID</td>
+    <td></td>
+    <td>Destroy a smoke emitter</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>uint create_solid_particles(const double3& pos, const float3& norm, float emitter_radius, float particle_radius, float speed, float spread = 0.4f, float highlight = 0.0f, float age = 0, const float3& bcolor = float3(0.03, 0.02, 0.01), const float4& hcolor = float4(40, 6, 0, 10), uint id = UMAX32);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>pos:</strong> ECEF world position<br>
+        <strong>norm:</strong> Ejection direction<br>
+        <strong>emitter_radius:</strong> Emitter radius<br>
+        <strong>particle_radius:</strong> Max particle radius<br>
+        <strong>speed:</strong> Ejection speed<br>
+        <strong>spread:</strong> Direction dissipation<br>
+        <strong>highlight:</strong> Highlight factor<br>
+        <strong>age:</strong> Age in seconds<br>
+        <strong>bcolor:</strong> Base particle color<br>
+        <strong>hcolor:</strong> Highlight color<br>
+        <strong>id:</strong> Emitter ID
+    </td>
+    <td><strong>return:</strong> Emitter ID</td>
+    <td>Create an explosion of solid particles</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void destroy_solid_particles(uint id);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td><strong>id:</strong> Particle emitter ID</td>
+    <td></td>
+    <td>Destroy solid particles emitter</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void reset(bool smoke, bool craters);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>smoke:</strong> Flag for resetting smoke effects<br>
+        <strong>craters:</strong> Flag for resetting craters
+    </td>
+    <td></td>
+    <td>Reset effects for smoke and craters</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>uint create_beam(float brightness = 100.0f, float half_distance = 7000.0f);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>brightness:</strong> Beam light power<br>
+        <strong>half_distance:</strong> Distance at which beam loses half its power</td>
+    <td><strong>return:</strong> Device ID
+    </td>
+    <td>Create an infra beam device</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void destroy_beam(uint id);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td><strong>id:</strong> Beam ID</td>
+    <td></td>
+    <td>Destroy an infra beam device</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void beam_on(uint beam, const double3& from, const double3& to, float brightness = 0);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+        <strong>beam:</strong> Beam ID<br>
+        <strong>from:</strong> Start position<br>
+        <strong>to:</strong> End position<br>
+        <strong>brightness:</strong> Beam brightness
+    </td>
+    <td></td>
+    <td>Turn the beam on</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void beam_off(uint beam);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td><strong>beam:</strong> Beam ID</td>
+    <td></td>
+    <td>Turn the beam off</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+</table>

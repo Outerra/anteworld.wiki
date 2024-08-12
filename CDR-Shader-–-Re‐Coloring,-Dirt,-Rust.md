@@ -5,7 +5,7 @@ To use advanced recoloring/weathering features with your model, two things are r
 * `CDR` map, where red channel is recoloring mask, green is dirt mask, blue is rust mask.
 * In the material settings, shader needs to be set to any of the `recolor` family.
 
-For specific use cases, such as complex assets that have overlapping UVs, `CDR2` map that uses model's UV2 channel is also available. If any of the channel on `CDR2` map is present, it takes priority over the normal `CDR1`.
+For specific use cases, such as complex assets that have overlapping UVs, `CDR2` map that uses model's UV2 channel is also available. If any of the channel on `CDR2` map is present, it takes priority over the normal `CDR`.
 
 # Recoloring
 There are 3 shaders that support recoloring and other features:

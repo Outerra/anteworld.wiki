@@ -1,4 +1,4 @@
-Recoloring# 
+# Recoloring
 
 Outerra now has material shaders that allow the models to be recoloured dynamically in runtime. At the moment those shaders are:
 * recolor3 (most lightweight, supports 3 colour channels),

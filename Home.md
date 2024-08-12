@@ -45,7 +45,7 @@ Welcome to the Outerra wiki!
 * [Materials](https://github.com/Outerra/anteworld/wiki/Materials)
 * [Thermal materials](https://github.com/Outerra/anteworld/wiki/Thermal-materials)
 * [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance%20Painter)
-* [Recolorizing models](https://github.com/Outerra/anteworld/wiki/Recolorizing-models)
+* [Dynamic recoloring and weathering](https://github.com/Outerra/anteworld/wiki/CDR-Shader-%E2%80%93-Re%E2%80%90Coloring,-Dirt,-Rust)
 
 ## Model parameters & handlers
 * [Vehicle chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters)

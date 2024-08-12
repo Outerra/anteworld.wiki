@@ -78,7 +78,7 @@ Those are:
 Those parameters are stored in the model's `objdef` per color variant.
 
 # Rust
-Rust setup is almost identical to Dirt, except that it only uses one material value and it doesn't allow to change its Opacity per model variant.
+Rust setup is almost identical to Dirt in terms of setup, except it doesn't allow to change its Opacity per model variant.
 
 For assets that do not benefit from rust, e.g. some buildings, it could essentially be repurposed to serve as a second weathering channel, for example, for moss and algae, by using a profile that has green-ish color for Rust.
 

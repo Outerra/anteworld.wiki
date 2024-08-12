@@ -28,7 +28,7 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 * yellow – `255, 255, 0` (`recolor6` and `recolor7` only)
 * white – `0, 0, 0` (`recolor7` only)
 
-`recolor7` shader would to some degree preserve darker color gradients if present on albedo, `recolor6` would preserve lighter tones as well. However, it is to keep weathering to the very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
+`recolor7` shader would to some degree preserve darker color gradients if present on albedo, `recolor6` would preserve lighter tones as well. However, it is advised to keep weathering to the very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
 
 ## Material setup
 In the visual material editor, select appropriate variant of recolor shader and plug in the textures, including `CDR` mask.

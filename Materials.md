@@ -48,6 +48,7 @@ opacity (alpha masking)   | -bc4         | -linear -coverage 0.75 0 (enhance mip
 reflectance               | -bc4         | -linear
 emissive                  | -bc1         | 
 ambient occlusion         | -bc4         | -linear 
+CDR                       | -bc1         |  
 
 *The source texture needs to be grayscale, NOT RGB, for the coverage to be applied properly
 

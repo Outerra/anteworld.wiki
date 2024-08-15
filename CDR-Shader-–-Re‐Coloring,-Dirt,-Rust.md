@@ -27,7 +27,7 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 * cyan – `0, 255, 255` (`recolor6`, `recolor7` and `recolor8`  only)
 * magenta – `255, 0, 255` (`recolor6`, `recolor7`and `recolor8` only)
 * yellow – `255, 255, 0` (`recolor6`, `recolor7` and `recolor8` only)
-* white – `0, 0, 0` (`recolor7`, `recolor8` only)
+* white – `255, 255, 255` (`recolor7`, `recolor8` only)
 * black – `0, 0, 0` (`recolor8` only) 
 
 `recolor7` shader would to some degree preserve darker color gradients if present on albedo, `recolor6` would preserve lighter tones as well. However, it is advised to keep weathering to the very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.

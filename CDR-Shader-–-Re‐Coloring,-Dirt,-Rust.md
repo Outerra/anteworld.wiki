@@ -9,9 +9,10 @@ For specific use cases, such as complex assets that have overlapping UVs, `CDR2`
 
 # Recoloring
 There are 3 shaders that support recoloring and other features:
-* `recolor3` (most lightweight, supports 3 color channels),
+* `recolor`  (supports up to 8 colors),
 * `recolor7` (supports up to 7 colors, preserves shadows),
 * `recolor6` (supports up to 6 colors, preserves highlights as well as shadows).
+* `recolor3` (most lightweight, supports 3 color channels),
 
 ## Texture setup for recoloring
 To use re-coloring, the textures need to be authored in a special way. 

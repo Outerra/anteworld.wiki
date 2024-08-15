@@ -9,7 +9,7 @@ For specific use cases, such as complex assets that have overlapping UVs, `CDR2`
 
 # Recoloring
 There are 3 shaders that support recoloring and other features:
-* `recolor`  (supports up to 8 colors),
+* `recolor8`  (supports up to 8 colors),
 * `recolor7` (supports up to 7 colors, preserves shadows),
 * `recolor6` (supports up to 6 colors, preserves highlights as well as shadows).
 * `recolor3` (most lightweight, supports 3 color channels),
@@ -24,10 +24,11 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 * red – `255, 0, 0` 
 * green – `0, 255, 0`
 * blue – `0, 0, 255` 
-* cyan – `0, 255, 255` (`recolor6` and `recolor7` and `recolor`  only)
-* magenta – `255, 0, 255` (`recolor6` and `recolor7`and `recolor` only)
-* yellow – `255, 255, 0` (`recolor6` and `recolor7` and `recolor` only)
-* white – `0, 0, 0` (`recolor7` and `recolor` only)
+* cyan – `0, 255, 255` (`recolor6`, `recolor7` and `recolor8`  only)
+* magenta – `255, 0, 255` (`recolor6`, `recolor7`and `recolor8` only)
+* yellow – `255, 255, 0` (`recolor6`, `recolor7` and `recolor8` only)
+* white – `0, 0, 0` (`recolor7`, `recolor8` only)
+* black – `0, 0, 0` (`recolor8` only) 
 
 `recolor7` shader would to some degree preserve darker color gradients if present on albedo, `recolor6` would preserve lighter tones as well. However, it is advised to keep weathering to the very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
 

@@ -221,6 +221,23 @@ function reverse_action(self, v)
 	self:fade(self.eng_dir > 0 and "Forward" or "Reverse");
 end
 ```
+
+### Create function hand_brake_action
+This function will toggle the hand brake, when hand brake button is pressed ( in this case 'Space').
+```lua
+function hand_brake_action(self, v)
+    self.hand_brake_input = self.hand_brake_input == 0 and 1 or 0;
+end
+```
+
+### Create function power_action
+This function will store the power input value, when power button is pressed ( in this case 'W').
+```lua
+function power_action(self, v)
+    self.power_input = v;
+end
+```
+
 ***
 
 
@@ -267,12 +284,21 @@ wheels.RRwheel = self:add_wheel('wheel_r1', wheel_params ); -- rear right wheel 
 ![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Outerra%20-%20entity%20props%20skeleton.png)
 
 **Create** [action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers).
+
+**Note:** the hand brake and power are handled through script, to avoid bug, where parking brake cannot be engaged right after the power input was released, (because by default, the centering is lower, and takes some time, until the value drops to 0)
+
 ```lua
--- engine_action function will be called, when engine toggle button is presssed ('E')
+-- engine_action function will be called, when engine button is presssed ('E')
 self:register_event("vehicle/engine/on", engine_action);
 
--- reverse_action function will be called, when reverse button is presssed ('R')
+-- hand_brake_action will be called, when hand brake button is presssed ('Space')
+self:register_event("vehicle/controls/hand_brake", hand_brake_action);
+
+-- reverse_action will be called, when reverse button is presssed ('R')
 self:register_event("vehicle/engine/reverse", reverse_action);
+
+-- power_action will be called, when power button is presssed ('E')
+self:register_axis("vehicle/controls/power", {minval = 0, center = 100}, power_action); 
 
 ```
 **Define** [chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters) (if not defined, they will be set to default parameters).
@@ -298,7 +324,9 @@ end
 ```lua	
 self.started = false;
 self.eng_dir = 1;
+self.power_input = 0;
 self.braking_power = 0;
+self.hand_brake_input = 1;
 ```
 **Set FPS camera position**
 
@@ -336,15 +364,24 @@ For calculations, you can use **math** library.
 if self.started == true then 
 	-- Calculate force, which will be applied on wheels to move the car
 	local redux = self.eng_dir >= 0 and 0.2 or 0.6;
-	engine = ENGINE_FORCE * math.abs(engine);
+	local eng_power = ENGINE_FORCE * self.power_input;
 	-- Determine the force value based on whether the car should move forward or backward
-	local force = (kmh >= 0) == (self.eng_dir >= 0) and (engine / (redux * kmh + 1)) or engine;
+	local force = (kmh >= 0) == (self.eng_dir >= 0) and (eng_power / (redux * kmh + 1)) or eng_power;
 	-- Add wind resistance
 	force = force - FORCE_LOSS;
 	-- Make sure, that force can not be negative
-	force = math.max(0.0, math.min(force, engine));
+	force = math.max(0.0, math.min(force, eng_power));
 	-- Calculate force and direction, which will be used to add force to wheels
-	engine = force * self.eng_dir;
+	force = force * self.eng_dir;
+
+        -- Release the parking brake, when accelerating, while started... 
+        if self.hand_brake_input ~= 0 and force > 0 then
+            self.hand_brake_input = 0
+        end
+        
+        -- Apply propelling force on given wheels
+        self:wheel_force(wheels.FLwheel, force);
+        self:wheel_force(wheels.FRwheel, force);
 end
 ```
 **Apply propelling force on given wheel**, for that use **"wheel_force"** function
@@ -376,7 +413,7 @@ self:steer(wheels.FRwheel, steering);	-- front right wheel
 
 Originally "**brake**" has value between 0..1, you have to multiply it by "**BRAKE_FORCE**" to have enough force.
 ```lua
-    if parking ~= 0 then 
+    if self.hand_brake_input ~= 0 then 
         -- Apply full braking force when the parking brake is engaged 
         self.braking_power = BRAKE_FORCE; 
     elseif brake ~= 0 then
@@ -492,7 +529,7 @@ local brake_dir = {x = 1};
 -- Brake pedal rotation angle will depend on the brake value
 local brake_angle = brake * 0.4;	
 -- You can also use more than one axis
-local accel_dir= {y = (-engine * 0.02), z = (-engine * 0.02)}
+local accel_dir= {y = (-self.power_input * 0.02), z = (-self.power_input  * 0.02)}
 ```
 **Use geomob functions to rotate/move joints**
 
@@ -804,17 +841,15 @@ self.snd:set_ref_distance(sound_entity.src_eng_start_stop, ref_distance);
 Function **"stop"** discards all sounds playing on given emitter.
 
 ```lua
-if self.started == true then 
-    self.snd:play_sound(sound_entity.src_eng_start_stop, sound_entity.snd_starter);
-else 
+if self.started == false then 
     self.snd:stop(sound_entity.src_eng_running);
     self.snd:play_sound(sound_entity.src_eng_start_stop, sound_entity.snd_eng_stop);
         
-    self:wheel_force(wheels.FLwheel, 0);
-    self:wheel_force(wheels.FRwheel, 0);
+    ...
+else 
+    self.snd:play_sound(sound_entity.src_eng_start_stop, sound_entity.snd_starter);
 end
 ```
-**Note**: previously this was "if self.started == false" statement, but it was changed for better readability 
 
 ***
 ### In function init_chassis
@@ -915,7 +950,7 @@ Function **"play_loop"**is used, to play sound in loop, breaking previous sounds
 if self.started == true then
 ...
     if self.snd:is_playing(sound_entity.src_eng_start_stop) then
-        engine = 0;
+        force = 0;
     else
         local rpm = self:max_rpm();
         local speed_modulation = kmh/40 + math.abs(rpm/200.0);

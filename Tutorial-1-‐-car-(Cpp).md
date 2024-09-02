@@ -98,7 +98,9 @@ void update_frame(float dt, float engine, float brake, float steering, float par
 ```cpp
 void engine(int flags, uint code, uint channel, int handler_id);
 void reverse(int flags, uint code, uint channel, int handler_id);
+void hand_brake(int flags, uint code, uint channel, int handler_id);
 void emergency_lights(int flags, uint code, uint channel, int handler_id);
+void power(float val, uint code, uint channel, int handler_id);
 void passing_lights(float val, uint code, uint channel, int handler_id);
 void turn_lights(float val, uint code, uint channel, int handler_id);
 void main_lights(float val, uint code, uint channel, int handler_id);
@@ -115,12 +117,14 @@ Declare variables
 ```cpp
 bool started;
 bool emer;
+bool hand_brake_val;
 int eng_dir;
 int left_turn;
 int right_turn;
 int current_camera_mode;
 int previous_cam_mode;
 float braking_power;
+float power_input;
 double time;
 
 iref<ot::geomob> geom = nullptr;
@@ -171,7 +175,7 @@ namespace
 
 ## Define additional functions 
 
-### In function engine 
+### Define function engine 
 
 **"engine"** function will be used to start/stop the vehicle and play sounds associated with it
 
@@ -237,9 +241,8 @@ void tutorial_car_plugin::engine(int flags, uint code, uint channel, int handler
 
 **Note:** An check is used in this function that ensures, that the **sounds** pointer is not null before attempting to use it. Don't forget to protect your mod from crashing due to a null pointer. 
 
-***
 
-### In function reverse 
+### Define function reverse 
 
 **"reverse"** function will be used to change the direction and turn on/off reverse lights.
 
@@ -259,7 +262,19 @@ void tutorial_car_plugin::reverse(int flags, uint code, uint channel, int handle
 }
 ```
 
-### In function emergency_lights 
+### Define function hand_brake
+
+//Function used to toggle hand brake value
+
+```cpp
+void tutorial_car_plugin::hand_brake(int flags, uint code, uint channel, int handler_id)
+{
+	//Bitwise operator XOR (^) used, to switch the value each time, this function is called.
+	this->hand_brake_val == true ? false : true;
+}
+```
+
+### Define function emergency_lights 
 
 **"emergency_lights"** function will be used to turn on/off emergency lights.
 
@@ -271,7 +286,17 @@ void tutorial_car_plugin::emergency_lights(int flags, uint code, uint channel, i
 }
 ```
 
-### In function passing_lights 
+### Define function power
+//Function used to store power input value
+
+```cpp
+void tutorial_car_plugin::power(float val, uint code, uint channel, int handler_id)
+{
+	this->power_input = val;
+}
+```
+
+### Define function passing_lights 
 
 **"passing_lights"** function will be used to turn on/off the passing lights
 
@@ -282,9 +307,10 @@ void tutorial_car_plugin::passing_lights(float val, uint code, uint channel, int
 	light_mask(0xf, val == 1);
 }
 ```
+
 **Note**: this affects first 4 defined lights (because we didn't give an offset as 3. parameter). In this case it will affect 2 front lights and 2 tail lights, because every light is represented as 1 bit and as 1.parameter we used hexadecimal 0x0..0xf which works with 4 bits (0000....1111), we can also use 0x00..0xff which will work with first 8 bits
 
-### In function main_lights 
+### Define function main_lights 
 
 **"main_lights"** function will be used to turn on/off the main lights
 ```cpp
@@ -295,8 +321,8 @@ void tutorial_car_plugin::main_lights(float val, uint code, uint channel, int ha
 ```
 **Note:** Another way to use light mask, is to give light offset (in this case main_light_offset) as 3. parameter, from this offset the light mask will affect next bits/lights
 
-***
-### In function turn_lights 
+
+### Define function turn_lights 
 
 **"turn_lights"** function will be used to toggle turn lights
 ```cpp
@@ -323,7 +349,7 @@ void tutorial_car_plugin::turn_lights(float val, uint code, uint channel, int ha
 }
 ```
 
-### In function open_door 
+### Define function open_door 
 
 **"open_door"** function will be used to open/close door
 
@@ -343,6 +369,8 @@ void tutorial_car_plugin::open_door(float val, uint code, uint channel, int hand
 	this->geom->rotate_joint_orig(bones::driver_door, (val * 1.5f), { 0.f, 0.f, -1.f });
 }
 ```
+
+***
 
 ## In init_chassis
 
@@ -511,6 +539,8 @@ sounds_entity::src_eng_running = add_sound_emitter("exhaust_0_end", 0);
 
 Register **"action handlers"**, which are called, when binded input/object changes it's state.
 
+**Note:** the hand brake and power are handled through script, to avoid bug, where parking brake cannot be engaged right after the power input was released (because by default, the centering is lower, and takes some time, until the value drops to 0).
+
 Register **event** handlers, invoked on key or button press (for example a fire action)
 * **1.parameter - name** - path to input binding (**config_file/group/action**) where: 
 				**"config_file"** - name of **.cfg** file, in which we have the binding defined(these can be found in "**bin/defaults/iomap**" directory, where **vehicle.cfg** is for vehicles, **air.cfg** is for aircraft etc.)
@@ -523,6 +553,7 @@ Register **event** handlers, invoked on key or button press (for example a fire 
 ```cpp
 register_event_handler("vehicle/engine/on", &tutorial_car_plugin::engine);
 register_event_handler("vehicle/engine/reverse", &tutorial_car_plugin::reverse);
+register_event_handler("vehicle/controls/hand_brake", &tutorial_car_plugin::hand_brake);
 register_event_handler("vehicle/lights/emergency", &tutorial_car_plugin::emergency_lights);
 ```
 
@@ -535,6 +566,7 @@ Register **value** handlers, they are receiving a tracked value which is by defa
 * **6.parameter - group** - activation group where the action is assigned (can be enabled/disabled together)
 * **returns** slot id or -1 on fail
 ```cpp
+register_axis_handler("vehicle/controls/power", &tutorial_car_plugin::power, { .minval = 0.f, .maxval = 1.f, .cenvel = 100.f, .vel = 10.f });
 register_axis_handler("vehicle/lights/passing", &tutorial_car_plugin::passing_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
 register_axis_handler("vehicle/lights/main", &tutorial_car_plugin::main_lights, { .minval = 0.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
 register_axis_handler("vehicle/lights/turn", &tutorial_car_plugin::turn_lights, { .minval = -1.f, .maxval = 1.f, .cenvel = 0.f, .vel = 10.f });
@@ -588,12 +620,14 @@ void tutorial_car_plugin::init_vehicle(bool reload)
 {
 	this->started = false;
 	this->emer = false;
+        this->hand_brake_val = true;
 	this->eng_dir = 1;
 	this->left_turn = 0;
 	this->right_turn = 0;
 	this->current_camera_mode = 0;
 	this->previous_cam_mode = 0;
 	this->braking_power = 0.f;
+        this->power_input = 0.f;
 	this->time = 0.0;
 
 	//Get geomob interface
@@ -628,6 +662,21 @@ if (!this->geom || !this->sounds)
 {
 	return;
 }
+```
+
+Rotate/Move pedals
+
+**move_joint_orig** function is used to move joint to given position
+* 1.parameter - joint you want to move
+* 2.parameter - movement axis and direction
+
+```cpp
+// Rotate brake pedal
+float brake_angle = brake * 0.4f;
+this->geom->rotate_joint_orig(bones::brake_pedal, brake_angle, { 1, 0, 0 });
+
+// Move acceleration pedal
+this->geom->move_joint_orig(bones::accel_pedal, { 0, (-this->power_input * 0.02f), (-this->power_input * 0.02f) });
 ```
 
 Get current ground speed, using **"speed"** function
@@ -666,12 +715,6 @@ if (this->previous_cam_mode != this->current_camera_mode)
 }
 ```
 
-Use **"wheel_force"** function to apply propelling force on wheel and move the car
-* **1.parameter** - wheel, you want to affect (takes the wheel ID, in this case, the car has front-wheel drive)
-* **2.parameter** - force, you want to exert on the wheel hub in forward/backward  direction (in Newtons)
-
-**Note:** as "wheel ID", you can also use **-1** to affect **all wheels**
-
 Calculate force, but only if the car has started
 ```cpp
 if (this->started == true)
@@ -679,25 +722,21 @@ if (this->started == true)
 	//Calculate force value, depending on the direction
 	float redux = this->eng_dir >= 0 ? 0.2f : 0.6f;
 	//glm library can be used
-	engine = ENGINE_FORCE * glm::abs(engine);
+	float eng_power = ENGINE_FORCE * this->power_input;
 	float force = (kmh >= 0) == (this->eng_dir >= 0)
-	? engine / (redux * kmh + 1)
-	: engine;
+	? eng_power / (redux * kmh + 1)
+	: eng_power;
 	//simulate resistance
 	force -= FORCE_LOSS;
 	//Make sure, that force can not be negative
-	force = glm::max(0.0f, glm::min(force, engine));
+	force = glm::max(0.0f, glm::min(force, eng_power));
 	//Calculate force and direction, which will be used to add force to wheels
-	engine = force * this->eng_dir;
-
-	//Apply propelling force on wheels
-	this->wheel_force(wheels::FL_wheel, engine);
-	this->wheel_force(wheels::FR_wheel, engine);
+	force *= this->eng_dir;
 
 // code belonging to this statement continues bellow
 ```
 
-Calculate and set volume pitch and gain for src_eng_running emitter
+Calculate and set volume pitch/gain for src_eng_running emitter, release brake and apply propelling force on wheels
 
 Use **"set_pitch"** function to set pitch value on given emitter
 * **1.parameter** - emitter 
@@ -707,7 +746,13 @@ Funciton **"play_loop"** is used to play sound in loop, breaking other sounds
 * **1.parameter** - emitter (source ID)
 * **2.parameter** - sound (sound ID))
 
-Function **"is_playing"** checks, if there is sound playing on given emitter
+Function **"is_playing"** checks, if there is sound playing on given emitter.
+
+**"wheel_force"** applies propelling force on wheels and moves the car
+* **1.parameter** - wheel, you want to affect (takes the wheel ID, in this case, the car has front-wheel drive)
+* **2.parameter** - force, you want to exert on the wheel hub in forward/backward  direction (in Newtons)
+
+**Note:** as "wheel ID", you can also use **-1** to affect **all wheels** or **-2** to affect first 2 defined wheels 
 
 ```cpp
 //Code from above continues here
@@ -715,7 +760,7 @@ Function **"is_playing"** checks, if there is sound playing on given emitter
 	//Move only when there is no sound playing on given emitter (to not be able to move when car is starting, but after the starter sound ends)
 	if (this->sounds->is_playing(sounds_entity::src_eng_start_stop))
 	{
-		engine = 0;
+		force = 0;
 	}
 	else if (!this->sounds->is_looping(sounds_entity::src_eng_running))
 	{
@@ -737,6 +782,16 @@ Function **"is_playing"** checks, if there is sound playing on given emitter
 			this->sounds->play_loop(sounds_entity::src_eng_running, sounds_entity::snd_eng_running);
 		}
 	}
+        
+        //Release the parking brake, when accelerating, while started
+        if (this->hand_brake_val == true && force > 0)
+        {
+	    this->hand_brake_val = false;
+        }
+
+        // Apply propelling force
+        this->wheel_force(wheels::FL_wheel, force);
+        this->wheel_force(wheels::FR_wheel, force);     
 }
 // end of the "if (this->started == true)" statement
 ```
@@ -761,7 +816,7 @@ Set the braking value, which will be applied on wheels, based on the type of bra
 **Note:** originally **"brake"** has value between **0..1**, you have to multiply it by **"BRAKE_FORCE"** to have enough force to brake.
 ```cpp
 //Set the braking value, which will be applied on wheels, based on the type of brake 
-if (parking != 0)
+if (this->hand_brake_val == true)
 {
 	// Apply full braking force when the parking brake is engaged 
 	this->braking_power = BRAKE_FORCE;

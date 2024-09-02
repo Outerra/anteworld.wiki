@@ -269,12 +269,24 @@ wheels.RRwheel = this.add_wheel('wheel_r1', wheel_params ); //rear right wheel (
 
 **Create** [[Action handlers]].
 
+**Note:** the hand brake and power are handled through script, to avoid bug, where parking brake cannot be engaged right after the power input was released, (because by default, the centering is lower, and takes some time, until the value drops to 0)
+
 ```js
 //engine_action function will be called, when engine toggle button is presssed ('E')
 this.register_event("vehicle/engine/on", engine_action);
 
 //reverse_action function will be called, when reverse button is presssed ('R').
 this.register_event("vehicle/engine/reverse", reverse_action);
+
+//Toggle the state of "this.hand_brake_input" each time, the hand brake button ('Space') is pressed  
+this.register_event("vehicle/controls/hand_brake", function(v){
+    this.hand_brake_input ^= 1;
+}); 
+
+//When accelerating (holding 'W' button), store the value of "power" action in "this.power_input"
+this.register_axis("vehicle/controls/power", {minval: 0, center: Infinity}, function(v){
+    this.power_input = v;
+}); 
 ```
 
 **Define** [chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters) (if not defined, they will be set to default parameters).
@@ -301,6 +313,8 @@ function init_vehicle()
 this.started = 0;
 this.eng_dir = 1;
 this.braking_power = 0;
+this.power_input = 0;
+this.hand_brake_input = 1;
 ```
 **Set FPS camera position**
 
@@ -332,7 +346,7 @@ function update_frame(dt, engine, brake, steering, parking)
 let kmh = Math.abs(this.speed() * 3.6);
 ```
 
-**Calculate force and direction** (which will be applied on wheels to move the car, when the car has started) and **apply propelling force on given wheel**.
+**Calculate force and direction** (which will be applied on wheels to move the car, when the car has started), then **release hand brake** and **apply propelling force on given wheel**.
 
 For applying force, use **"wheel_force"** function
 
@@ -347,21 +361,29 @@ if (this.started === 1)
 { 
 	// Calculate force, which will be applied on wheels to move the car
 	let redux = this.eng_dir >= 0 ? 0.2 : 0.6;
-	engine = ENGINE_FORCE * Math.abs(engine);
+	let eng_power = ENGINE_FORCE * this.power_input;
 	// Determine the force value based on whether the car should move forward or backward
-	let force = (kmh >= 0) == (this.eng_dir >= 0) ? (engine / (redux * kmh + 1)) : engine; 
+	let force = (kmh >= 0) == (this.eng_dir >= 0) ? (eng_power / (redux * kmh + 1)) : eng_power; 
 	// Add wind resistance
 	force = force - FORCE_LOSS;
 	// Make sure, that force can not be negative
-	force = Math.max(0.0, Math.min(force, engine));
-	// Calculate force and direction, which will be used to add force to wheels
-	engine = force * this.eng_dir;
+	force = Math.max(0.0, Math.min(force, eng_power));
+	//Multiply with this.eng_dir (will be 1 or -1), to set direction
+	force *= this.eng_dir;
 
-	// Apply propelling force on given wheel
-	this.wheel_force(wheels.FLwheel, engine);
-	this.wheel_force(wheels.FRwheel, engine);
+        //Release the parking brake, when accelerating, while started... 
+        if(this.hand_brake_input !== 0 && force > 0)
+        {
+            this.hand_brake_input = 0;
+        } 
+
+	// Apply propelling force on given wheels
+	this.wheel_force(wheels.FLwheel, force);
+	this.wheel_force(wheels.FRwheel, force);
 }
 ```
+
+**Note:** as **"wheel ID"**, you can also use **-1** to affect **all wheels**, or **-2** to affect **first 2 defined wheels**.
 
 **Define steering sensitivity and the steering**, using **"steer"** function, which steers wheels by given angle
 
@@ -373,16 +395,13 @@ if (this.started === 1)
 steering = steering * 0.3;	
 this.steer(wheels.FLwheel, steering);	// front left wheel
 this.steer(wheels.FRwheel, steering);	// front right wheel
-
-**Note:** as **"wheel ID"**, you can also use **-1** to affect **all wheels**, or **-2** to affect **first 2 defined wheels**.
-
 ```
 
 **Set the braking value, which will be applied on wheels, based on the type of brake** (parking or regular brake)
 
 Originally "**brake**" has value between 0..1, you have to multiply it by "**BRAKE_FORCE**" to have enough force.
 ```js
-if (parking != 0) 
+if(this.hand_brake_input !== 0)
 {    
 	// Apply full braking force when the parking brake is engaged 
 	this.braking_power = BRAKE_FORCE; 
@@ -494,7 +513,7 @@ let brake_dir = {x: 1};
 // Brake pedal rotation angle will depend on the brake value
 let brake_angle = brake * 0.4;	
 // You can also use more than one axis
-let accel_dir = {y: (-engine * 0.02), z: (-engine * 0.02)}
+let accel_dir = {y: (-this.power_input * 0.02), z: (-this.power_input * 0.02)}
 ```
 **Use geomob functions to rotate/move joints**
 
@@ -916,7 +935,7 @@ if (this.started === 1)
 ...
 	if(this.snd.is_playing(sound_entity.src_eng_start_stop))
 	{
-		engine = 0;
+		force = 0;
 	} //If car has started and there isn't active loop on given emitter, play loop
 	else
 	{

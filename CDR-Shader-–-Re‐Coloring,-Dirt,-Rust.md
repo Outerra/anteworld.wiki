@@ -1,34 +1,38 @@
 # CDR Basics
 Outerra now has an advanced shader that allows you to assign colors to parts of your model, and has dynamic dirt and rust, as well.
 
-To use advanced recoloring/weathering features with your model, two things are required:
+To use advanced recoloring/weathering features with your model, three things are required:
 * `CDR` map, where red channel is recoloring mask, green is dirt mask, blue is rust mask.
+* Albedo texture authored in a special way (see Texture setup for recoloring).
 * In the material settings, shader needs to be set to any of the `recolor` family.
 
 For specific use cases, such as complex assets that have overlapping UVs, `CDR2` map that uses model's UV2 channel is also available. If any of the channel on `CDR2` map is present, it takes priority over the normal `CDR`.
 
 # Recoloring
-There are 3 shaders that support recoloring and other features:
-* `recolor8`  (supports up to 8 colors),
-* `recolor7` (supports up to 7 colors, preserves shadows),
-* `recolor6` (supports up to 6 colors, preserves highlights as well as shadows).
-* `recolor3` (most lightweight, supports 3 color channels),
+There are 4 shaders that support recoloring and other features:
+* `recolor8` (supports up to 8 colors), ("r8" in this guide),
+* `recolor7` (supports up to 7 colors, preserves shadows) ("r7" in this guide),
+* `recolor6` (supports up to 6 colors, preserves highlights as well as shadows), ("r6" in this guide),
+* `recolor3` (most lightweight, supports 3 color channels), ("r3" in this guide)
 
 ## Texture setup for recoloring
-To use re-coloring, the textures need to be authored in a special way. 
 
-Firstly, a mask needs to be created to define (all) parts of the texture that would be recolored. This mask should be put into the red channel of the `CDR` map. Black parts of that mask would be unaffected, white parts would be treated by shader as recolorable. 
+Firstly, a mask needs to be created to define (all) parts of the texture that would be recolored. This mask should be put into the red channel of the `CDR` map. Black parts of that mask would be unaffected, white parts (red, once is in the proper channel), would be treated by shader as recolorable. 
+![c_texture](https://github.com/user-attachments/assets/ffec6f6b-a1c6-412e-8fc4-5d17b1e5b406)
+![c](https://github.com/user-attachments/assets/9d55c20e-7899-419f-9bda-4ec2150e5bdd)
 
 Secondly, individual recolorable parts need to be defined on albedo map. That basically means that the part of albedo that doesn't use recoloring mask is treated as a normal albedo, and the part that uses it, is treated as essentially an ID map. The following colors should be used:
 
-* red – `255, 0, 0` 
-* green – `0, 255, 0`
-* blue – `0, 0, 255` 
-* cyan – `0, 255, 255` (`recolor6`, `recolor7` and `recolor8`  only)
-* magenta – `255, 0, 255` (`recolor6`, `recolor7`and `recolor8` only)
-* yellow – `255, 255, 0` (`recolor6`, `recolor7` and `recolor8` only)
-* white – `255, 255, 255` (`recolor7`, `recolor8` only)
-* black – `0, 0, 0` (`recolor8` only) 
+| color   |   RGB values   | Used by shaders |  
+| ------- | -------------- | --------------- |
+| red | `255, 0, 0` | r8, r7, r6, r3  |
+| green | `0, 255, 0` | r8, r7, r6, r3 |
+| blue | `0, 0, 255` | r8, r7, r6, r3 |  
+| cyan | `0, 255, 255`| r8, r7, r6 |
+| magenta | `255, 0, 255` | r8, r7, r6 |
+| yellow | `255, 255, 0` | r8, r7, r6 |
+| white | `255, 255, 255` | r8, r7 |
+| black | `0, 0, 0` | r8 |
 
 `recolor7` shader would to some degree preserve darker color gradients if present on albedo, `recolor6` would preserve lighter tones as well. However, it is advised to keep weathering to the very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
 

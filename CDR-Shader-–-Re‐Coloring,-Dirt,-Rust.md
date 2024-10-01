@@ -10,10 +10,10 @@ For specific use cases, such as complex assets that have overlapping UVs, `CDR2`
 
 # Recoloring
 There are 4 shaders that support recoloring and other features:
-* `recolor8` (supports up to 8 colors), ("r8" in this guide),
-* `recolor7` (supports up to 7 colors, preserves shadows) ("r7" in this guide),
-* `recolor6` (supports up to 6 colors, preserves highlights as well as shadows), ("r6" in this guide),
-* `recolor3` (most lightweight, supports 3 color channels), ("r3" in this guide)
+* `recolor8` (supports up to 8 colors), (also "**r8**" in this guide),
+* `recolor7` (supports up to 7 colors, preserves shadows) (also "**r7**" in this guide),
+* `recolor6` (supports up to 6 colors, preserves highlights as well as shadows), (also "**r6**" in this guide),
+* `recolor3` (most lightweight, supports 3 color channels), (also "**r3**" in this guide)
 
 ## Texture setup for recoloring
 
@@ -31,17 +31,23 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 
 | color   |   RGB values   | Used by shaders |  
 | ------- | -------------- | --------------- |
-| red | `255, 0, 0` | r8, r7, r6, r3  |
-| green | `0, 255, 0` | r8, r7, r6, r3 |
-| blue | `0, 0, 255` | r8, r7, r6, r3 |  
-| cyan | `0, 255, 255`| r8, r7, r6 |
-| magenta | `255, 0, 255` | r8, r7, r6 |
-| yellow | `255, 255, 0` | r8, r7, r6 |
+| red | `255,   0,   0` | r8, r7, r6, r3  |
+| green | `  0, 255,   0` | r8, r7, r6, r3 |
+| blue | `  0,   0, 255` | r8, r7, r6, r3 |  
+| cyan | `  0, 255, 255`| r8, r7, r6 |
+| magenta | `255,   0, 255` | r8, r7, r6 |
+| yellow | `255, 255,   0` | r8, r7, r6 |
 | white | `255, 255, 255` | r8, r7 |
-| black | `0, 0, 0` | r8 |
+| black | `  0,   0,   0` | r8 |
 
 `recolor7` shader would to some degree preserve darker color gradients if present on albedo, `recolor6` would preserve lighter tones as well. However, it is advised to keep weathering to the very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
 
+recolor7:               recolor6:
+
+<p>
+<img width="333" height="250" src= "https://github.com/user-attachments/assets/0d8d6c96-e69c-49bb-9c67-bf3883591495" hspace="10" >
+<img width="333" height="250" src= "https://github.com/user-attachments/assets/2a19302b-ae5f-4cd7-bfd1-eb7cfdb57a43" hspace="10" >
+</p>
 ## Material setup
 In the visual material editor, select appropriate variant of recolor shader and plug in the textures, including `CDR` mask.
 

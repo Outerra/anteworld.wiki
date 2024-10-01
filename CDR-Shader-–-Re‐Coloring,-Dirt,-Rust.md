@@ -19,10 +19,10 @@ There are 4 shaders that support recoloring and other features:
 
 Firstly, a mask needs to be created to define (all) parts of the texture that would be recolored. This mask should be put into the red channel of the `CDR` map. Black parts of that mask would be unaffected, white parts (red, once is in the proper channel), would be treated by shader as recolorable. 
 
-
-<img align="left" width="200" height="200" src=https://github.com/user-attachments/assets/ffec6f6b-a1c6-412e-8fc4-5d17b1e5b406>
-<img align="right" width="200" height="200" src=https://github.com/user-attachments/assets/9d55c20e-7899-419f-9bda-4ec2150e5bdd>
-
+<p>
+<img width="200" height="200" src="https://github.com/user-attachments/assets/ffec6f6b-a1c6-412e-8fc4-5d17b1e5b406" hspace="10" >
+<img width="200" height="200" src="https://github.com/user-attachments/assets/9d55c20e-7899-419f-9bda-4ec2150e5bdd" hspace="10" >
+</p>
 
 
 

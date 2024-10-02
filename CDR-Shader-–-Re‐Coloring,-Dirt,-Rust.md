@@ -97,6 +97,13 @@ Dirt map uses green channel of CDR map. At the moment, the amount of weathering 
 <img width="333" height="250" src="https://github.com/user-attachments/assets/3628e877-640f-4b17-8b2f-ad2aff3dbfec" >
 </p>
 
+<p>
+<img width="250" height="250"src="https://github.com/user-attachments/assets/caf4402e-d9f6-4a85-8432-c72efa4ad154" hspace="10" >
+<img width="250" height="250"src="https://github.com/user-attachments/assets/654849c9-6c29-4b9c-b802-e5eb648af0d6" hspace="10" >
+<img width="250" height="250" src="https://github.com/user-attachments/assets/02b261d3-84e4-4aa2-bb35-8eabe6660d6e" >
+</p>
+
+
 ## Dirt map authoring
 The lighter the tone, the earlier that part of the model is to be covered in dirt. Use a value of 0 (totally black) for parts that you do not want to accumulate any dirt at all. If you wish parts of the model to become dirty only at very high `Dirtiness` levels (about 0.99 - 1.0), the lowest texture color value for that is about 0.032.
 
@@ -125,6 +132,12 @@ Rust map uses blue channel of CDR map. Rust setup is almost identical to Dirt in
 <p>
 <img width="250" height="250"src="https://github.com/user-attachments/assets/404a57e9-c736-461e-abb7-300c09b67a71" hspace="10" >
 <img width="333" height="250" src="https://github.com/user-attachments/assets/484595d9-ab67-4045-a371-81ff362470b7" >
+</p>
+
+<p>
+<img width="250" height="250" src="https://github.com/user-attachments/assets/1421a089-11b2-4d75-9853-fbe49ece66dc" hspace="10" >
+<img width="250" height="250" src="https://github.com/user-attachments/assets/26d1ff2b-ad95-4880-beca-9f9ccd30ef6e" hspace="10" >
+<img width="250" height="250" src="https://github.com/user-attachments/assets/42951446-4c6c-41ce-943d-1e7405e713aa" >
 </p>
 
 For assets that do not benefit from rust, e.g. some buildings, it could essentially be repurposed to serve as a second weathering channel, for example, for moss and algae, by using a profile that has green-ish color for Rust.

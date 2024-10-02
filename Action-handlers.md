@@ -18,6 +18,10 @@ Action handlers are events, which are called, when binded input/object changed i
 
 * **value handlers** - invoked continuously, while the tracked value changes (by **default in -1..1 range**). Additionally, it can define parameters that influence the changes in the value, such as velocity, minimum value, maximum value etc.
 
+**Warning:** value handlers (register_axis, register_handler, etc.) get called with value 0, when the script is loaded/reloaded. 
+
+event handlers (register_event) are not called on script load/reload.
+
 If user has the action bound to a joystick axis, the handler will receive the axis position. 
 
 If it's bound to keyboard or joystick buttons, the value is tracked internally depending on the binding modes and the handler configuration.

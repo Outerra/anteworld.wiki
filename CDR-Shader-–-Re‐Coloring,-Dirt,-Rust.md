@@ -40,6 +40,11 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 | white | `255, 255, 255` | r8, r7 |
 | black | `  0,   0,   0` | r8 |
 
+Be aware that,  when the same mesh has more than one color, there can be seams between them (it won't look ingame exactly as the original texture); look at the blue line between magenta and cyan, in this example. Planify your model carefully, to avoid have those colors toghether.
+
+<p>
+<img width="866" height="439" src= "https://github.com/user-attachments/assets/b3c12937-7ae3-4a7b-ade6-b32d03af5f47">
+</p>
 
 `recolor8` shader gives us the greatest variety for our models, by handling all available colors.
 
@@ -98,11 +103,10 @@ Dirt map uses green channel of CDR map. At the moment, the amount of weathering 
 </p>
 
 <p>
-<img width="250" height="250"src="https://github.com/user-attachments/assets/caf4402e-d9f6-4a85-8432-c72efa4ad154" hspace="10" >
-<img width="250" height="250"src="https://github.com/user-attachments/assets/654849c9-6c29-4b9c-b802-e5eb648af0d6" hspace="10" >
-<img width="250" height="250" src="https://github.com/user-attachments/assets/02b261d3-84e4-4aa2-bb35-8eabe6660d6e" >
+<img width="250" height="250"src="https://github.com/user-attachments/assets/a882e4d9-3587-4c1c-bf81-8e3356746c53" hspace="10" >
+<img width="250" height="250"src="https://github.com/user-attachments/assets/dcd3a97d-afa3-4d8a-9939-e1a4bbd45991" hspace="10" >
+<img width="250" height="250" src="https://github.com/user-attachments/assets/67921da5-2aa0-49e0-afb3-8917dc86cfde" >
 </p>
-
 
 ## Dirt map authoring
 The lighter the tone, the earlier that part of the model is to be covered in dirt. Use a value of 0 (totally black) for parts that you do not want to accumulate any dirt at all. If you wish parts of the model to become dirty only at very high `Dirtiness` levels (about 0.99 - 1.0), the lowest texture color value for that is about 0.032.
@@ -111,7 +115,11 @@ The lighter the tone, the earlier that part of the model is to be covered in dir
 
 *Use that slider in Levels tool in Substance Painter for adjustment*
 
-Generally, smoother dirt gradients tend to look better with our shader. Aim for a slightly stylized look as hyper-realistic dirt is nearly impossible to achieve.
+It is advised to use the full range to ensure softer transitions, and have high contrast details along the surfaces, to ensure both colors are used all the time, avoiding uniform and monotonous surfaces, especially when using high dirt/rust values.
+
+<p>
+<img width="720" height="405"src= "https://github.com/user-attachments/assets/f939d477-2df4-4526-a9a9-c94b2eaa29e7" >
+</p>
 
 ## Dirt advanced setup / fine-tuning
 There are several parameters that are available to fine-tune the look of the dirt on your model.
@@ -135,9 +143,9 @@ Rust map uses blue channel of CDR map. Rust setup is almost identical to Dirt in
 </p>
 
 <p>
-<img width="250" height="250" src="https://github.com/user-attachments/assets/1421a089-11b2-4d75-9853-fbe49ece66dc" hspace="10" >
-<img width="250" height="250" src="https://github.com/user-attachments/assets/26d1ff2b-ad95-4880-beca-9f9ccd30ef6e" hspace="10" >
-<img width="250" height="250" src="https://github.com/user-attachments/assets/42951446-4c6c-41ce-943d-1e7405e713aa" >
+<img width="250" height="250" src="https://github.com/user-attachments/assets/3db41e16-3d4e-4911-994f-ce77d7a33041" hspace="10" >
+<img width="250" height="250" src="https://github.com/user-attachments/assets/65cd1ca0-4dac-4d97-8e26-b337eedba5b3" hspace="10" >
+<img width="250" height="250" src="https://github.com/user-attachments/assets/76ec674e-388f-4d9f-8d1b-b776dc71f30f" >
 </p>
 
 For assets that do not benefit from rust, e.g. some buildings, it could essentially be repurposed to serve as a second weathering channel, for example, for moss and algae, by using a profile that has green-ish color for Rust.

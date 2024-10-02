@@ -47,28 +47,41 @@ Welcome to the Outerra wiki!
 * [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance%20Painter)
 * [Dynamic recoloring and weathering](https://github.com/Outerra/anteworld/wiki/CDR-Shader-%E2%80%93-Re%E2%80%90Coloring,-Dirt,-Rust)
 
-## Model parameters & handlers
-* [Vehicle chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters)
-* [Wheel parameters](https://github.com/Outerra/anteworld/wiki/wheel-structure)
+## For all models
+* [Geomob interface](https://github.com/Outerra/anteworld/wiki/geomob-interface)
 * [Light parameters](https://github.com/Outerra/anteworld/wiki/light_params)
-* [Watercraft parameters](https://github.com/Outerra/anteworld/wiki/Watercraft-parameters)
 * [Control elements parameters](https://github.com/Outerra/anteworld/wiki/Input-system)
 * [Action handlers](https://github.com/Outerra/anteworld/wiki/Action-handlers)
+* [Displays](https://github.com/Outerra/anteworld/wiki/Displays)
 
 ## Vehicles
-* [Vehicle_script interface](https://github.com/Outerra/anteworld/wiki/vehicle_script-interface)
-* [Displays](https://github.com/Outerra/anteworld/wiki/Displays)
+* [Vehicle_script](https://github.com/Outerra/anteworld/wiki/vehicle_script)
+* [Vehicle chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters)
+* [Wheel parameters](https://github.com/Outerra/anteworld/wiki/wheel-structure)
 * [Connecting vehicles](https://github.com/Outerra/anteworld/wiki/Connecting-vehicles)
 * [Wheel run-time data](https://github.com/Outerra/anteworld/wiki/wheel_data)
 
 ## Aircrafts
-* [Aircraft_script interface](https://github.com/Outerra/anteworld/wiki/Aircraft_script)
+* [Aircraft_script](https://github.com/Outerra/anteworld/wiki/Aircraft_script)
 * [JSBSim & Aeromatic](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic)
 * [JSBSim properties](https://github.com/Outerra/anteworld/wiki/JSBSim-properties)
 
+## Watercraft
+* [Watercraft parameters](https://github.com/Outerra/anteworld/wiki/Watercraft-parameters)
+
 ## Character
+* [Charob script](https://github.com/Outerra/anteworld/wiki/charob_script)
 * [About character](https://github.com/Outerra/anteworld/wiki/Character:-About)
 * [Basic setup](https://github.com/Outerra/anteworld/wiki/Character:-Setup)
+
+## Game objects
+* [Gameob script](https://github.com/Outerra/anteworld/wiki/gameob_script)
+
+## Objects
+* [Object interface](https://github.com/Outerra/anteworld/wiki/object-interface)
+
+## Sketch & canvas
+* [Canvas interface](https://github.com/Outerra/anteworld/wiki/canvas-interface)
 
 ## Animations
 * [Animation API](https://github.com/Outerra/anteworld/wiki/Animation-API)
@@ -85,11 +98,14 @@ Welcome to the Outerra wiki!
 * [Vehicle IK - steering wheel](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
 * [Brejlovec - interaction guide](https://github.com/Outerra/anteworld/wiki/Brejlovec-%E2%80%90-interaction-guide)
 
+## Game menus (UI)
+* [Entity properties](https://github.com/Outerra/anteworld/wiki/Entity-properties)
+
 ## Misc
 * [Message logging](https://github.com/Outerra/anteworld/wiki/Message-logging)
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
 * [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)
 * [Intergen](https://github.com/Outerra/anteworld/wiki/Intergen)
-* [Entity properties](https://github.com/Outerra/anteworld/wiki/Entity-properties)
+* [Explosions interface](https://github.com/Outerra/anteworld/wiki/explosions-interface)
 

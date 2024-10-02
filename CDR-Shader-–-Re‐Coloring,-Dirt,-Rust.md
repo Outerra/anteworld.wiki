@@ -21,7 +21,7 @@ Firstly, a mask needs to be created to define (all) parts of the texture that wo
 
 <p>
 <img width="250" height="250"src="https://github.com/user-attachments/assets/ffec6f6b-a1c6-412e-8fc4-5d17b1e5b406" hspace="10" >
-<img width="333" height="250" src="https://github.com/user-attachments/assets/9d55c20e-7899-419f-9bda-4ec2150e5bdd" hspace="10" >
+<img width="333" height="250" src="https://github.com/user-attachments/assets/9d55c20e-7899-419f-9bda-4ec2150e5bdd" >
 </p>
 
 
@@ -92,6 +92,11 @@ Don’t forget to save the changes you made both in the material and in the Reco
 # Dirt
 Dirt map uses green channel of CDR map. At the moment, the amount of weathering the model has is controlled manually via `Dirtiness` slider. Dirt uses 2 material values (light and dark), with shader producing a gradient between the two depending on the settings.
 
+<p>
+<img width="250" height="250"src="https://github.com/user-attachments/assets/4ede444c-79e7-4201-a8a7-bbfa3e1b36f6" hspace="10" >
+<img width="333" height="250" src="https://github.com/user-attachments/assets/3628e877-640f-4b17-8b2f-ad2aff3dbfec" >
+</p>
+
 ## Dirt map authoring
 The lighter the tone, the earlier that part of the model is to be covered in dirt. Use a value of 0 (totally black) for parts that you do not want to accumulate any dirt at all. If you wish parts of the model to become dirty only at very high `Dirtiness` levels (about 0.99 - 1.0), the lowest texture color value for that is about 0.032.
 
@@ -115,7 +120,12 @@ Those are:
 Those parameters are stored in the model's `objdef` per color variant.
 
 # Rust
-Rust setup is almost identical to Dirt in terms of setup, except it doesn't allow to change its Opacity per model variant.
+Rust map uses blue channel of CDR map. Rust setup is almost identical to Dirt in terms of setup, except it doesn't allow to change its Opacity per model variant.
+
+<p>
+<img width="250" height="250"src="https://github.com/user-attachments/assets/404a57e9-c736-461e-abb7-300c09b67a71" hspace="10" >
+<img width="333" height="250" src="https://github.com/user-attachments/assets/484595d9-ab67-4045-a371-81ff362470b7" >
+</p>
 
 For assets that do not benefit from rust, e.g. some buildings, it could essentially be repurposed to serve as a second weathering channel, for example, for moss and algae, by using a profile that has green-ish color for Rust.
 

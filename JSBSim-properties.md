@@ -1,5 +1,7 @@
 **Warning:** Not all properties, listed in the [JSBSim reference manual](https://jsbsim.sourceforge.net/JSBSimReferenceManual.pdf), work in **Outerra**. You can find verified JSBSim properties on this page.
 
+**Note:** The **JSBSim structure** property tree commonly includes a **"root-node"**, **"sub-nodes"** (like subdirectories) and **"end-nodes"** (properties).
+
 # Propulsion
 ```
 /engine[0] - First engine. Replace "0" with desired engine number.
@@ -11,37 +13,38 @@
 | **propulsion/magneto_cmd**     | Command to activate/deactivate magneto | this.jsbsim['propulsion/magneto_cmd']       | Setter |
 | **propulsion/starter_cmd**     | Command to activate/deactivate starter | this.jsbsim['propulsion/starter_cmd']       | Setter |
 
-### Other commands
-| Property                       | Description                      | Usage                                             | Type   |
-|--------------------------------|----------------------------------|---------------------------------------------------|--------|
-| **propulsion/refuel**          | Command to refuel (6000 lbs per minute) | this.jsbsim['propulsion/refuel']           | Setter |
-| **propulsion/fuel_dump**       | Command to dump fuel from all tanks | this.jsbsim['propulsion/fuel_dump']            | Setter |
-
 
 ### General
 
+**[x]** - engine number
+
 | Property                                | Description                              | Units  | Usage                                             | Type   |
 |-----------------------------------------|------------------------------------------|--------|---------------------------------------------------|--------|
-| **propulsion/engine[0]/thrust-lbs**     | Thrust                                   | lbs    | this.jsbsim['propulsion/engine[0]/thrust-lbs']    | Getter |
-| **propulsion/tank[0]/contents-lbs**     | Fuel content in selected tank            | lbs    | this.jsbsim['propulsion/tank[0]/contents-lbs']    | Getter |
+| **propulsion/engine[x]/thrust-lbs**     | Thrust                                   | lbs    | this.jsbsim['propulsion/engine[x]/thrust-lbs']    | Getter |
+| **propulsion/tank[x]/contents-lbs**     | Fuel content in selected tank            | lbs    | this.jsbsim['propulsion/tank[x]/contents-lbs']    | Getter |
 | **propulsion/total-fuel-lbs**           | Total amount of fuel                     | lbs    | this.jsbsim['propulsion/total-fuel-lbs']          | Getter |
 | **propulsion/tat-r**                    | Total temperature, isentropic flow       | ºR     | this.jsbsim['propulsion/tat-r']                   | Getter |
 | **propulsion/tat-c**                    | Total temperature, isentropic flow       | ºC     | this.jsbsim['propulsion/tat-c']                   | Getter |
 | **propulsion/pt-lbs_sqft**              | Total pressure                           | sqft   | this.jsbsim['propulsion/pt-lbs_sqft']             | Getter |
+| **propulsion/engine[x]/engine-rpm**     | Engine revolutions                       | RPM    | this.jsbsim['propulsion/engine[0]/engine-rpm']    | Getter |
+| **propulsion/engine[x]/propeller-rpm**  | Propeller revolutions                    | RPM    | this.jsbsim['propulsion/engine[0]/propeller-rpm'] | Getter |
+| **propulsion/engine[x]/power-hp**       | Engine power                             | HP     | this.jsbsim['propulsion/engine[0]/power-hp']      | Getter |
+| **propulsion/engine[x]/map-pa**         | Manifold absolute pressure               | pa     | this.jsbsim['propulsion/engine[0]/map-pa']        | Getter |
+| **propulsion/engine[x]/map-inhg**       | Manifold absolute pressure               | inHg   | this.jsbsim['propulsion/engine[0]/map-inhg']      | Getter |
+| **propulsion/engine[x]/oil-pressure-psi** | Oil pressure                           | psi    | this.jsbsim['propulsion/engine[0]/oil-pressure-psi'] | Getter |
+| **propulsion/engine[x]/oil-temperature-degF** | Oil temperature                      | ºF     | this.jsbsim['propulsion/engine[0]/oil-temperature-degF'] | Getter |
+| **propulsion/engine[x]/egt-degF**       | Exhaust gas temperature                  | ºF     | this.jsbsim['propulsion/engine[0]/egt-degF']      | Getter |
+| **propulsion/engine[x]/cht-degF**       | Cylinder head temperature                | ºF     | this.jsbsim['propulsion/engine[0]/cht-degF']      | Getter |
+| **propulsion/engine[x]/fuel_isolation-cock**       | Fuel isolation valve               |  0/1    | this.jsbsim['propulsion/engine[x]/fuel_isolation-cock']      | Setter |
+| **propulsion/engine[x]/boost-pump**       | Boost pump              |  0/1    | this.jsbsim['propulsion/engine[x]/boost-pump']      | Setter |
+| **propulsion/priming-cock**       | Priming cock             |  0/1    | this.jsbsim['propulsion/priming-cock']      | Setter |
+| **propulsion/engine[x]/rpm_governor-cmd**       | RPM governor             |  number (e.g. 2500)    | this.jsbsim['propulsion/engine[x]/rpm_governor-cmd']      | Setter |
+| **propulsion/engine[x]/starter-norm**       | Starter command             |  0-1    | this.jsbsim['propulsion/engine[x]/starter-norm']      | Setter |
+| **propulsion/engine[x]/starter-mesh**       | Mesh command          |  0-1    | this.jsbsim['propulsion/engine[x]/starter-mesh']      | Setter |
+| **propulsion/engine[x]/AFR-cmd**       | Air-fuel ratio         |  number (e.g. 8-17)    | this.jsbsim['propulsion/engine[x]/AFR-cmd']      | Setter |
+| **propulsion/engine[x]/cooling-factor**       | Cooling factor        |  number (e.g. 1.24-2)    | this.jsbsim['propulsion/engine[x]/cooling-factor']      | Setter |
 
 
-### Piston engine specific
-| Property                                | Description                              | Units  | Usage                                             | Type   |
-|-----------------------------------------|------------------------------------------|--------|---------------------------------------------------|--------|
-| **propulsion/engine[0]/engine-rpm**     | Engine revolutions                       | RPM    | this.jsbsim['propulsion/engine[0]/engine-rpm']    | Getter |
-| **propulsion/engine[0]/propeller-rpm**  | Propeller revolutions                    | RPM    | this.jsbsim['propulsion/engine[0]/propeller-rpm'] | Getter |
-| **propulsion/engine[0]/power-hp**       | Engine power                             | HP     | this.jsbsim['propulsion/engine[0]/power-hp']      | Getter |
-| **propulsion/engine[0]/map-pa**         | Manifold absolute pressure               | pa     | this.jsbsim['propulsion/engine[0]/map-pa']        | Getter |
-| **propulsion/engine[0]/map-inhg**       | Manifold absolute pressure               | inHg   | this.jsbsim['propulsion/engine[0]/map-inhg']      | Getter |
-| **propulsion/engine[0]/oil-pressure-psi** | Oil pressure                           | psi    | this.jsbsim['propulsion/engine[0]/oil-pressure-psi'] | Getter |
-| **propulsion/engine[0]/oil-temperature-degF** | Oil temperature                      | ºF     | this.jsbsim['propulsion/engine[0]/oil-temperature-degF'] | Getter |
-| **propulsion/engine[0]/egt-degF**       | Exhaust gas temperature                  | ºF     | this.jsbsim['propulsion/engine[0]/egt-degF']      | Getter |
-| **propulsion/engine[0]/cht-degF**       | Cylinder head temperature                | ºF     | this.jsbsim['propulsion/engine[0]/cht-degF']      | Getter |
 
 
 ### Turbine & Turboprop engine specific
@@ -50,7 +53,16 @@
 | **propulsion/engine[0]/n1**             | Nozzle 1                                 | -      | this.jsbsim['propulsion/engine[0]/n1']            | Getter |
 | **propulsion/engine[0]/n2**             | Nozzle 2                                 | -      | this.jsbsim['propulsion/engine[0]/n2']            | Getter |
 
+### Other commands
+| Property                       | Description                      | Usage                                             | Type   |
+|--------------------------------|----------------------------------|---------------------------------------------------|--------|
+| **propulsion/refuel**          | Command to refuel (6000 lbs per minute) | this.jsbsim['propulsion/refuel']           | Setter |
+| **propulsion/fuel_dump**       | Command to dump fuel from all tanks | this.jsbsim['propulsion/fuel_dump']            | Setter |
+
+
 # Velocities
+
+
 | Property                                | Description                              | Units  | Usage                                             | Type   |
 |-----------------------------------------|------------------------------------------|--------|---------------------------------------------------|--------|
 | **velocities/vc-kts**                   | Airspeed                                 | kts    | this.jsbsim['velocities/vc-kts']                  | Getter |
@@ -78,7 +90,7 @@
 # Gears
 
 ```
-gear/unit[0] - First wheel. Replace "0" with desired wheel number.
+**[x]** - gear number
 ```
 ### Commands
 
@@ -90,14 +102,14 @@ gear/unit[0] - First wheel. Replace "0" with desired wheel number.
 
 | Property                                | Description                              | Units  | Usage                                             | Type   |
 |-----------------------------------------|------------------------------------------|--------|---------------------------------------------------|--------|
-| **gear/unit[0]/steering-angle-deg**     | Angle of the first wheel                 | deg    | this.jsbsim['gear/unit[0]/steering-angle-deg']    | Getter |
+| **gear/unit[x]/steering-angle-deg**     | Angle of the first wheel                 | deg    | this.jsbsim['gear/unit[x]/steering-angle-deg']    | Getter |
 | **gear/gear-pos-norm**                  | Gear position (retracted/extended)       | deg    | this.jsbsim['gear/gear-pos-norm']                 | Getter |
-
-### Other
-
-| Property                                | Description                              | Units  | Usage                                             | Type   |
-|-----------------------------------------|------------------------------------------|--------|---------------------------------------------------|--------|
 | **gear/num-units**                      | Number of gear units ("BOGEY" + "STRUCTURE" types) | deg    | this.jsbsim['gear/num-units']                     | Getter |
+| **gear/unit[x]/wheel-speed-fps**                      | Wheel speed | ft per s    | this.jsbsim['gear/unit[x]/wheel-speed-fps']                     | Getter |
+| **propulsion/engine[x]/power-hp**                      | Engine power | hp    | this.jsbsim['propulsion/engine[x]/power-hp']                     | Getter |
+
+
+
 
 
 # FCS
@@ -114,6 +126,8 @@ Property    |	Description    |	Usage    | Type
 **fcs/center-brake-cmd-norm** | Center brake command  |	this.jsbsim['fcs/center-brake-cmd-norm'] | Setter
 **fcs/left-brake-cmd-norm** | Left brake command  |	this.jsbsim['fcs/left-brake-cmd-norm'] | Setter
 **fcs/right-brake-cmd-norm** | Right brake command  |	this.jsbsim['fcs/right-brake-cmd-norm'] | Setter
+**fcs/turbo-cmd-norm[x]** | Turbo command (x is number on engine in multi-engine aircraft) |	this.jsbsim['fcs/turbo-cmd-norm[x]'] | Setter
+
 
 #### Adding properties to separate engines
 You can set property to only **one engine**, by adding **[x]** at the end of property name, where **"x"** is the index of the engine. 

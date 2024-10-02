@@ -40,13 +40,21 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 | white | `255, 255, 255` | r8, r7 |
 | black | `  0,   0,   0` | r8 |
 
-`recolor7` shader would to some degree preserve darker color gradients if present on albedo, `recolor6` would preserve lighter tones as well. However, it is advised to keep weathering to the very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
+
+`recolor8` shader gives us the greatest variety for our models, by handling all available colors.
+
+<p>
+<img width="333" height="250" src= "https://github.com/user-attachments/assets/506ec311-d0e1-4495-b241-0ce962488a0f" >
+</p>
+
+By excluding black color in the list of those that can be colorable, `recolor7` shader would, to some degree, preserve darker color gradients if present on albedo; by excluding also white color, `recolor6` would preserve lighter tones as well. However, if such tones are meant to look like weathering, it is advised to keep to them to very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
+Here we can see how the look of the fibers in the fabric, can be enhanced with the use of these shaders.
 
 recolor7:               recolor6:
 
 <p>
 <img width="333" height="250" src= "https://github.com/user-attachments/assets/0d8d6c96-e69c-49bb-9c67-bf3883591495" hspace="10" >
-<img width="333" height="250" src= "https://github.com/user-attachments/assets/2a19302b-ae5f-4cd7-bfd1-eb7cfdb57a43" hspace="10" >
+<img width="333" height="250" src= "https://github.com/user-attachments/assets/2a19302b-ae5f-4cd7-bfd1-eb7cfdb57a43" >
 </p>
 ## Material setup
 In the visual material editor, select appropriate variant of recolor shader and plug in the textures, including `CDR` mask.

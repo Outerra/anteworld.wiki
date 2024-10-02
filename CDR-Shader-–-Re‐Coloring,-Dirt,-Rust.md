@@ -40,7 +40,7 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 | white | `255, 255, 255` | r8, r7 |
 | black | `  0,   0,   0` | r8 |
 
-Be aware that,  when the same mesh has more than one color, there can be seams between them (it won't look ingame exactly as the original texture); look at the blue line between magenta and cyan, in this example. Planify your model carefully, to avoid have those colors toghether.
+Be aware that,  when the same mesh has more than one color, there can be seams between them (it won't look ingame exactly as the original texture); look at the blue line between magenta and cyan, in this example. Planify your model carefully, to avoid having those colors toghether.
 
 <p>
 <img width="866" height="439" src= "https://github.com/user-attachments/assets/b3c12937-7ae3-4a7b-ade6-b32d03af5f47">

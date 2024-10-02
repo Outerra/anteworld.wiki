@@ -64,6 +64,10 @@ Action handlers are events, which are called, when binded input/object changed i
 
 For more information, see [[Action handlers]].
 
+**Warning:** value handlers (register_axis, register_handler, etc.) get called with value 0, when the script is loaded/reloaded. 
+
+event handlers (register_event) are not called on script load/reload.
+
 When using action handlers in Javascript, you have two options for specifying the **"handler"** function:
 
 * **Using an existing function:** you can provide the name of an existing function
@@ -500,7 +504,7 @@ this.register_axis("vehicle/controls/open", {minval:0, maxval: 1, center:0, vel:
 
 **"get_geomob"** function is used to get geometry interface
 
-**parameter** - ID of geometry object (default 0, which is the main body)
+**parameter** - ID of geometry object (default 0, which represents main body)
 ```js
 this.geom = this.get_geomob(0);	
 ```
@@ -923,7 +927,7 @@ Function **"set_pitch"** is used, to set pitch value on given emitter
 
 **2.parameter** - pitch value (this will affect all sounds emitted from this emitter)
 
-Function **"play_loop"**is used, to play sound in loop, breaking previous sounds
+Function **"play_loop"** is used, to play sound in loop, breaking previous sounds
 
 **1.parameter** - emitter (source ID)
 

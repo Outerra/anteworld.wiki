@@ -582,6 +582,10 @@ register_axis_handler("vehicle/controls/open", &tutorial_car_plugin::open_door, 
 * **uint8 positions** - number of positions between min and max values including the endpoints, 0 = no stepping mode
 * **uint8 extra_channels** - optional number of extra channels (multiple engines etc)
 
+**Warning:** value handlers (register_axis, register_handler, etc.) get called with value 0, when the script is loaded/reloaded. 
+
+event handlers (register_event) are not called on script load/reload.
+
 You can find more about **action handlers** [here](https://github.com/Outerra/anteworld/wiki/Action-handlers)
 
 Return chassis parameters
@@ -614,6 +618,11 @@ Function **"set_fps_camera_pos"** is used to set the camera position, when FPS m
 * **2. parameter** - bone/joint id (optional), to set fps camera position to joint position 
 * **3. parameter** - joint rotation mode (if the offset should be set based on joint orientation or not, where 0 - Enabled, 1 - Disabled )
 	
+**Get instance geometry interface**, which will be used for current instance (to rotate bone, move bone, etc. )
+
+Funciton **"get_geomob"** is used to get instance geometry interface
+
+**parameter** - ID of geometry object (default 0, which represents main body)
 
 ```cpp
 void tutorial_car_plugin::init_vehicle(bool reload)

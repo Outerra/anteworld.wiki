@@ -69,6 +69,10 @@ Action handlers are events, which are called, when binded input/object changed i
 
 You can find information about action handlers [here](https://github.com/Outerra/anteworld/wiki/Action-handlers).
 
+**Warning:** value handlers (register_axis, register_handler, etc.) get called with value 0, when the script is loaded/reloaded. 
+
+event handlers (register_event) are not called on script load/reload.
+
 When using action handlers in Lua, you have to specify the **"handler"**, using an existing function:
 
 ```lua
@@ -147,12 +151,6 @@ function ot.vehicle_script:simulation_step(dt)
 end
 ```
 
-**Note:** for debugging purposes, you can use **"log()"** to write info on console. For example, in **"update_frame"** function, you can write the brake value on console each frame.
-
-```lua
-log("Brake value: " .. brake); 
-```
-
 # Version 1 - Moving
 
 ### In .objdef file
@@ -212,7 +210,7 @@ end
 ### Create function reverse_action
 This function will change the direction when reverse button is pressed ( in this case 'R').
 
-Can take "**v**" as parameter through action handler (not used in this function).
+Can take "**v**" as parameter through action handler.
 
 ```lua
 function reverse_action(self, v)
@@ -354,6 +352,7 @@ end
 
 **Define local variable and and get current speed**, using **"speed"** function, that returns current speed in m/s (multiplied by 3.6 to get km/h) 
 ```lua
+//We want to get the absolute value, so the speedometer cannot go under 0
 local kmh = math.abs(self:speed() * 3.6);
 ```
 
@@ -516,7 +515,7 @@ self:register_axis("vehicle/controls/open", {minval = 0, maxval = 1, center = 0,
 
 **"get_geomob"** function is used to get instance geometry interface
 
-**parameter** - ID of geometry object (default 0)
+**parameter** - ID of geometry object (default 0, which represents main body)
 ```lua
 self.geom = self:get_geomob(0);	
 ```
@@ -700,7 +699,7 @@ light_entity.rev_mask = bit.lshift(3, rev_light_offset);
 ```
 **Add turn signal lights**, we want lights on the side of the car to glow, when we hit the corresponding turn signal button (left or right) (in this case, the value is written in **hexadecimal** system )
 
-In this case I used **"add_point_light"** function, because we don't need this light to shine in specific direction.
+In this case the **"add_point_light"** function is used, because there is no need for the light to shine in specific direction.
 	
 **add_point_light** also takes position and light properties as parameters, same as **add_spot_light**, but without direction.
 ```lua
@@ -739,8 +738,7 @@ self:register_axis("vehicle/lights/turn", {minval = -1, maxval = 1, vel = 10, ce
 
 -- Handle this action, when emergency lights buttons are pressed ('Shift' + 'W')
 self:register_event("vehicle/lights/emergency", emergency_lights_action);
-```
-```
+
 ***
 ### In function init_vehicle
 **Initialize additional variables**

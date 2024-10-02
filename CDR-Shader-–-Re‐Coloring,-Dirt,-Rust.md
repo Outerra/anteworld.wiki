@@ -44,10 +44,12 @@ Secondly, individual recolorable parts need to be defined on albedo map. That ba
 `recolor8` shader gives us the greatest variety for our models, by handling all available colors.
 
 <p>
-<img width="333" height="250" src= "https://github.com/user-attachments/assets/506ec311-d0e1-4495-b241-0ce962488a0f" >
+<img width="333" height="250" src= "https://github.com/user-attachments/assets/506ec311-d0e1-4495-b241-0ce962488a0f" hspace="10" >
+<img width="433" height="250" src= "https://github.com/user-attachments/assets/0a670555-d13a-4628-97ba-4621d006a217">
 </p>
 
 By excluding black color in the list of those that can be colorable, `recolor7` shader would, to some degree, preserve darker color gradients if present on albedo; by excluding also white color, `recolor6` would preserve lighter tones as well. However, if such tones are meant to look like weathering, it is advised to keep to them to very minimum on recolorable parts when authoring those textures and basically treat them as color IDs only.
+
 Here we can see how the look of the fibers in the fabric, can be enhanced with the use of these shaders.
 
 recolor7:               recolor6:
@@ -56,10 +58,19 @@ recolor7:               recolor6:
 <img width="333" height="250" src= "https://github.com/user-attachments/assets/0d8d6c96-e69c-49bb-9c67-bf3883591495" hspace="10" >
 <img width="333" height="250" src= "https://github.com/user-attachments/assets/2a19302b-ae5f-4cd7-bfd1-eb7cfdb57a43" >
 </p>
+
+`recolor3` shader can handle soft transitions, like the blured cammo texture in the rear canvas, in this example.
+
+<p>
+<img width="333" height="250" src= "https://github.com/user-attachments/assets/304b77e6-a501-43b4-a79a-2f45ad3d11aa" hspace="10" >
+<img width="433" height="250" src= "https://github.com/user-attachments/assets/9841d56f-cc7a-4512-861a-0fc8f2c82372" >
+</p>
+
 ## Material setup
 In the visual material editor, select appropriate variant of recolor shader and plug in the textures, including `CDR` mask.
 
 ![image](https://github.com/user-attachments/assets/482f73b4-b4ac-4a7d-995b-86946b35a6ad)
+
 
 After that, go to Recoloring tab. This will allow you to create a color table to assign various material properties for each color ID that you have assigned on your albedo map. 
 

@@ -1,5 +1,8 @@
 Tutorial on how to make basic car using JavaScript.
 
+![image](https://github.com/user-attachments/assets/dea2fc54-938b-4e6e-a232-df47003d430e)
+
+
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_js/packages/tutorial_car_js](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_js/packages/tutorial_car_js) folder. 
 
 

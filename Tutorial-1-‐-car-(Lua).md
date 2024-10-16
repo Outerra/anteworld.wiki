@@ -1,5 +1,8 @@
 Tutorial on how to make basic car using Lua.
 
+![image](https://github.com/user-attachments/assets/51ce1421-8def-4731-b157-9f307c0a3aa2)
+
+
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_lua/packages/tutorial_car_lua](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_lua/packages/tutorial_car_lua) folder. 
 
 # Version 0 - Info

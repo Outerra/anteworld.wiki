@@ -1,12 +1,17 @@
 Tutorial on how to make basic **C++** car.
 
+![image](https://github.com/user-attachments/assets/dd0bccf9-c984-424b-bd12-c7d401d8c3fc)
+
+
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_cpp/packages/tutorial_car_plugin](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_cpp/packages/tutorial_car_plugin) folder. 
 
 # Mod files
 
 You can find tutorial on mod files [here](https://github.com/Outerra/anteworld/wiki/tutorial-%E2%80%90-mod-files#for-c-project)
 
-**Warning:** mods working with models (in this case, we are working with car model), need to have the files located under **"packages"** folder (example: Outerra World Sandbox\mods\example_models_cpp\packages\tutorial_car_cpp)
+**Warning:** mods working with models (in this case, we are working with car model), need to have the files located under **"packages"** folder 
+
+(example: Outerra World Sandbox\mods\example_models_cpp\packages\tutorial_car_cpp)
 
 # Creating project
 You can find tutorial, on how to create and set project properties [here](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
@@ -94,7 +99,7 @@ void init_vehicle(bool reload) override;
 void update_frame(float dt, float engine, float brake, float steering, float parking) override;
 ``` 
 
-**Declare additional functions **
+**Declare additional functions**
 ```cpp
 void engine(int flags, uint code, uint channel, int handler_id);
 void reverse(int flags, uint code, uint channel, int handler_id);
@@ -140,7 +145,7 @@ Include header file, belonging to this .cpp file
 ```
 Static members must be defined outside class body.
 
-For debugging,it's better to define them to ***-1**.
+For debugging,it's better to define them to **-1**.
 ```cpp
 int wheels::FL_wheel = -1;
 int wheels::FR_wheel = -1;
@@ -183,7 +188,7 @@ Function **"set_gain"** is used, to set gain value on given emitter
 * **1.parameter** - emitter
 * **2.parameter** - gain value(this will affect all sounds emitted from this emitter)
 
-Function *"*set_ref_distance"** is used, to set reference distance on given emitter (how far should the sounds be heard)
+Function **"set_ref_distance"** is used, to set reference distance on given emitter (how far should the sounds be heard)
 * **1.parameter** - emitter
 * **2.parameter** - reference distance value(this will affect all sounds emitted from this emitter)
 	
@@ -287,7 +292,7 @@ void tutorial_car_plugin::emergency_lights(int flags, uint code, uint channel, i
 ```
 
 ### Define function power
-//Function used to store power input value
+Function used to store power input value
 
 ```cpp
 void tutorial_car_plugin::power(float val, uint code, uint channel, int handler_id)

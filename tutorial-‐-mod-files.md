@@ -50,7 +50,7 @@ This is particularly useful for hiding the propeller blur mesh, which should onl
 
 You can find the mesh names in Outerra **"Scene editor"->"Entity properties"->"Visual LODs"**.
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Outerra%20-%20entity%20props%20Visual%20LODs.png)
+![image](https://github.com/user-attachments/assets/96931714-0c7f-4709-a97a-db078a245bb4)
 
 
 ### Example C++ vehicle project

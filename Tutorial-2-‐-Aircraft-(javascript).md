@@ -1,6 +1,7 @@
 Tutorial on how to make basic aircraft (**Diamond DA40-NG**) using javascript.
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/DA40-NG%20(js).png)
+![image](https://github.com/user-attachments/assets/d841b7a8-74d5-4beb-9949-418dcca8101c)
+
 
 You can find the files belonging to this tutorial and complete code in Outerra/anteworld "Code" section in "[Tutorials/example_models_js/packages/tutorial_aircraft_js](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_js/packages/tutorial_aircraft_js)" folder.
 

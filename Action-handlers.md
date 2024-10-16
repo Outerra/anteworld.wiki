@@ -66,12 +66,14 @@ register_axis(name, ramp, handler, defval, group);
 | **ramp** | optional parameters (can be left with empty brackets {}), that influence the changes in the value <br> (can be used only in value handlers, such as register_axis) |  |
     
 ### Input action "name"
-Input actions are defined in **iomap/*.cfg** files. There are separate files for different categories (**air.cfg**, **vehicle.cfg**, **train.cfg** etc.). Each configuration file contains several functional groups, for example **air/controls** or **air/engines**. Groups then contain related actions with input bindings.
+Input actions are defined in **bin/defaults/iomap** directory, in **.cfg** files. There are separate files for different categories (**air.cfg**, **vehicle.cfg**, **train.cfg** etc.). Each configuration file contains several functional groups, for example **air/controls** or **air/engines**. Groups then contain related actions with input bindings.
 
 Action names used are in the form **"file/group/action"** 
 * **file** - refers to the config file name (without .cfg)
 * **group** - name of the group, which contains the desired action
 * **action** - action name.
+
+For more information on IOMap configuration and list of pre-defined actions, see the [IOMap-configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations) page.
 
 ### "handler" function
 When using action handlers, to associate an event with a specific action, we need to provide a function that describes what action should be taken when the event occurs. This is the **"handler"** parameter.

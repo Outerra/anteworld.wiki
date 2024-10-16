@@ -1,5 +1,8 @@
 Tutorial on how to make basic aircraft (**Diamond DA40-NG**) using **Lua**.
 
+![image](https://github.com/user-attachments/assets/b8735e45-39d9-4a95-939c-fd944fe6b182)
+
+
 You can find the files belonging to this tutorial and complete code in Outerra/anteworld "Code" section in "[Tutorials/example_models_lua/packages/tutorial_aircraft_lua](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_lua/packages/tutorial_aircraft_lua)" folder.
 
 You can find information about **aircraft interface** on Outerra/anteworld wiki in [aircraft interface](https://github.com/Outerra/anteworld/wiki/Aircraft).

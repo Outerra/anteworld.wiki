@@ -10,14 +10,14 @@ Right click on your project in **"Solution Explorer"** and choose **"Add -> New 
 
 Create **.h** file and **.cpp** file.
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20project.png)
+![image](https://github.com/user-attachments/assets/2ee9ab9e-8f97-4d00-9885-331ffe986f88)
 
 ## Reference
 Right click on your project and choose **"Add -> Reference..."**.
 
 From **"Projects"** choose **"comm_static"**. 
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20references.png)
+![image](https://github.com/user-attachments/assets/a72450f7-344d-425d-9fcc-859ed5dcec59)
 
 ## Project properties
 For our mod to work, we have to set correct **project properties**, for that, use [property sheets](https://github.com/Outerra/anteworld/tree/master/property%20sheets), which are also available in **"Code"** section for download.
@@ -30,7 +30,7 @@ The **vs_paths.props** will be added automatically.
 
 Also delete **"Debug | Win32"** and **"Release | Win32"**
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20property%20manager.png)
+![image](https://github.com/user-attachments/assets/9e8265e1-9cfa-4f0d-8e28-bf959ac67e70)
 
 After that, right click on your project and choose **Properties**.
 
@@ -46,7 +46,7 @@ Dynamic Library (.dll)
 ```
 For all **other properties**, which have text in **bold** (means customized by you , or set by the wizard), choose **"inherit from parent or project defaults"** option.
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20project%20properties.png)
+![image](https://github.com/user-attachments/assets/c17fafce-cf43-4225-9b26-9192cbcf2034)
 
 ## Debugging
 For debugging purposes in Visual Studio, you also have to set following properties in **Configuration Properties -> Debugging** : 
@@ -63,4 +63,4 @@ $(TargetDir)..\..\..\..\outerra.exe
 ```
 
  
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/VS%20debugging.png)
+![image](https://github.com/user-attachments/assets/3884e6ca-44db-4df7-8778-5a5ccf8b8243)

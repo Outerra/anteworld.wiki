@@ -1,6 +1,6 @@
 Tutorial on how to make basic aircraft using **C++**.
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/DA40-NG(cpp).png)
+![image](https://github.com/user-attachments/assets/aff4dcfd-160b-4886-98d4-672f2e4ff43c)
 
 You can find the files belonging to this tutorial and complete code in **Outerra/anteworld "Code"** section in [Tutorials/example_models_cpp/packages/tutorial_aircraft_plugin](https://github.com/Outerra/anteworld/tree/master/Tutorials/example_models_cpp/packages/tutorial_aircraft_plugin).
 

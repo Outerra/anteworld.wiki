@@ -1,4 +1,4 @@
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20panel%20sections.png)
+![image](https://github.com/user-attachments/assets/24ffb3a7-ff9f-4b31-9830-0e6d8bcc2e9e)
 
 Brejlovec can be used in **classic mode** (keyboard + mouse or joystick) or in **VR interactive mode**.
 
@@ -13,11 +13,11 @@ To start the locomotive, you have to first switch the **[REŽIM LOKO]** to **"TR
 
 **Note**: [**LOKOMOTIVA 2**] will be used for "slave" engine, but it is not yet implemented.
 
-<img src="https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20startup%20section.png" width="600" height="400"> 
+<img src="https://github.com/user-attachments/assets/84aa17bc-598f-4cb6-be21-69ba1dff901f" width="600" height="400"> 
 
 Next set the direction by pressing directional button, either backward by pressing [**SMĚR VZAD**] or forward by pressing [**SMĚR VPŘED**].
 
-<img src="https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20directions.png" width="250" height="400"> 
+<img src="https://github.com/user-attachments/assets/576b64e1-b8d5-4dcc-a107-f89c39b40021" width="250" height="400"> 
 
 | Control element | Active position |
 |---|---|
@@ -48,7 +48,7 @@ While in **"↑"** (arrow up) position, the accumulated propulsive force will **
 
 When you move the handle to position "**0**", the propulsive force will be **released**.
 
-<img src = "https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20ovlada%C4%8D%20trakce.png" width = "350" height="500">
+<img src = "https://github.com/user-attachments/assets/64b9e9dd-bd10-4f3b-9b55-271280ad962b" width = "350" height="500">
 
 [**OVLADAČ TRAKCE**] also works as **brake**, when you drag the handle to the lower **"+"** position (closer to driver seat ). This will activate the electrodynamic brake. This braking part behaves the same way as the acceleration part.
 
@@ -63,7 +63,7 @@ While the electrodynamic brake affects only locomotive, this brake affects the t
 
 If this brake is set without the electrodynamic brake, the electrodynamic brake is activated automatically.
 
-<img src = "https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20samocinna%20brzda.png" width = "500" height = "400" >
+<img src = "https://github.com/user-attachments/assets/ead04fab-d254-4a56-a306-4f863db38d63" width = "500" height = "400" >
 
 ### [OVLADAČ PRÍMOČINNÉ BRZDY]
 |Position|Functionality|
@@ -76,17 +76,17 @@ If this brake is set without the electrodynamic brake, the electrodynamic brake 
 
 This handle is used in case of insufficient brake force, or when previous brakes are affected by failure.
 
-<img src = "https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec-%20priamocinna%20brzda.png" width = "300" height = "400" >
+<img src = "https://github.com/user-attachments/assets/f6421324-1312-4cb5-b153-cf0cb605f253" width = "300" height = "400" >
 
 ## Lights
 Brejlovec has 5 lights on each side (not counting the cabin lights), where the lower outer lights are used as headlights and taillights, and the lower inner lights together with the upper light are used as reflectors.
 
 **Note:** All these lights (except cabin lights) work only, when the station is active (using [**AKTIVACE STANOVIŠTĚ**] switch)
 
-<img src = "https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20front%20.png" width = "450" height = "450" >
+<img src = "https://github.com/user-attachments/assets/43968bdb-16bb-4417-adb3-9d9ff8c5812e" width = "450" height = "450" >
 
 ### Light switches 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20light%20switches.png)
+![image](https://github.com/user-attachments/assets/cf62fbea-a564-43e0-8fe0-c4f6d5240386)
 
 There are 4 switches for headlights and taillights: 
 [**PŘEDNÍ POZIČNÍ L**] - front left light (outer)
@@ -102,7 +102,7 @@ Each of these lights can have different setup depending on the light switch posi
 |0|Turns light OFF|
 |Č|Turns light ON and set red color|
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20lights.png)
+![image](https://github.com/user-attachments/assets/c36e78bc-0494-42bd-9f53-0d9f8fb9065a)
 
 ### Cabin lights
 
@@ -124,9 +124,9 @@ Upper and lower reflector lights are controlled by the [**POZIČNÍ REFLEKTORY**
 |HOR. POZIČNÍ + DOLNÍ REF.|Lower reflectors are turned ON|
 |TROJUHELNÍK REF.|All reflectors are turned ON|
 
-![](https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20reflectors.png)
+![image](https://github.com/user-attachments/assets/1a9d1585-4ebd-4389-bf38-5618a6d187c3)
 
 ## Horn
 The [**HOUKAČKA**] button is used to sound the horn.
 
-<img src = "https://github.com/Outerra/anteworld/blob/master/Wiki%20images/Brejlovec%20-%20houkacka.png" width = "200" height = "120">
+<img src = "https://github.com/user-attachments/assets/ea6c8330-c921-49ee-ba46-647188b6205d" width = "200" height = "120">

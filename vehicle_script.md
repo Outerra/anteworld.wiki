@@ -916,8 +916,9 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
-
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>int register_handler(const coid::token& name, ot::fn_event_action&& handler, int handler_id = 0, uint group = 0);</code></pre>
@@ -1133,8 +1134,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_spot_light(const float3& offset, const float3& dir, const ot::light_params& lp, const coid::token& joint = coid::token());</code></pre>
@@ -1159,8 +1162,10 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_point_light(const float3& offset, const ot::light_params& lp, const coid::token& joint = coid::token());</code></pre>

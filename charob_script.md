@@ -945,7 +945,7 @@
 
 <table>
   <tr>
-    <th colspan="3">Function Details</th>
+    <td colspan="3"></td>
   </tr>
   
   <tr>
@@ -1140,11 +1140,13 @@
     <td><strong>return:</strong> light emitter ID</td>
     <td>Define a point light source. Can only be called from within init_chassis</td>
   </tr>
-
   <tr>
-    <th colspan="3">Function Details</th>
+    <td colspan="3"></td>
   </tr>
+</table>
 
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void light(uint id, bool on);</code></pre>
@@ -1624,11 +1626,13 @@
     <td><strong>return:</strong> animator component</td>
     <td>Get the animator component</td>
   </tr>
-
   <tr>
-    <th colspan="3">Function Details</th>
+    <td colspan="3"></td>
   </tr>
+</table>
 
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>iref&lt;ot::object&gt; spawn_object(const coid::token& model, const float3& pos, const glm::quat& rot, bool persistent);</code></pre>

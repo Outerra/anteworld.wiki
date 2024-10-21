@@ -86,6 +86,7 @@ Welcome to the Outerra wiki!
 ## Animations
 * [Animation API](https://github.com/Outerra/anteworld/wiki/Animation-API)
 * [Animator editor](https://github.com/Outerra/anteworld/wiki/Animator-editor)
+* [Using animator inputs through script](https://github.com/Outerra/anteworld/wiki/Using-animator-inputs-through-script) 
 
 ## Procedural system
 * [Procedural system](https://github.com/Outerra/anteworld/wiki/Procedural-system)

@@ -1653,7 +1653,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>entity_handle attach_geom(const coid::token& url, const coid::token& joint, const double3& pos, const quat& rot);</code></pre>
@@ -1672,7 +1674,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>bool is_attached() const;</code></pre>

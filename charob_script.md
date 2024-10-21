@@ -973,7 +973,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>int register_event_handler(const coid::token& name, ot::fn_event_action&& handler, int handler_id = 0, uint group = 0, uint extra_channels = 0);</code></pre>
@@ -998,7 +1000,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
   
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void action_group(uint group, bool activate);</code></pre>
@@ -1088,7 +1092,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
-  
+</table>  
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_spot_light(const float3& offset, const float3& dir, const ot::light_params& lp, const coid::token& joint = coid::token());</code></pre>
@@ -1112,7 +1118,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
-  
+</table>  
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_point_light(const float3& offset, const ot::light_params& lp, const coid::token& joint = coid::token());</code></pre>
@@ -1353,7 +1361,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_smoke_emitter(const coid::token& joint, const coid::token& texture, const ot::particle_emitter_params& params);</code></pre>
@@ -1376,7 +1386,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_dust_emitter(const coid::token& joint, const coid::token& texture);</code></pre>
@@ -1640,7 +1652,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>iref&lt;ot::object&gt; object_test_from_camera(float maxdist, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}) const;</code></pre>
@@ -1663,7 +1677,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>iref&lt;ot::object&gt; get_object_in_focus() const;</code></pre>
@@ -1725,7 +1741,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>iref&lt;ot::interactor&gt; enter_vehicle(const iref&lt;ot::object&gt;& obj, uint bone_id = pkg::InvalidBoneId, bool preserve_position = true, const float3& pos = float3(), const quat& rot = quat(), ot::ECameraMode camode = ot::CamPrevious, ot::EControlsBinding bindio = ot::BindControls);</code></pre>
@@ -1752,7 +1770,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void exit_vehicle(bool preserve_position, const float3& pos = float3(), const quat& rot = quat(), ot::ECameraMode camode = ot::CamPrevious);</code></pre>

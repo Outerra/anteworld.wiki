@@ -38,6 +38,8 @@ Functions: sin(value), cos(value), eq(value1, value2, epsilon)
 
 This input is later used in script, to set it's value, when player presses the gear retract/extend button. This plays the appropriate animation.
 
+For more information, see [[Using animator inputs through script]] .
+
 
 ### Nodes
 
@@ -191,7 +193,6 @@ In animator editor, you can start debug session by clicking on the start button,
 
 When debug session is active, in **Graph** tab you can check which node is active and what is the state of transition, by the yellow frame around the node and the percentage indicator.
 
-![image](https://github.com/user-attachments/assets/4cf1b309-4723-41ad-858a-fd31abd0537a)
 
-![image](https://github.com/user-attachments/assets/478343f9-de7b-4435-9b1f-eb68b17d197c)
+![C47_gears_animation](https://github.com/user-attachments/assets/a5c6446e-f896-4932-841b-75c06bb0954f)
 

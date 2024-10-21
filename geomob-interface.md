@@ -2319,7 +2319,9 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>bool get_bone_attribute_value(uint bone_id, coid::token attribute_key, ifc_out coid::charstr& attribute_value_out);</code></pre>
@@ -2338,7 +2340,10 @@
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>ot::knobs::knob_data get_knob_data(uint bone_id) const;</code></pre>

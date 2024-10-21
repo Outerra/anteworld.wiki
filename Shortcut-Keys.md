@@ -15,7 +15,9 @@ Shortcut | Description
 ## Scription Tools
 Short Key | Description
 --- | ---
-`Alt+e` (afterentering a vehicle) | Open vehicle script file. "Reload" to apply the new parameters
+`Alt+e` (after entering a vehicle) | Open vehicle script file. "Reload" to apply the new parameters
+`Ctrl+Alt+e` (after entering a vehicle) | Reload entered vehicle/aircraft script 
+`Shift+Ctrl+Alt+e` | Reload all scripts
 
 ## Terrain Tools
 Short Key | Description

@@ -313,7 +313,9 @@ Canvas interface is used to draw lines, texts, images etc. on screen.
   <tr>
     <td colspan="3"></td>
   </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void draw_image(uint image_id, float x, float y, ot::color color);</code></pre>

@@ -498,8 +498,9 @@ The vehicle interface defines the following methods and events:
     <td colspan="3">
     </td>
   </tr>
+</table>
 
-
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>iref&lt;ot::object&gt; detach_object(uint custom_id, bool activate);</code></pre>
@@ -1079,7 +1080,10 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Set the value to center to, default 0</td>
   </tr>
-
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
 
   <tr>
     <td colspan="3">
@@ -1125,11 +1129,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Set action value</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_spot_light(const float3& offset, const float3& dir, const ot::light_params& lp, const coid::token& joint = coid::token());</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1141,11 +1155,21 @@ The vehicle interface defines the following methods and events:
     <td><strong>uint:</strong> light emitter id</td>
     <td>Define circular spotlight source</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_point_light(const float3& offset, const ot::light_params& lp, const coid::token& joint = coid::token());</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1156,11 +1180,21 @@ The vehicle interface defines the following methods and events:
     <td><strong>uint:</strong> light emitter id</td>
     <td>Define point light source</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void light(uint id, bool on);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1170,11 +1204,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Turn light on/off</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void light_mask(uint mask, bool on, uint offset = 0);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1185,11 +1229,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Turn light on/off using bit mask</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void light_toggle(uint id);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1198,11 +1252,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Toggle light</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void light_toggle_mask(uint mask, uint offset = 0);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1212,11 +1276,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Toggle lights by bit mask</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void light_color(uint id, const float4& color, float range = 0);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1227,11 +1301,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Set light color/intensity</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void lights_off(bool instant = false);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1240,11 +1324,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>All lights off</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void solar_time(ifc_out double& time, ifc_out float& sun_coef) const;</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1254,11 +1348,21 @@ The vehicle interface defines the following methods and events:
     <td></td>
     <td>Return current solar time and cosine of sun-zenith angle</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>int add_display(float width, float height, const coid::token& mesh_name);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1269,11 +1373,21 @@ The vehicle interface defines the following methods and events:
     <td><strong>int:</strong> id of the display</td>
     <td>Add new display</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>iref&lt;ot::canvas&gt; get_display_canvas(uint display_id);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1282,6 +1396,11 @@ The vehicle interface defines the following methods and events:
     <td><strong>iref&lt;ot::canvas&gt;:</strong> canvas reference</td>
     <td>Get display canvas</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
@@ -1289,15 +1408,31 @@ The vehicle interface defines the following methods and events:
     </td>
   </tr>
   <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
     <td></td>
     <td><strong>coid::dynarray&lt;coid::charstr&gt;:</strong> list of display names</td>
     <td>Get display names</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+</table>
 
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_smoke_emitter(const coid::token& joint, const coid::token& texture, const ot::particle_emitter_params& params);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1308,11 +1443,23 @@ The vehicle interface defines the following methods and events:
     <td><strong>uint:</strong> smoke emitter id</td>
     <td>Add smoke emitter</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+</table>
 
+
+<table>
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>uint add_dust_emitter(const coid::token& joint, const coid::token& texture);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1322,11 +1469,21 @@ The vehicle interface defines the following methods and events:
     <td><strong>uint:</strong> dust emitter id</td>
     <td>Add dust emitter</td>
   </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void set_emitter_color(uint emitter, ot::color color);</code></pre>
     </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
   </tr>
   <tr>
     <td>
@@ -1335,6 +1492,10 @@ The vehicle interface defines the following methods and events:
     </td>
     <td></td>
     <td>Set overall emitter alpha</td>
+  </tr>
+  <tr>
+    <td colspan="3">
+    </td>
   </tr>
 
 

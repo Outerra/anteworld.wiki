@@ -14,6 +14,10 @@
     <td><strong>returns:</strong> category of the underlying object</td>
     <td>Return category of the underlying object</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -30,6 +34,10 @@
     <td><strong>returns:</strong> type mask of the underlying object</td>
     <td>Return type mask of the underlying object</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -46,6 +54,10 @@
     <td><strong>returns:</strong> unique object ID</td>
     <td>Return unique object ID</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -62,6 +74,10 @@
     <td><strong>returns:</strong> custom data</td>
     <td>Get custom data</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -78,6 +94,10 @@
     <td>-</td>
     <td>Set custom data</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -94,6 +114,10 @@
     <td><strong>returns:</strong> editor ID</td>
     <td>Get editor ID</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -110,6 +134,10 @@
     <td>-</td>
     <td>Set editor ID</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -126,6 +154,10 @@
     <td><strong>returns:</strong> object path (package URL)</td>
     <td>Return object path (package URL)</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -142,7 +174,13 @@
     <td><strong>returns:</strong> true if the objdef information was successfully retrieved</td>
     <td>Retrieve objdef information</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+</table>
 
+
+<table>
 <tr>
     <td colspan="3">
         <pre lang="cpp"><code>virtual coid::token get_objdef_param(const coid::token& key, const coid::token& group = coid::token()) const = 0;</code></pre>
@@ -161,7 +199,13 @@
     <td><strong>returns:</strong> parameter from objdef</td>
     <td>Return parameter from objdef</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+</table>
 
+
+<table>
 <tr>
     <td colspan="3">
         <pre lang="cpp"><code>virtual const double3& get_pos() const = 0;</code></pre>
@@ -177,6 +221,10 @@
     <td><strong>returns:</strong> ECEF world position</td>
     <td>Return ECEF world position</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -193,6 +241,10 @@
     <td>-</td>
     <td>Set world position</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -209,6 +261,10 @@
     <td><strong>returns:</strong> object rotation from the reference frame (-z forward, +y up)</td>
     <td>Return object rotation from the reference frame (-z forward, +y up)</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -225,6 +281,10 @@
     <td>-</td>
     <td>Set object rotation from the reference frame (-z forward, +y up)</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -244,6 +304,10 @@
     <td>-</td>
     <td>Set position and rotation</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -260,6 +324,10 @@
     <td><strong>returns:</strong> true if data was successfully retrieved</td>
     <td>Retrieve positional data</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -276,7 +344,12 @@
     <td><strong>returns:</strong> true if data was successfully set</td>
     <td>Set positional data</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+</table>
 
+<table>
 <tr>
     <td colspan="3">
         <pre lang="cpp"><code>virtual void set_fps_camera_pos(const float3& pos, uint joint_id = UMAX32, ot::EJointRotationMode joint_rotation = ot::JointRotModeEnable) = 0;</code></pre>
@@ -296,7 +369,12 @@
     <td>-</td>
     <td>Set model space position for FPS camera</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+</table>
 
+<table>
 <tr>
     <td colspan="3">
         <pre lang="cpp"><code>virtual void set_fps_camera_rot(const quat& rot, ot::ERotationMode mouse_rotation) = 0;</code></pre>
@@ -315,6 +393,10 @@
     <td>-</td>
     <td>Set model space rotation frame</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -334,6 +416,10 @@
     <td>-</td>
     <td>Set FOV to chassis fps preset and also to current camera if vehicle is entered and fpc camera is active</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -350,6 +436,10 @@
     <td><strong>returns:</strong> current FPS camera position</td>
     <td>Return current FPS camera position</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -366,6 +456,10 @@
     <td><strong>returns:</strong> current FPS camera rotation in model space</td>
     <td>Return current FPS camera rotation in model space</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -382,6 +476,10 @@
     <td><strong>returns:</strong> FPS camera preset FOV for this chassis</td>
     <td>Get FPS camera preset FOV for this chassis</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -398,6 +496,10 @@
     <td><strong>returns:</strong> heading/pitch/roll angles of the object in radians</td>
     <td>Get heading/pitch/roll angles of the object in radians</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -414,7 +516,13 @@
     <td><strong>returns:</strong> geomob reference</td>
     <td>Get geomob reference by id</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+</table>
 
+
+<table>
 <tr>
     <td colspan="3">
         <pre lang="cpp"><code>virtual ot::ECameraMode enter(ot::ECameraMode camode = ot::CamPrevious, ot::EControlsBinding bindio = ot::BindControls) = 0;</code></pre>
@@ -433,7 +541,12 @@
     <td><strong>returns:</strong> current camera mode</td>
     <td>Enter the vehicle with preferred camera mode</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+</table>
 
+<table>
 <tr>
     <td colspan="3">
         <pre lang="cpp"><code>virtual void exit() = 0;</code></pre>
@@ -449,6 +562,10 @@
     <td>-</td>
     <td>Return camera control to UFO controller</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -468,6 +585,10 @@
     <td>-</td>
     <td>Fetch input controls data captured when vehicle was entered with ot::BindCapture</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -487,6 +608,10 @@
     <td>-</td>
     <td>Apply input controls data</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -503,6 +628,10 @@
     <td>-</td>
     <td>Pause/unpause simulation</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -519,6 +648,10 @@
     <td>-</td>
     <td>Remove from the scene</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -535,6 +668,10 @@
     <td>-</td>
     <td>Show/hide whole geom object</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -551,6 +688,10 @@
     <td><strong>returns:</strong> true if the object is visible</td>
     <td>Check if the object is visible</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -567,6 +708,10 @@
     <td><strong>returns:</strong> true if the geom is fully loaded</td>
     <td>Check if the geom is fully loaded</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -583,6 +728,10 @@
     <td><strong>returns:</strong> true if the object is persistent in the world</td>
     <td>Check if the object is persistent in the world</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -599,6 +748,10 @@
     <td><strong>returns:</strong> true if script loading failed and object can't get into the ready state</td>
     <td>Check if script loading failed</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -615,6 +768,10 @@
     <td><strong>returns:</strong> true if update_frame is enabled</td>
     <td>Check if script update_frame is enabled</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -631,6 +788,10 @@
     <td>-</td>
     <td>Enable/disable invocation of script update_frame</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -647,6 +808,10 @@
     <td>-</td>
     <td>Update object in cache, change to persistent if necessary (only effective on static objects)</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -666,6 +831,10 @@
     <td>-</td>
     <td>Set collision group and mask</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -682,6 +851,10 @@
     <td><strong>returns:</strong> collision group id</td>
     <td>Get collision group and mask</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -702,6 +875,10 @@
     <td>-</td>
     <td>Add extra force to be applied to the object</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -722,6 +899,10 @@
     <td>-</td>
     <td>Apply extra force impulse (force * dt), one-time impulse, non-persistent</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -738,6 +919,10 @@
     <td><strong>returns:</strong> current offset from model pivot to center of mass</td>
     <td>Get current offset from model pivot to center of mass</td>
 </tr>
+<tr>
+    <td colspan="3"></td>
+</tr>
+
 
 <tr>
     <td colspan="3">
@@ -753,6 +938,9 @@
     <td>-</td>
     <td><strong>returns:</strong> the underlying physics collision object, if any</td>
     <td>Get the underlying physics collision object, if any</td>
+</tr>
+<tr>
+    <td colspan="3"></td>
 </tr>
 
 </table >

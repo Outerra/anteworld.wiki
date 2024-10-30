@@ -172,6 +172,18 @@ Property    |	Description	| Units    |	Usage    | Type
 Property    |	Description	| Units    |	Usage    | Type
 ---    |	---    |	---   | --- | ---
 **atmosphere/P-psf** | Atmospheric pressure | psf | this.jsbsim['atmosphere/P-psf'] | Getter
+**atmosphere/T-R** | Current modeled temperature | ºR | this.jsbsim['atmosphere/T-R'] | Getter
+**atmosphere/rho-slugs_ft3** | Air density at sea level | slugs/ft3 | this.jsbsim['atmosphere/rho-slugs_ft3'] | Getter
+**atmosphere/a-fps** | Speed of sound in the current atmospheric conditions | fps | this.jsbsim['atmosphere/a-fps'] | Getter
+**atmosphere/T-sl-R** | Temperature at sea level | °R | this.jsbsim['atmosphere/T-sl-R'] | Getter
+**atmosphere/rho-sl-slugs_ft3** | Standard air density at sea level | slugs/ft3 | this.jsbsim['atmosphere/rho-sl-slugs_ft3'] | Getter
+**atmosphere/P-sl-psf** | Standard atmospheric pressure at sea level | psf | this.jsbsim['atmosphere/P-sl-psf'] | Getter
+**atmosphere/a-sl-fps** | Speed of sound at sea level | fps | this.jsbsim['atmosphere/a-sl-fps'] | Getter
+**atmosphere/theta** | Temperature ratio (current / sea lvl) | - | this.jsbsim['atmosphere/theta'] | Getter
+**atmosphere/sigma** | Air density ratio (current / sea lvl) | - | this.jsbsim['atmosphere/sigma'] | Getter
+**atmosphere/delta** | Pressure ratio (current / sea lvl) | - | this.jsbsim['atmosphere/delta'] | Getter
+**atmosphere/a-ratio** | Speed of sound ratio (current / sea lvl) | - | this.jsbsim['atmosphere/a-ratio'] | Getter
+
 
 
 # Further readings

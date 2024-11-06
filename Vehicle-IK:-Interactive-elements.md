@@ -69,7 +69,7 @@ action path from iomap definition
 or empty if knob is just visual and doesn't have any action
 ```
 **Note:** When knob doesn't have defined action name, automatic name is assigned so that action can be referenced by script.\
-Format of automatic generated name is `knob_action_[name of bone]` so for example for bone with name "left_wheel" it would be `knob_action_left_wheel`.
+Format of automatic generated name is `knob_action_[name of bone]` so for example for bone attribute with name (knob name) "left_wheel" it would be `knob_action_left_wheel`.
 
 ### ot_knob_action_velocity <float>
 ```

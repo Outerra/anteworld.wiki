@@ -154,4 +154,4 @@ if(v === 0)
 });
 ```
 
-For more information see [[Interactive elements ‐ how to use them]] and [[Vehicle IK: Interactive elements]]
+For more information see [[Interactive elements ‐ how to use them in script]] and [[Vehicle IK: Interactive elements]]

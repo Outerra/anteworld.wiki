@@ -14,4 +14,4 @@
 | bool| **differential** | true if the wheel is paired with another through a differential | true |
 ----
 
-See also [[wheel_data]] and [[vehicle_script interface]].
+See also [[wheel_data]] and [[vehicle_script]].

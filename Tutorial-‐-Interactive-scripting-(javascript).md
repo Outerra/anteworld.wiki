@@ -64,7 +64,7 @@ let actions = {
 ```
 
 
-**Add additional action handlers and set value of interactive handlers**.
+**Modify existing action handlers**.
 
 Function "**set_action_value**" was used in this case, but function "**set_instant_action_value**" can be also used.
 
@@ -165,15 +165,43 @@ function init_chassis()
    	
         this.register_event("air/engines/on", engine);
     
-    
-	this.register_axis("air/controls/elevator", { minval: -1, maxval: 1, center: 0.5, vel: 0.5, positions: 0 }, function(v){
+        // Modify existing action handlers
+
+        // Aileron action (keyboard input 'A' and 'D'), and also knob ( controlled in interactive mode with "roll_lever")
+        this.register_axis("air/controls/aileron", { minval: -1, maxval: 1, center: 0.5, vel: 0.5, positions: 0 }, function(v){
+       	    this.jsbsim['fcs/aileron-cmd-norm'] = v;
+            
+            // Bone animations were moved here from update_frame to avoid bugs (e.g. when the knob is grabbed in interactive mode, it is in conflict with the bone position setting/animating through script)
+            this.geom.rotate_joint_orig(bones.aileron_right, this.jsbsim['fcs/right-aileron-pos-rad'], {x:-1});
+            this.geom.rotate_joint_orig(bones.aileron_left, this.jsbsim['fcs/left-aileron-pos-rad'], {x:1});
+        });
+
+        // Elevator action (keyboard input 'W' and 'S')
+        this.register_axis("air/controls/elevator", { minval: -1, maxval: 1, center: 0.5, vel: 0.5, positions: 0 }, function(v){
             this.jsbsim['fcs/elevator-cmd-norm'] = -v;
                     
+            // Bone animations were moved here from update_frame to avoid bugs (e.g. when the knob is grabbed in interactive mode, it is in conflict with the bone position setting/animating through script)            
             this.geom.rotate_joint_orig(bones.elevator_right, this.jsbsim['fcs/elevator-pos-rad'], {x:1});
             this.geom.rotate_joint_orig(bones.elevator_left, this.jsbsim['fcs/elevator-pos-rad'], {x:1});	    
         });
-    
-        // Add action handlers
+
+
+        // Brake action (keyboard input 'B')
+        this.register_axis("air/controls/brake", { minval: 0}, function(v) { 
+            // Previous code for setting properties was moved to the brake pedals knobs, and those knobs are set instead (they then set the properties)
+            // Set target values of left and right brake pedal actions
+            this.set_action_value(actions.act_brake_pedal_L, v, false);
+            this.set_action_value(actions.act_brake_pedal_R, v, false);
+         });
+
+// Continues in next part
+```
+
+
+**Add action handlers**
+
+```js
+        //Actions
 
         // Throttle action (keyboard inputs 'PgUp' and 'PgDn')
         this.register_axis("air/engines/throttle", {center:0}, function(v){
@@ -188,12 +216,7 @@ function init_chassis()
             this.set_action_value(v > 0 ? actions.act_rudder_pedal_R : actions.act_rudder_pedal_L, v > 0 ? v : -v, false);
         });
     
-        // Brake action (keyboard input 'B')
-        this.register_axis("air/controls/brake", { minval: 0}, function(v) { 
-            //Set target values of left and right brake pedals 
-        this.set_action_value(actions.act_brake_pedal_L, v, false);
-        this.set_action_value(actions.act_brake_pedal_R, v, false);
-    });
+
 
 // Continues in next part
 ``` 
@@ -212,25 +235,20 @@ Knobs (interactive elements) are called either when the knob is controlled in in
 Similarly, the throttle lever, pedals, and switches in the model will still animate even if not defined in the script, but they won't perform the intended functionality. 
     
 If knob does have defined action name, then that name is used as the action name.
-Example: this model has interactive knob called "**roll_lever**", which has action name defined as "**air/controls/aileron**" (defined action in **air.cfg** IOMap configuration) assigned to it, 
+Example: this model has interactive knob called "**roll_lever**", which has action name defined as "**air/controls/aileron**" (defined action in **air.cfg** IOMap configuration) assigned to it, therefore it is referenced to as "**air/controls/aileron**".
 
 If knob does not have defined action name, automatic name is assigned, so that it can be refered by script.
 Format of automatic generated name is "**knob_action_[bone_name]**", for example for bone attribute with name (knob name) "**pedal_left**" it is "**knob_action_rudder_pedal_left**".
 
 
 ```js
-// Continuation from the previous part
 
-        // Aileron lever interactive knob
-        //Note: In this case, the aileron handler was defined like this before it was defined as knob action name for "**roll_lever**" interactive knob, but there is no need to change it for now.
-        this.register_axis("air/controls/aileron", { minval: -1, maxval: 1, center: 0.5, vel: 0.5, positions: 0 }, function(v){
-       	    this.jsbsim['fcs/aileron-cmd-norm'] = v;
-        
-            this.geom.rotate_joint_orig(bones.aileron_right, this.jsbsim['fcs/right-aileron-pos-rad'], {x:-1});
-            this.geom.rotate_joint_orig(bones.aileron_left, this.jsbsim['fcs/left-aileron-pos-rad'], {x:1});
-        });
-    
+        // Knobs
+
         // Throttle lever interactive knob 
+
+        // In this case, the knob has action name "air/engine/throttle", even though that action does not exist in air.cfg IOMap configuration (has "engine" instead of "engines" in name)
+        // Therefore handler for throttle action ("air/engines/throttle") has been previously added, so that it can react on changes in the throttle value. (for example when controlled through keyboard input).
         actions.act_throttle_lever = this.register_axis("air/engine/throttle", {}, function(v){
             // Set throttle jsbsim property
             this.jsbsim['fcs/throttle-cmd-norm'] = v;
@@ -405,15 +423,15 @@ function update_frame(dt)
     
         if(!this.started && propeller_rpm < 5)
         {
-            this.jsbsim['fcs/center-brake-cmd-norm'] = 1;
-            this.jsbsim['fcs/left-brake-cmd-norm'] = 1;
-            this.jsbsim['fcs/right-brake-cmd-norm'] = 1;
+                this.jsbsim['fcs/center-brake-cmd-norm'] = 1;
+                this.jsbsim['fcs/left-brake-cmd-norm'] = 1;
+                this.jsbsim['fcs/right-brake-cmd-norm'] = 1;
         }
         else if (this.braking < 0.1)
         {
-            this.jsbsim['fcs/center-brake-cmd-norm'] = 0;
-            this.jsbsim['fcs/left-brake-cmd-norm'] = 0;
-            this.jsbsim['fcs/right-brake-cmd-norm'] = 0;
+                this.jsbsim['fcs/center-brake-cmd-norm'] = 0;
+                this.jsbsim['fcs/left-brake-cmd-norm'] = 0;
+                this.jsbsim['fcs/right-brake-cmd-norm'] = 0;
         } 
 }
 

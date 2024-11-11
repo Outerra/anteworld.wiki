@@ -279,7 +279,7 @@ Format of automatic generated name is "**knob_action_[bone_name]**", for example
 **Note:** List of existing interactive knobs on the model can be found in **Outerra -> Plugins -> Entity properties -> Bone attributes** (model has to be selected).
 
 ### Rest of the code
-Rest of the code remains almost unchanged, the only difference is, that the **elevator**, **ailerons** and **brake pedals** animations were either removed (if there is no need to animate other parts, than the knobs, e.g. brake pedals), or moved into handlers, to avoid bugs (e.g. when the knob is grabbed in interactive mode, it is in conflict with the bone position setting/animating through script).
+Rest of the code remains almost unchanged, the only difference is, that the **elevator**, **ailerons**, **rudder pedals**, **throttle handle** and **brake pedals** animations were either removed (if there is no need to animate other parts, than the knobs, e.g. **throttle handle** and **brake pedals**), or moved into handlers, to avoid bugs (e.g. when the knob is grabbed in interactive mode, it is in conflict with the bone position setting/animating through script).
 
 ```js
 function initialize()
@@ -328,17 +328,6 @@ function update_frame(dt)
 	this.geom.rotate_joint_orig(bones.rudder, this.jsbsim['fcs/rudder-pos-rad'], {z:-1});
 	this.geom.rotate_joint_orig(bones.flap_left, this.jsbsim['fcs/flap-pos-rad'], {x:1,y:0,z:0});
         this.geom.rotate_joint_orig(bones.flap_right, this.jsbsim['fcs/flap-pos-rad'], {x:1,y:0,z:0});
-
-	if(this.jsbsim['fcs/rudder-pos-rad'] > 0)
-	{
-		this.geom.move_joint_orig(bones.rudder_pedal_left, {y:(this.jsbsim['fcs/rudder-pos-rad']/5)} );
-	}
-	else if(this.jsbsim['fcs/rudder-pos-rad'] < 0)
-	{
-		this.geom.move_joint_orig(bones.rudder_pedal_right, {y:-(this.jsbsim['fcs/rudder-pos-rad']/5)} );
-	}	
-	
-	this.geom.move_joint_orig(bones.throttle_handle, {y:(this.jsbsim['fcs/throttle-cmd-norm[0]'] / 7)});
 		
 	this.geom.set_mesh_visible_id(meshes.prop_blur, propeller_rpm > 200.0);
 	this.geom.set_mesh_visible_id(meshes.blade_one, propeller_rpm < 300.0);

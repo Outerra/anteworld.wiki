@@ -66,24 +66,24 @@ let actions = {
 
 **Add additional action handlers and set value of interactive handlers**.
 
-Function **set_action_value** was used in this case, but function **set_instant_action_value** can be also used.
+Function "**set_action_value**" was used in this case, but function "**set_instant_action_value**" can be also used.
 
 **Note:** both will rotate/move the interactive elements in the model in game.
 
 Function "**set_action_value**" is used for setting the target value of the action handler and executing it's code
 
-* **1.param** - action id (returned from functions register_handler, register_axis, etc., when defining them )
+* **1.param** - action id (returned from functions "**register_handler**", "**register_axis**", etc., when defining them )
 * **2.param** - target value, to which the action should go (the value is not set instantly, the value of the action handler changes based on it's own velocity and acceleration, until it reaches the target value )
-* **3.param** - used in **set_action_value** function, to determine, if the value should be set (if true, centering of the action is disabled)
+* **3.param** - used in "**set_action_value**" function, to determine, if the value should be set (if true, centering of the action is disabled)
 
-Funtion "**set_instant_action_value**" is mainly used for setting the target value of the action handler without executing it's code (when **notify** is false)
-* **1.param** - action id (returned from functions register_handler, register_axis, etc., when defining them )
+Funtion "**set_instant_action_value**" is mainly used for setting the target value of the action handler without executing it's code (when "**notify**" is false)
+* **1.param** - action id (returned from functions "**register_handler**", "**register_axis**", etc., when defining them )
 * **2.param** - target value, to which the action should go (the value is not set instantly, the value of the action handler changes based on it's own velocity and acceleration, until it reaches the target value )
-* **3.param** - used in **set_instant_action_value** to determine, if the action should be invoked or not. 
+* **3.param** - used in "**set_instant_action_value**" to determine, if the action should be invoked or not. 
 
-If **invoked** is **true**, the code in the action handler is executed (same as using **set_action_value**)
+If "**invoked**" is **true**, the code in the action handler is executed (same as using "**set_action_value**")
 
-If **invoked** is **false**, the action handler's value is changed, without executing it's code (useful when working with interactive knobs, because changing the knob's action value means, that the knob (elements like switch, lever, etc.) in the model will move/rotate)
+If "**invoked**" is **false**, the action handler's value is changed, without executing it's code (useful when working with interactive knobs, because changing the knob's action value means, that the knob (elements like switch, lever, etc.) in the model will move/rotate)
 
 ```js
 function clamp(val, min, max) 
@@ -195,15 +195,17 @@ function init_chassis()
         this.set_action_value(actions.act_brake_pedal_R, v, false);
     });
 
-...
-```js  
+// Continues in next part
+``` 
 
-**Note:** in this case, the "act_rudder_pedal_R" needs to be set to positive value and "act_rudder_pedal_L" to negative value, so that they will be animated correctly (interactive model elements are animated, when their value changes)
+**Note:** in this case, the "**act_rudder_pedal_R**" needs to be set to positive value and "**act_rudder_pedal_L**" to negative value, so that they will be animated correctly (interactive model elements are animated, when their value changes)
 
    
 **Add action handlers for interactive knobs**
 
 Knobs (interactive elements) are called either when the knob is controlled in interactive mode (for example when throttle lever is grabbed and moved), or when their value is changed from script, using function "**set_action_value**" of "**set_instant_action_value**"
+
+**Note:** when knob handler's value is changed through script, the knob (interactive element in model) moves to the set position. This way the knobs can be "animated" without using animating functions from geomob... 
     
 **Note:** in this case the pitch/roll handle rotates without the need of scripting (animating through geomob), because it's binded with actions in the model. 
 
@@ -213,11 +215,12 @@ If knob does have defined action name, then that name is used as the action name
 Example: this model has interactive knob called "**roll_lever**", which has action name defined as "**air/controls/aileron**" (defined action in **air.cfg** IOMap configuration) assigned to it, 
 
 If knob does not have defined action name, automatic name is assigned, so that it can be refered by script.
-Format of automatic generated name is "**knob_action_[bone_name]**", for example for bone attribute with name (knob name) "**pedal_left**" it is "**knob_action_rudder_pedal_left*".
+Format of automatic generated name is "**knob_action_[bone_name]**", for example for bone attribute with name (knob name) "**pedal_left**" it is "**knob_action_rudder_pedal_left**".
 
 
 ```js
-...
+// Continuation from the previous part
+
         // Aileron lever interactive knob
         //Note: In this case, the aileron handler was defined like this before it was defined as knob action name for "**roll_lever**" interactive knob, but there is no need to change it for now.
         this.register_axis("air/controls/aileron", { minval: -1, maxval: 1, center: 0.5, vel: 0.5, positions: 0 }, function(v){
@@ -271,12 +274,12 @@ Format of automatic generated name is "**knob_action_[bone_name]**", for example
 }
 ```
 
-**Note:** in case of throttle lever, the knob has action name "**air/engine/throttle**", even though that action does not exist in air.cfg IOMap configuration (has "engine" instead of "engines" in name). Therefore handler for throttle action (**air/engines/throttle**) has been previously added, so that it can react on changes in the throttle value. (for example when controlled through keyboard input).
+**Note:** in case of throttle lever, the knob has action name "**air/engine/throttle**", even though that action does not exist in air.cfg IOMap configuration (has "**engine**" instead of "**engines**" in name). Therefore handler for throttle action ("**air/engines/throttle**") has been previously added, so that it can react on changes in the throttle value. (for example when controlled through keyboard input).
 
 **Note:** List of existing interactive knobs on the model can be found in **Outerra -> Plugins -> Entity properties -> Bone attributes** (model has to be selected).
 
 ### Rest of the code
-Rest of the code remains unchanged. There is no need to change anything for now.
+Rest of the code remains almost unchanged, the only difference is, that the **elevator**, **ailerons** and **brake pedals** animations were either removed (if there is no need to animate other parts, than the knobs, e.g. brake pedals), or moved into handlers, to avoid bugs (e.g. when the knob is grabbed in interactive mode, it is in conflict with the bone position setting/animating through script).
 
 ```js
 function initialize()
@@ -322,15 +325,9 @@ function update_frame(dt)
 	this.geom.rotate_joint(bones.wheel_front, dt * PI * (wheel_speed / 5), {x:-1});
 	this.geom.rotate_joint(bones.wheel_right, dt * PI * (wheel_speed / 5), {x:-1});
 	this.geom.rotate_joint(bones.wheel_left, dt * PI * (wheel_speed / 5), {x:-1});
-        this.geom.rotate_joint_orig(bones.elevator_right, elev_pos_rad, {x:1});
-	this.geom.rotate_joint_orig(bones.elevator_left, elev_pos_rad, {x:1});
 	this.geom.rotate_joint_orig(bones.rudder, this.jsbsim['fcs/rudder-pos-rad'], {z:-1});
-	this.geom.rotate_joint_orig(bones.aileron_right, this.jsbsim['fcs/right-aileron-pos-rad'], {x:-1});
-	this.geom.rotate_joint_orig(bones.aileron_left, this.jsbsim['fcs/left-aileron-pos-rad'], {x:1});
 	this.geom.rotate_joint_orig(bones.flap_left, this.jsbsim['fcs/flap-pos-rad'], {x:1,y:0,z:0});
         this.geom.rotate_joint_orig(bones.flap_right, this.jsbsim['fcs/flap-pos-rad'], {x:1,y:0,z:0});
-        this.geom.rotate_joint_orig(bones.brake_pedal_left, this.jsbsim['fcs/left-brake-cmd-norm'] * 0.7, {x:-1});
-	this.geom.rotate_joint_orig(bones.brake_pedal_right, this.jsbsim['fcs/right-brake-cmd-norm'] * 0.7, {x:-1});
 
 	if(this.jsbsim['fcs/rudder-pos-rad'] > 0)
 	{

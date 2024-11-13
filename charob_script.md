@@ -1,4 +1,3 @@
-
 ## Methods
 
 <table>
@@ -33,7 +32,9 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> ref </strong> - The reference path<br><strong> path </strong> - The relative path<br><strong> dst </strong> - The resolved path </td>
+    <td><strong> ref: </strong> reference path<br>
+    <strong> path: </strong> relative path<br>
+    <strong> dst: </strong> resolved path </td>
     <td><strong> return: </strong> false on argument error </td> 
     <td> Resolve relative path </td>
   </tr>
@@ -53,7 +54,7 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> id </strong> - Object ID</td>
+    <td><strong> id: </strong> Object ID</td>
     <td><strong> return: </strong> geomob object</td> 
     <td> Retrieve geomob </td>
   </tr>
@@ -73,7 +74,7 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> info </strong> - Object definition information</td>
+    <td><strong> info: </strong> object information</td>
     <td><strong> return: </strong> objdef information</td> 
     <td> Retrieve objdef information </td>
   </tr>
@@ -93,7 +94,8 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> key </strong> - Key of the parameter<br><strong> group </strong> - Group of the parameter</td>
+    <td><strong> key: </strong> parameter key <br>
+    <strong> group: </strong> group</td>
     <td><strong> return: </strong> parameter value</td> 
     <td> Retrieve parameter from objdef </td>
   </tr>
@@ -113,9 +115,9 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> mask </strong> - Optional mask value</td>
-    <td><strong> return: </strong> collision group</td> 
-    <td> Get the collision group </td>
+    <td><strong> mask: </strong> optional mask value</td>
+    <td><strong> return: </strong> collision group id </td> 
+    <td> Get the collision group and mask </td>
   </tr>
   <tr>
     <td colspan="3">
@@ -133,9 +135,11 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> group </strong> - Collision group ID<br><strong> mask </strong> - Collision mask</td>
+    <td>
+      <strong> group: </strong> collision group id <br>
+      <strong> mask: </strong> collision mask</td>
     <td></td> 
-    <td> Set the collision group </td>
+    <td> Set the collision group and mask </td>
   </tr>
   <tr>
     <td colspan="3">
@@ -153,9 +157,9 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> text </strong> - Message to post to the fading log</td>
+    <td><strong> text: </strong> message to post to the fading log</td>
     <td></td> 
-    <td> Posts a message to the fading log </td>
+    <td> Post message to the fading log </td>
   </tr>
   <tr>
     <td colspan="3">
@@ -233,9 +237,15 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> mpos </strong> - Position <br> <strong> force </strong> - Force vector <br> <strong> worldspace </strong> - Indicates if the force is in world space or local space</td>
+    <td>
+      <strong> mpos: </strong> model-space postion to act on <br> 
+      <strong> force: </strong> model or world-space force vector <br>   
+      <strong> worldspace: </strong> true for world-space, false for model-space force vector</td>
     <td></td> 
-    <td> Add extra force to be applied to the object </td>
+    <td> Add extra force to be applied to the object. <br>
+         Multiple accumulated forces will remain active in simulation frames up until the next time extra forces are added. <br>
+         To reset forces, an extra_force call with zero force vector needs to be called in sim or update frame
+    </td>
   </tr>
   <tr>
     <td colspan="3">
@@ -253,7 +263,10 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> mpos </strong> - Position<br><strong> impulse </strong> - Impulse vector<br><strong> worldspace </strong> - Indicates if the impulse is in world space or local space</td>
+    <td>
+      <strong> mpos: </strong> model-space postion to act on<br>
+      <strong> impulse: </strong> model or world-space force impulse vector<br>
+      <strong> worldspace: </strong> true for world-space, false for model-space force vector</td>
     <td></td> 
     <td> Apply extra force impulse (force * dt), one-time impulse, non-persistent </td>
   </tr>
@@ -273,8 +286,8 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> name </strong> - Name of the joint</td>
-    <td><strong> return: </strong> joint/bone ID</td> 
+    <td><strong> name: </strong> Name of the joint</td>
+    <td><strong> return: </strong> joint/bone id or -1 if doesn't exist</td> 
     <td> Get the joint/bone id for given bone name </td>
   </tr>
   <tr>
@@ -293,8 +306,11 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> name </strong> - Name of the mesh<br><strong> lod_group </strong> - LOD group index <br><strong> mat_group </strong> - Material group index</td>
-    <td><strong> return: </strong> mesh ID</td> 
+    <td>
+      <strong> name: </strong> Name of the mesh<br>
+      <strong> lod_group: </strong> lod group for given base name (0xff if all lod groups) <br>
+      <strong> mat_group: </strong> material group for given base name (0xff if all material groups)</td>
+    <td><strong> return: </strong> mesh id for given params or -1 if doesn't exist</td> 
     <td> Gets the mesh id </td>
   </tr>
   <tr>
@@ -316,7 +332,13 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> pos </strong> - Position<br><strong> dir </strong> - Direction<br><strong> speed </strong> - Speed<br><strong> caliber </strong> - Caliber<br><strong> color </strong> - Color<br><strong> joint </strong> - Joint ID</td>
+    <td>
+      <strong> pos: </strong> model-space launch position<br>
+      <strong> dir: </strong> model-space launch direction<br>
+      <strong> speed: </strong> firing velocity in m/s<br>
+      <strong> caliber: </strong> diameter of the ray [m]<br>
+      <strong> color: </strong> plasma color<br>
+      <strong> joint: </strong> bone id to attach to</td>
     <td></td> 
     <td> Fire a colored plasma projectile </td>
   <tr>
@@ -338,7 +360,7 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> ge </strong> - Ground explosion parameters</td>
+    <td><strong> ge: </strong> explosion parameters</td>
     <td></td> 
     <td> Explode ground at model position </td>
   </tr>
@@ -361,7 +383,11 @@
     <th width="500"> Description </th>
   </tr>
   <tr> 
-    <td><strong> pos </strong> - Position<br><strong> maxdist </strong> - Maximum distance<br><strong> negdist </strong> - Negative distance <br><strong> joint </strong> - Joint ID</td>
+    <td> 
+      <strong> pos: </strong> model-space position<br>
+      <strong> maxdist: </strong> max distance/height to check<br>
+      <strong> negdist: </strong> max negative distance to test <br>
+      <strong> joint: </strong> [optional] bone id to be relative to</td>
     <td><strong> return: </strong> height above terrrain or >= maxdist if no hit, <= negdist if under terrain</td> 
     <td> Elevation test </td>
   </tr>
@@ -375,7 +401,7 @@
 <table>
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>float elevation_test_ext(const float3& pos, float maxdist, float negdist = -FLT_MIN, uint joint = pkg::InvalidBoneId, ot::elevation_test_result& info)</code></pre>
+      <pre lang="cpp"><code>float elevation_test_ext(const float3& pos, float maxdist, float negdist = -FLT_MIN, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true}, uint joint = pkg::InvalidBoneId) const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -385,11 +411,12 @@
   </tr>
   <tr>
     <td>
-      <strong>pos</strong> - Position<br>
-      <strong>maxdist</strong> - Maximum distance<br>
-      <strong>negdist</strong> - Negative distance<br>
-      <strong>joint</strong> - Joint ID<br>
-      <strong>info</strong> - Result information
+      <strong>pos:</strong> model-space position<br>
+      <strong>maxdist:</strong> max distance/height to check<br>
+      <strong>negdist:</strong> max negative distance to test<br>
+      <strong>hp:</strong> [out, optional] hitpoint result<br>
+      <strong>hpflags:</strong> [optional] query flags (ot::hit_flags)<br>
+      <strong>joint:</strong> [optional] bone id to be relative to<br>
     </td>
     <td><strong>return:</strong> height above terrain or >= maxdist if no hit, <= negdist if under terrain</td>
     <td>Elevation test with extended info</td>
@@ -414,13 +441,13 @@
   </tr>
   <tr>
     <td>
-      <strong>pos</strong> - Position<br>
-      <strong>dir</strong> - Direction<br>
-      <strong>maxdist</strong> - Maximum distance<br>
-      <strong>negdist</strong> - Negative distance<br>
-      <strong>hp</strong> - Hit point<br>
-      <strong>hpflags</strong> - Hit flags<br>
-      <strong>joint</strong> - Joint ID
+      <strong>pos:</strong> model-space (or bone-space) position<br>
+      <strong>dir:</strong> model-space (or bone-space) ray direction<br>
+      <strong>maxdist:</strong> max distance/height to check<br>
+      <strong>negdist:</strong> max negative distance to test<br>
+      <strong>hp:</strong> [out, optional] hitpoint result<br>
+      <strong>hpflags:</strong> [optional] query flags (ot::hit_flags)<br>
+      <strong>joint:</strong> [optional] bone id to be relative to
     </td>
     <td><strong>return:</strong> intersection distance or >= maxdist if no hit, <= negdist if under terrain</td>
     <td>Test if ray from model intersects with terrain</td>
@@ -445,12 +472,12 @@
   </tr>
   <tr>
     <td>
-      <strong>pos</strong> - Starting position<br>
-      <strong>dir</strong> - Ray direction<br>
-      <strong>maxdist</strong> - Maximum distance of the ray<br>
-      <strong>hp</strong> - Pointer to hitpoint structure<br>
-      <strong>hpflags</strong> - Hit flags<br>
-      <strong>joint</strong> - Joint ID
+      <strong>pos:</strong> model-space (or bone-space) position<br>
+      <strong>dir:</strong> model-space (or bone-space) ray direction<br>
+      <strong>maxdist:</strong> max ray distance to check (keep short if possible)<br>
+      <strong>hp:</strong> [out, optional] hitpoint result<br>
+      <strong>hpflags:</strong> [optional] query flags (ot::hit_flags)<br>
+      <strong>joint:</strong> bone id to be relative to
     </td>
     <td><strong>return:</strong> object hit</td>
     <td>Test if ray from model hits an object</td>
@@ -475,11 +502,11 @@
   </tr>
   <tr>
     <td>
-      <strong>obj</strong> - Object to attach<br>
-      <strong>joint_id</strong> - Joint ID to attach to<br>
-      <strong>pos</strong> - Position of attachment<br>
-      <strong>rot</strong> - Rotation of attachment<br>
-      <strong>custom_id</strong> - Custom ID for the attachment
+      <strong>obj:</strong> Object to attach<br>
+      <strong>joint_id:</strong> bone id<br>
+      <strong>pos:</strong> attachment position<br>
+      <strong>rot:</strong> attachment rotation<br>
+      <strong>custom_id:</strong> id that can be used to identify the attached object when detaching
     </td>
     <td></td>
     <td>Attach object</td>
@@ -502,11 +529,33 @@
   </tr>
   <tr>
     <td>
-      <strong>custom_id</strong> - Custom ID of the object to detach<br>
-      <strong>activate</strong> - Flag to activate the detached object
+      <strong>custom_id:</strong> id set previously by attach_geom<br>
+      <strong>activate:</strong> activate object (if it's not a static one)
     </td>
     <td><strong>return:</strong> detached object, if found</td>
     <td>Detach specified object</td>
+  </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
+    <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>iref<ot::object> get_attached_to() const;</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+      <strong>  </strong>
+    </td>
+    <td><strong>return:</strong> the object this object is attached to or nullptr if this object is free</td>
+    <td>Get object we are attached to</td>
   </tr>
   <tr>
     <td colspan="3">
@@ -526,8 +575,8 @@
   </tr>
   <tr>
     <td>
-      <strong>object</strong> - Object to detach<br>
-      <strong>activate</strong> - Flag to activate the detached object
+      <strong>object:</strong> attached object<br>
+      <strong>activate:</strong> activate object (if it's not a static one)
     </td>
     <td><strong>return:</strong> true if successful</td>
     <td>Detach specified object</td>
@@ -552,9 +601,9 @@
   </tr>
   <tr>
     <td>
-      <strong>pos</strong> - Position to set<br>
-      <strong>joint_id</strong> - Joint ID for position adjustment<br>
-      <strong>joint_rotation</strong> - Joint rotation mode
+      <strong>pos:</strong> position to set<br>
+      <strong>joint_id:</strong> to set position to bone position<br>
+      <strong>joint_rotation:</strong> to set rotation based on bone rotation
     </td>
     <td></td>
     <td>Set model space position for FPS camera</td>
@@ -579,8 +628,12 @@
   </tr>
   <tr>
     <td>
-      <strong>rot</strong> - Rotation quaternion<br>
-      <strong>mouse_rotation</strong> - Mouse rotation mode
+      <strong>rot:</strong> model space rotation<br>
+      <strong>mouse_rotation:</strong> rotation mode: <br> 
+             0 freeze,<br> 
+             1 reset&disable,<br> 
+             2 enable,<br> 
+             3 reset & enable
     </td>
     <td></td>
     <td>Set model space rotation frame</td>
@@ -603,8 +656,8 @@
   </tr>
   <tr>
     <td>
-      <strong>hfov</strong> - Horizontal field of view<br>
-      <strong>vfov</strong> - Vertical field of view
+      <strong>hfov:</strong> horizontal fov in degrees, 0 to reset to the default one<br>
+      <strong>vfov:</strong> optional vertical fov in degrees, otherwise computed from aspect ratio
     </td>
     <td></td>
     <td>Set FOV to chassis FPS preset and also to the current camera if vehicle is entered and FPC camera is active</td>
@@ -627,7 +680,7 @@
   </tr>
   <tr>
     <td></td>
-    <td><strong>return:</strong> camera position</td>
+    <td><strong>return:</strong> current FPS camera position</td>
     <td>Get current FPS camera position</td>
   </tr>
   <tr>
@@ -647,7 +700,7 @@
     <th width="500">Description</th>
   </tr>
   <tr>
-    <td><strong>base</strong> - Indicates if the rotation is base or relative</td>
+    <td><strong>base:</strong> true for the base orientation frame, false for current camera orientation as altered by mouse</td>
     <td><strong>return:</strong> camera rotation</td>
     <td>Get current FPS camera rotation in model space</td>
   </tr>
@@ -670,7 +723,7 @@
   <tr>
     <td></td>
     <td><strong>return:</strong> camera FOV</td>
-    <td>Get FPS camera preset FOV for this chassis</td>
+    <td>Get FPS camera FOV</td>
   </tr>
   <tr>
     <td colspan="3">
@@ -690,10 +743,14 @@
   </tr>
   <tr>
     <td>
-      <strong>yaw</strong> - Yaw angle<br>
-      <strong>pitch</strong> - Pitch angle<br>
-      <strong>roll</strong> - Roll angle<br>
-      <strong>mouse_rotation</strong> - Mouse rotation mode
+      <strong>yaw:</strong> yaw angle in radians, positive values to the right<br>
+      <strong>pitch:</strong> pitch pitch angle in radians, positive up<br>
+      <strong>roll:</strong> roll angle in radians, positive clockwise<br>
+      <strong>mouse_rotation:</strong> rotation mode: <br> 
+             0 freeze,<br> 
+             1 reset&disable,<br> 
+             2 enable,<br> 
+             3 reset & enable
     </td>
     <td></td>
     <td>Set model space orientation for FPS camera</td>
@@ -715,7 +772,7 @@
     <th width="500">Description</th>
   </tr>
   <tr>
-    <td><strong>base</strong> - Indicates if the angles are base or relative</td>
+    <td><strong>base:</strong> true for the base orientation frame, false for current camera orientation as altered by mouse</td>
     <td><strong>return:</strong> yaw/pitch/roll angles</td>
     <td>Get current yaw/pitch/roll angles of the camera in model space</td>
   </tr>
@@ -737,10 +794,12 @@
   </tr>
   <tr>
     <td>
-      <strong>target</strong> - Target position<br>
-      <strong>level_horizon</strong> - Flag to level the horizon
+      <strong>target:</strong> ECEF coordinates of the point<br>
+      <strong>level_horizon:</strong> keep horizon level (roll the camera)
     </td>
-    <td></td>
+    <td>
+      <td><strong>return:</strong> true if tracking was enabled, false if center wasn't on terrain or the current camera mode is not FPS
+    </td>
     <td>Enable tracking of world point</td>
   </tr>
   <tr>
@@ -760,8 +819,8 @@
     <th width="500">Description</th>
   </tr>
   <tr>
-    <td><strong>level_horizon</strong> - Flag to level the horizon</td>
-    <td></td>
+    <td><strong>level_horizon:</strong> keep horizon level (roll the camera)</td>
+    <td><strong>return:</strong> true if tracking was enabled, false if center wasn't on terrain or the current camera mode is not FPS</td>
     <td>Enable tracking of the current world point (in screen center)</td>
   </tr>
   <tr>
@@ -824,8 +883,8 @@
   </tr>
   <tr>
     <td>
-      <strong>name</strong> - Action name<br>
-      <strong>group</strong> - Action group
+      <strong>name:</strong> hierarchic action name, file/group/action<br>
+      <strong>group:</strong> activation group where the action is assigned (can be enabled/disabled together)
     </td>
     <td><strong>return:</strong> slot id or -1 on fail</td>
     <td>Register action handler for an existing knob</td>
@@ -848,9 +907,9 @@
   </tr>
   <tr>
     <td>
-      <strong>name</strong> - Action name<br>
-      <strong>release_event</strong> - Flag for release event<br>
-      <strong>group</strong> - Action group
+      <strong>name:</strong> hierarchic action name, file/group/action<br>
+      <strong>release_event:</strong> true if handler should also receive release events (if bound to key)<br>
+      <strong>group:</strong> activation group where the action is assigned (can be enabled/disabled together)
     </td>
     <td><strong>return:</strong> slot id or -1 on fail</td>
     <td>Register event action handler</td>
@@ -873,9 +932,9 @@
   </tr>
   <tr>
     <td>
-      <strong>name</strong> - Action name<br>
-      <strong>ramp</strong> - Ramp parameters<br>
-      <strong>group</strong> - Action group
+      <strong>name:</strong> hierarchic action name, file/group/action<br>
+      <strong>ramp:</strong> value limiter parameters (ignored for buttons)<br>
+      <strong>group:</strong> activation group where the action is assigned (can be enabled/disabled together)
     </td>
     <td><strong>return:</strong> slot id or -1 on fail</td>
     <td>Register axis action handler</td>
@@ -898,13 +957,13 @@
   </tr>
   <tr>
     <td>
-      <strong>name</strong> - Action name<br>
-      <strong>handler</strong> - Event handler<br>
-      <strong>handler_id</strong> - Handler ID<br>
-      <strong>group</strong> - Action group
+      <strong>name:</strong> hierarchic action name, file/group/action<br>
+      <strong>handler:</strong> handler for changed value, void fn(int flags, uint code, uint channel, int handler_id)<br>
+      <strong>handler_id:</strong> optional extra data for the handler<br>
+      <strong>group:</strong> activation group where the action is assigned (can be enabled/disabled together)
     </td>
     <td><strong>return:</strong> slot id or -1 on fail</td>
-    <td>Register input action for an existing knob</td>
+    <td>Register input action for an existing knob, create new using def_ramp if doesn't exist</td>
   </tr>
   <tr>
     <td colspan="3">
@@ -926,15 +985,15 @@
   </tr>
   <tr>
     <td>
-      <strong>name</strong> - Action name<br>
-      <strong>handler</strong> - Event handler<br>
-      <strong>def_ramp</strong> - Default ramp parameters<br>
-      <strong>handler_id</strong> - Handler ID<br>
-      <strong>def_val</strong> - Default value<br>
-      <strong>group</strong> - Action group
+      <strong>name</strong> hierarchic action name, file/group/action<br>
+      <strong>handler</strong> handler for changed value, void fn(int flags, uint code, uint channel, int handler_id)<br>
+      <strong>def_ramp:</strong> action options to use if knob wasn't found, if nullptr do not create<br>
+      <strong>handler_id:</strong> optional extra data for the handler<br>
+      <strong>def_val:</strong> optional default action value<br>
+      <strong>group:</strong> activation group where the action is assigned (can be enabled/disabled together)
     </td>
     <td><strong>return:</strong> slot id or -1 on fail</td>
-    <td>Register input action for an existing knob with default ramp and value</td>
+    <td>Register input action for an existing knob, if doesn't exist create new if def_ramp</td>
   </tr>
   <tr>
     <td colspan="3">
@@ -944,10 +1003,6 @@
 
 
 <table>
-  <tr>
-    <td colspan="3"></td>
-  </tr>
-  
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>int register_axis_handler(const coid::token& name, ot::fn_axis_action&& handler, const ot::ramp_params& ramp, int handler_id = 0, const float* def_val = nullptr, uint group = 0);</code></pre>
@@ -960,15 +1015,16 @@
   </tr>
   <tr>
     <td>
-      <strong>name:</strong> hierarchic action name<br>
-      <strong>handler:</strong> function to handle axis action<br>
+      <strong>name:</strong> hierarchic action name, file/group/action<br>
+      <strong>handler:</strong> optional handler for changed value, void fn(float val, uint code, uint channel, int handler_id)<br>
       <strong>ramp:</strong> ramp parameters<br>
-      <strong>handler_id:</strong> optional handler ID<br>
-      <strong>def_val:</strong> optional default value pointer<br>
-      <strong>group:</strong> activation group
+      <strong>handler_id:</strong> optinal extra data for the handler<br>
+      <strong>def_val:</strong> optional default action value<br>
+      <strong>ramp:</strong> value limiter parameters<br>
+      <strong>group:</strong> activation group where the action is assigned (can be enabled/disabled together)
     </td>
     <td><strong>return:</strong> slot ID or -1 on fail</td>
-    <td>Register an axis handler</td>
+    <td>Register input action sending events on value change (full state button and axis)</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -988,14 +1044,14 @@
   </tr>
   <tr>
     <td>
-      <strong>name:</strong> hierarchic action name<br>
-      <strong>handler:</strong> optional event handler function<br>
-      <strong>handler_id:</strong> optional handler ID<br>
-      <strong>group:</strong> activation group<br>
-      <strong>extra_channels:</strong> number of extra channels handled
+      <strong>name:</strong> hierarchic action name, file/group/action<br>
+      <strong>handler:</strong> optional handler for changed value, void fn(int flags, uint code, uint channel, int handler_id)<br>
+      <strong>handler_id:</strong> optional extra data for the handler<br>
+      <strong>group:</strong> activation group where the action is assigned (can be enabled/disabled together)<br>
+      <strong>extra_channels:</strong> number of extra channels that are handled (multiple engines etc)
     </td>
     <td><strong>return:</strong> slot ID or -1 on fail</td>
-    <td>Register an event handler for button press actions</td>
+    <td>Register input action sending events on button press (value > 0)</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1003,6 +1059,28 @@
 </table>
   
 <table>
+ <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>int get_action_id(const coid::token& name) const;</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+    </td>
+    <td><strong>return:</strong> action id, -1 if not found</td>
+    <td>Get action id for given action name, -1 if not found</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+
+
   <tr>
     <td colspan="3">
       <pre lang="cpp"><code>void action_group(uint group, bool activate);</code></pre>
@@ -1015,8 +1093,8 @@
   </tr>
   <tr>
     <td>
-      <strong>group:</strong> group ID<br>
-      <strong>activate:</strong> boolean flag to activate or deactivate the group
+      <strong>group:</strong> group id<br>
+      <strong>activate:</strong> activate/deactivate the group
     </td>
     <td></td>
     <td>Activate or deactivate the given action group</td>
@@ -1037,11 +1115,11 @@
   </tr>
   <tr>
     <td>
-      <strong>action:</strong> action ID<br>
-      <strong>center:</strong> center value, clamped to minval..maxval range
+      <strong>action:</strong> action id<br>
+      <strong>center:</strong> center value, will be clamped to minval..maxval range
     </td>
     <td></td>
-    <td>Set the center value for an action</td>
+    <td>Set the value to center to, default 0</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1059,12 +1137,12 @@
   </tr>
   <tr>
     <td>
-      <strong>action:</strong> action ID<br>
-      <strong>value:</strong> action value, clamped to minval..maxval range<br>
-      <strong>hold:</strong> true if the value should be held (disables centering)
+      <strong>action:</strong> action id<br>
+      <strong>value:</strong> target action value, will be clamped to minval..maxval range<br>
+      <strong>hold:</strong> true if the value should be held (disabled centering)
     </td>
     <td></td>
-    <td>Set the action value with an option to hold it</td>
+    <td>Set target action value</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1082,12 +1160,12 @@
   </tr>
   <tr>
     <td>
-      <strong>action:</strong> action ID<br>
-      <strong>value:</strong> action value, clamped to minval..maxval range<br>
-      <strong>notify:</strong> flag to invoke or not invoke the handler
+      <strong>action:</strong> action id<br>
+      <strong>value:</strong> instant action value, will be clamped to minval..maxval range<br>
+      <strong>notify:</strong> invoke/don't invoke the handler
     </td>
     <td></td>
-    <td>Set the instant action value with an option to notify the handler</td>
+    <td>Set instant action value</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1112,7 +1190,7 @@
       <strong>lp:</strong> light parameters<br>
       <strong>joint:</strong> joint name to attach the light to
     </td>
-    <td><strong>return:</strong> light emitter ID</td>
+    <td><strong>return:</strong> light emitter id</td>
     <td>Define a circular spotlight source. Can only be called from within init_chassis</td>
   </tr>
   <tr>
@@ -1159,7 +1237,7 @@
   </tr>
   <tr>
     <td>
-      <strong>id:</strong> light ID<br>
+      <strong>id:</strong> light id<br>
       <strong>on:</strong> boolean flag to turn the light on/off
     </td>
     <td></td>
@@ -1204,7 +1282,7 @@
   </tr>
   <tr>
     <td>
-      <strong>id:</strong> light ID
+      <strong>id:</strong> light id
     </td>
     <td></td>
     <td>Toggle the state of a light (on/off)</td>
@@ -1247,7 +1325,7 @@
   </tr>
   <tr>
     <td>
-      <strong>id:</strong> light ID<br>
+      <strong>id:</strong> light id<br>
       <strong>color:</strong> color and intensity of the light<br>
       <strong>range:</strong> optional range
     </td>
@@ -1291,8 +1369,8 @@
   </tr>
   <tr>
     <td>
-      <strong>time:</strong> output for solar time in milliseconds<br>
-      <strong>sun_coef:</strong> output for sun position coefficient relative to the horizon (-1 to 1)
+      <strong>time:</strong> [out] solar time at vehicle location [s]<br>
+      <strong>sun_coef:</strong> sun position relative to horizon: 0 sun at horizon, 1 sun at zenith, -1 sun at anti-zenith
     </td>
     <td></td>
     <td>Return current solar time and cosine of sun-zenith angle</td>
@@ -1336,7 +1414,7 @@
   </tr>
   <tr>
     <td>
-      <strong>display_id:</strong> ID of the display
+      <strong>display_id:</strong> id of the display
     </td>
     <td><strong>return:</strong> canvas reference</td>
     <td>Get the canvas of a display</td>
@@ -1379,7 +1457,7 @@
   <tr>
     <td>
       <strong>joint:</strong> name of the joint emitter will be attached to<br>
-      <strong>texture:</strong> relative path to the particle texture<br>
+      <strong>texture:</strong> relative path of the texture to use as particle billboard (must be in RGBA8 dds format)<br>
       <strong>params:</strong> emitter parameters
     </td>
     <td><strong>return:</strong> emitter ID</td>
@@ -1425,7 +1503,7 @@
   </tr>
   <tr>
     <td>
-      <strong>emitter:</strong> emitter ID<br>
+      <strong>emitter:</strong> emitter id<br>
       <strong>color:</strong> particle color
     </td>
     <td></td>
@@ -1447,7 +1525,7 @@
   </tr>
   <tr>
     <td>
-      <strong>emitter:</strong> emitter ID<br>
+      <strong>emitter:</strong> emitter id<br>
       <strong>pause:</strong> boolean flag to pause/unpause the emitter
     </td>
     <td></td>
@@ -1471,7 +1549,7 @@
     <td>
       <strong>filename:</strong> path to the sound file
     </td>
-    <td><strong>return:</strong> sound ID</td>
+    <td><strong>return:</strong> sound id</td>
     <td>Load sound </td>
   </tr>
   <tr>
@@ -1513,12 +1591,12 @@
   </tr>
   <tr>
     <td>
-      <strong>joint_id:</strong> bone ID to attach to<br>
+      <strong>joint_id:</strong> bone id to attach to<br>
       <strong>type:</strong> sound type (-1 = interior, 0 = universal, 1 = exterior)<br>
       <strong>ref_distance:</strong> reference distance (saturated volume distance)
     </td>
-    <td><strong>return:</strong> sound emitter ID</td>
-    <td>Attach a sound emitter to a model joint by ID</td>
+    <td><strong>return:</strong> sound emitter id</td>
+    <td>Attach a sound emitter to a model joint by id</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1536,7 +1614,7 @@
   </tr>
   <tr>
     <td>
-      <strong>att:</strong> 
+      <strong>att:</strong> attenuation value
     </td>
     <td></td>
     <td>Set attenuation for sounds coming from outside</td>
@@ -1557,11 +1635,11 @@
   </tr>
   <tr>
     <td>
-      <strong>buf:</strong> <br>
-      <strong>append:</strong> 
+      <strong>buf:</strong> Array to store retrieved control commands or states<br>
+      <strong>append:</strong> true ifcontrols should be appended
     </td>
     <td></td>
-    <td></td>
+    <td>Fetch controls</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1579,11 +1657,11 @@
   </tr>
   <tr>
     <td>
-      <strong>cmd:</strong> <br>
-      <strong>ncmds:</strong> 
+      <strong>cmd:</strong> controls to apply <br>
+      <strong>ncmds:</strong> number of commands to process.
     </td>
     <td></td>
-    <td></td>
+    <td>Apply commands</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1671,12 +1749,12 @@
   </tr>
   <tr>
     <td>
-      <strong>maxdist:</strong> <br>
-      <strong>hp:</strong> <br>
-      <strong>hpflags:</strong> 
+      <strong>maxdist:</strong> max ray distance to check (keep short if possible)<br>
+      <strong>hp: </strong> [out, optional] hitpoint result<br> 
+      <strong>hpflags: </strong> [optional] query flags (ot::hit_flags)
     </td>
-    <td><strong>return:</strong> </td>
-    <td></td>
+    <td><strong>return:</strong> object hit </td>
+    <td>Test if ray from camera hits an object</td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1696,8 +1774,8 @@
   </tr>
   <tr>
     <td></td>
-    <td><strong>return:</strong> object that is in interactive focus of the character</td>
-    <td>Get object that is currently in interactive focus of the character</td>
+    <td><strong>return:</strong> object that is in focus</td>
+    <td>Get object that is currently in focus </td>
   </tr>
   <tr>
     <td colspan="3"></td>
@@ -1760,7 +1838,7 @@
   </tr>
   <tr>
     <td>
-      <strong>obj:</strong> that should be entered. If this is a static scenery object, returned object may be different due to activation. Can be null if re-entering a different bone<br>
+      <strong>obj:</strong> object that should be entered. If this is a static scenery object, returned object may be different due to activation. Can be null if re-entering a different bone<br>
       <strong>bone_id:</strong> bone to attach this to. When invalid, model pivot is used<br>
       <strong>preserve_position:</strong> true to try and preserve current world position relative to the bone, false to reset to the bone<br>
       <strong>pos:</strong> relative position after entering<br>
@@ -2128,7 +2206,7 @@
     <th width="500">Description</th>
   </tr>
   <tr>
-    <td><strong>seat_id:</strong></td>
+    <td><strong>seat_id:</strong> id of the seat</td>
     <td></td>
     <td></td>
   </tr>
@@ -2153,5 +2231,3 @@
   </tr>
 
 </table>
-
-

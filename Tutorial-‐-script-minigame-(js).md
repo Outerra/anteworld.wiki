@@ -9,51 +9,74 @@ $include("/lib/vecmath.js");
 Declare and initialize constants, paths, and variables.
 
 ```js
-//Game parameters
-const INVADERS_SPEED = 1;
-const MAX_HEARTS = 5;
-const MAX_PROJECTILES = 4;
-const PROJECTILE_LOAD_TIME = 1;
+// Game settings (Parameters and Flags)
+const INVADERS_SPEED = 1
+const MAX_HEARTS = 5
+const MAX_PROJECTILES = 4
+const PROJECTILE_LOAD_TIME = 1
+const TIME_NEAR_END_CURVE = 43
 
-//Paths to objdefs
-const NORMAL_INVADER_PATH = "invader_ships/invader_ship_01";
-const SPECIAL_INVADER_PATH = "invader_ships/invader_ship_02";
-const CANNON_PATH = "invader_ships/cannon";
+// Paths to objdefs
+const NORMAL_INVADER_PATH = "invader_ships/invader_ship_01"
+const  SPECIAL_INVADER_PATH = "invader_ships/invader_ship_02"
+const CANNON_PATH = "cannon/cannon"
 
 // Fonts
-let font_xolonium_50_bold, font;
+let font_xolonium_50_bold 
+let font
 
-//Images
-let projectile_img, heart_img;
+// Images
+let projectile_img
+let heart_img
 
 // Flags for object loading status
-let invader_01_loaded = false, invader_02_loaded = false, cannon_loaded = false;
+let invader_01_loaded
+let invader_02_loaded
+let cannon_loaded
 
 // Screen-related variables
-let screen_size, screen_center;
+let screen_size
+let screen_center
 
-// Time related variables
-let timer, last_spawn_time;
-const TIME_NEAR_END_CURVE = 43;
+// Time-related variables
+let timer
+let last_spawn_time
 
-//Invader related variables
-let invaders_in_line, spawning, spawned_lines, lvl_stage, invader_array, invader_lines_in_group, stronger_invaders_to_spawn;
+// Invader and level management
+let invaders_in_line
+let spawning
+let spawned_lines
+let lvl_stage
+let invader_array
+let invader_lines_in_group
+let stronger_invaders_to_spawn
 
-//Cannon related variables
-let cannon, projectiles_loaded, loaded_time, cannnon_got, cannon_geom, barrel_tip_id, cannon_pitch_id, cannon_entered;
+// Cannon and projectile management
+let cannon
+let projectiles_loaded
+let loaded_time
+let cannnon_got
+let cannon_geom
+let barrel_tip_id
+let cannon_pitch_id
+let cannon_entered
 
-//Game state variables
-let hearts_remaining, score, instances_count, invaders_destoryed, game_over;
+// Game state variables
+let hearts_remaining
+let score
+let instances_count
+let invaders_destroyed
+let game_over
 
-//Location & time related variables
-let is_loc_ready = false;
-let time_set = false;
+// Location and time related variables
+let is_loc_ready
+let time_set
 
 // End position trigger
-let trigger_sensor;
+let trigger_sensor
 
-// TODO exit game
-let exit_game = false;
+// Miscellaneous flags
+let exit_game
 ```
 
 Create function to draw crosshair on screen.
@@ -92,8 +115,8 @@ Use **create_solid_particles** method from **explosions interface**, to create e
 * **10. parameter** - highlight color in rgb (can be >1 for bloom), a: highlight inverse size coefficient (default: {r:40, g:6, b:0, a:10))
 
 Use **make_crater** method from **explosions interface**, to create crater on earth surface
-* **1.parameter** - ECEF world position
-* **1.parameter** - approximate crater radius
+* **1. parameter** - ECEF world position
+* **2. parameter** - approximate crater radius
 
 ```js
 function create_explosion(pos, obj_hit)
@@ -337,7 +360,7 @@ function reload_game(script_module)
     instances_count = 0;
     invader_lines_in_group = 1;
     stronger_invaders_to_spawn = 0;
-    invaders_destoryed = 0;
+    invaders_destroyed = 0;
     game_over = false;
     time_set = false;
 
@@ -368,11 +391,13 @@ function on_set_value_num(a, b, value)
     // If the function is called with certain combination of parameters 'a' and 'b', do corresponding action
     if (a == 0 && b == 0)
     {
+        //Reload game was selected
         reload_game(this);
     }
 
     if (a == 0 && b == 1)
     {
+        //Exit game was selected
         exit_game = value;
     }
 }
@@ -389,7 +414,7 @@ function on_get_value_num(param_a, param_b, value)
     if (param_a == 0 && param_b == 0)
     {
         // Sends value to html script
-        return {value: invaders_destoryed};
+        return {value: invaders_destroyed};
     }
 
     if (param_a == 0 && param_b == 1)
@@ -402,17 +427,17 @@ function on_get_value_num(param_a, param_b, value)
 Add event, which gets called on mouse button press.
 
 Use method **launch_tracer** from **explosions interface**, to launch a ballistic tracer/projectile
-* **1.parameter** - launch position
-* **2.parameter** - launch speed vector
-* **3.parameter** - tracer size
-* **4.parameter** - tracer color
-* **5.parameter** - fadeout emission reduction parameter for each older point on the trail (default: 0.5)
-* **6.parameter** - length of the trail in seconds (default: 0.2)
-* **7.parameter** - time [s] of tracer existence: <=0 means until hitting the ground (default: 0.0)
-* **8.parameter** - age of the tracer. Affects trail length, fall speed (default: 0)
-* **9.parameter** - tracer id to reuse (default: 0xffffffffUL)
-* **10.parameter** - object id to be dragged by tracer (default: ())
-* **11.parameter** - custom value (default: 0)
+* **1. parameter** - launch position
+* **2. parameter** - launch speed vector
+* **3. parameter** - tracer size
+* **4. parameter** - tracer color
+* **5. parameter** - fadeout emission reduction parameter for each older point on the trail (default: 0.5)
+* **6. parameter** - length of the trail in seconds (default: 0.2)
+* **7. parameter** - time [s] of tracer existence: <=0 means until hitting the ground (default: 0.0)
+* **8. parameter** - age of the tracer. Affects trail length, fall speed (default: 0)
+* **9. parameter** - tracer id to reuse (default: 0xffffffffUL)
+* **10. parameter** - object id to be dragged by tracer (default: ())
+* **11. parameter** - custom value (default: 0)
 **returns** - trace id
 
 ```js
@@ -486,6 +511,7 @@ Implement event, which is triggered when changed script is reloaded
 ```js
 function on_reload()
 {
+    // Call function to reset game state
     reload_game(this);
 }
 ```
@@ -498,8 +524,8 @@ Event **on_initialize** from **script_module** api is used to initialize script,
 Bind the functions to ensure that "**this**" inside the function refers to the script module object. This way, the methods from the C++ interface can be called from inside the function. Without this binding, calling **"this_interface_method()"** inside these functions wouldn't work. 
 
 Use **set_line_params** method, to set smooth and width parameters of canvas lines
-* **1.parameter** - width od the canvas lines
-* **2.parameter** - smooth size of the canvas lines
+* **1. parameter** - width od the canvas lines
+* **2. parameter** - smooth size of the canvas lines
 
 Use **load_font** method ,to load fonts from fnt file 
 * **parameter** - path to fnt file
@@ -510,8 +536,8 @@ Use **load_image** method, to load images
 Use **preload_object** method, to preload object (event **on_preload_object_done()** from **script_module** api is called, when object is preloaded)
 
 Use **load_location** method, to jump to a location that was saved in game campos
-* **1.parameter** - save name
-* **2.param** - if date/time is contained in the location file, apply it
+* **1. parameter** - save name
+* **2. param** - if date/time is contained in the location file, apply it
 * **returns** - true if the location was found
 
 Use **create_sensor** method, to create sensor of sphere shape, This sensor is used as trigger objects on end position (checks, if an invader got to end position)
@@ -552,6 +578,11 @@ function on_initialize()
     cannnon_got = false;
     cannon_entered = false;
     time_set = false;
+    invader_01_loaded = false; 
+    invader_02_loaded = false; 
+    cannon_loaded = false;
+    is_loc_ready = false;  
+    exit_game = false;
     timer = 0;
     last_spawn_time = 0;
     score = 0;
@@ -560,7 +591,7 @@ function on_initialize()
     spawned_lines = 0;
     loaded_time = 0;
     instances_count = 0;
-    invaders_destoryed = 0;
+    invaders_destroyed = 0;
     invader_lines_in_group = 1;
     stronger_invaders_to_spawn = 0;
 
@@ -660,6 +691,12 @@ function before_simulation_step(dtns, ns_sim)
 
     }
 
+    // Do not continue until cannon is loaded
+    if(!cannon)
+    {
+        return;
+    }
+
     // Do not continue on game over
     if(game_over == true)
     {
@@ -687,6 +724,7 @@ function before_simulation_step(dtns, ns_sim)
     }
 
     // Check if invaders got to end position (if they triggered the sensor on end position)
+    // Method "get_tiggered_sensors" returns an array of objects, that triggered the sensor in current frame
     trigger_sensor = this.get_tiggered_sensors();
 
     // If an invader triggered the sensor, loop through the invaders to find the triggered one, based on it's id
@@ -830,6 +868,7 @@ function before_simulation_step(dtns, ns_sim)
 
 
     // Get projectiles, that hit something
+    // Method "get_landed_projectiles" returns an array of landed projectiles (tracers) in current frame
     let landed_projectile = this.get_landed_projectiles();
 
     // If projectile hit something
@@ -874,7 +913,7 @@ function before_simulation_step(dtns, ns_sim)
                             if (invader.lives <= 0)
                             {
                                 // Increase the destroyed invaders count
-                                invaders_destoryed++;
+                                invaders_destroyed++;
 
                                 // Add score, based on the invader type
                                 if(invader.special == true)
@@ -1005,10 +1044,10 @@ function before_simulation_step(dtns, ns_sim)
 **visual_update** is called each frame, similiar to **update_frame** from **vehicle_script** api
 
 Use **fill_rect** method from **canvas interface**, to fill rectangle on screen
-* **1.parameter** - start of the rectangle on x axis
-* **2.parameter** - start of the rectangle on y axis
-* **3.parameter** - width of the rectangle
-* **4.parameter** - height of the rectangle
+* **1. parameter** - start of the rectangle on x axis
+* **2. parameter** - start of the rectangle on y axis
+* **3. parameter** - width of the rectangle
+* **4. parameter** - height of the rectangle
 
 Use **draw_text** method from **canvas interface**, to write text on screen
 * **1. parameter** - font
@@ -1018,12 +1057,12 @@ Use **draw_text** method from **canvas interface**, to write text on screen
 * **5. parameter** - color
 
 Use **draw_image_wh** method from **canvas interface**, to draw image on screen 
-* **1.parameter** - Image ID
-* **2.parameter** - position on x axis (bottom left corner of the image)
-* **3.parameter** - position on y axis (bottom left corner of the image)
-* **4.parameter** - width
-* **5.parameter** - height
-* **5.parameter** - color
+* **1. parameter** - Image ID
+* **2. parameter** - position on x axis (bottom left corner of the image)
+* **3. parameter** - position on y axis (bottom left corner of the image)
+* **4. parameter** - width
+* **5. parameter** - height
+* **6. parameter** - color
 
 ```js
 function visual_update( dtrender, dtsim, dtinterpolate )

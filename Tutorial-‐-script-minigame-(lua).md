@@ -9,7 +9,7 @@ local vec_math = require("lib/lua/vec_math")
 Declare variables.
 
 ```lua
--- Game settings (Parameters and Flags)
+-- Game settings
 local INVADERS_SPEED = 1
 local MAX_HEARTS = 5
 local MAX_PROJECTILES = 4
@@ -79,6 +79,35 @@ local trigger_sensor
 local exit_game
 ```
 
+Create helper function to check whether a specific value exists in a Lua table.
+
+```lua
+function table_contains(tbl, val)
+    -- Iterate over all elements in the table
+    for _, v in ipairs(tbl) do
+        -- If the element with required value is found, return true
+        if v == val then
+            return true
+        end
+    end
+    -- If no match was found, return false after completing the loop
+    return false
+end
+```
+
+Create helper function to check if all invaders in line were destroyed .
+
+```lua
+function invaders_in_line_destroyed(tbl)
+    for _, v in ipairs(tbl) do
+        if not v.removed then
+            return false
+        end
+    end
+    return true
+end
+```
+
 Create function to draw crosshair on screen.
 
 Method **draw_line** draws 2D line 
@@ -93,10 +122,10 @@ Method **draw_line** draws 2D line
 ```lua
 function draw_crosshair(api)
     -- draw_line() function draws 2D line (width and smooth can be set with function set_line_params() in canvas interface)
-    api.canvas:draw_line(screen_center.x + 10, screen_center.y, (screen_center.x + 30), (screen_center.y), {r = 255, g = 255, b = 255, a = 255});
-    api.canvas:draw_line(screen_center.x - 10, screen_center.y, (screen_center.x - 30), (screen_center.y), {r = 255, g = 255, b = 255, a = 255});
-    api.canvas:draw_line(screen_center.x, screen_center.y + 10, (screen_center.x), (screen_center.y + 30), {r = 255, g = 255, b = 255, a = 255});
-    api.canvas:draw_line(screen_center.x, screen_center.y - 10, (screen_center.x), (screen_center.y - 30), {r = 255, g = 255, b = 255, a = 255});
+    api.canvas:draw_line(screen_center.x + 10, screen_center.y, (screen_center.x + 30), (screen_center.y), {r = 255, g = 255, b = 255, a = 255})
+    api.canvas:draw_line(screen_center.x - 10, screen_center.y, (screen_center.x - 30), (screen_center.y), {r = 255, g = 255, b = 255, a = 255})
+    api.canvas:draw_line(screen_center.x, screen_center.y + 10, (screen_center.x), (screen_center.y + 30), {r = 255, g = 255, b = 255, a = 255})
+    api.canvas:draw_line(screen_center.x, screen_center.y - 10, (screen_center.x), (screen_center.y - 30), {r = 255, g = 255, b = 255, a = 255})
 end
 ```
 
@@ -121,14 +150,14 @@ Use **make_crater** method from **explosions interface**, to create crater on ea
 ```lua
 function create_explosion(api, pos, obj_hit)
     -- Set emit radius for explosions
-    local emit_radius = 2;
+    local emit_radius = 2
 
         -- Use create_solid_particles() function from explosions interface, to create explosion of solid particles
-    api.explosions:create_solid_particles(pos, {x = 0, y = 0, z = 1}, emit_radius, 0.04 * math.max(1.0, math.log(emit_radius) / math.log(2)), 10, 1);
+    api.explosions:create_solid_particles(pos, {x = 0, y = 0, z = 1}, emit_radius, 0.04 * math.max(1.0, math.log(emit_radius) / math.log(2)), 10, 1)
 
     -- Make crater on earth, if earth was hit by projectile
     if not obj_hit then
-        api.explosions:make_crater(pos, emit_radius*6);
+        api.explosions:make_crater(pos, emit_radius*6)
     end
 end
 ```
@@ -138,34 +167,19 @@ Create function to rotate a vector by a quaternion
 ```lua
 function rotate_vector_by_quaternion(v, q)
     -- Convert the vector into a quaternion with a w component of 0, this is necessary for quaternion-vector multiplication.
-    local vec_quat = {x = v.x, y = v.y, z = v.z, w = 0};
+    local vec_quat = {x = v.x, y = v.y, z = v.z, w = 0}
 
     -- Compute the conjugate of the quaternion q. The conjugate of a quaternion is used to reverse the rotation
-    local quat_conjugated = vec_math.quat.conjugate(q);
+    local quat_conjugated = vec_math.quat.conjugate(q)
 
     -- Multiply the quaternion q by the vector quaternion, this combines the rotation quaternion with the vector
     local qv = vec_math.quat.mul(q, vec_quat)
 
     -- Multiply the result by the conjugate of q, this final multiplication applies the rotation to the vector
-    local rotated_qv = vec_math.quat.mul(qv, quat_conjugated);
+    local rotated_qv = vec_math.quat.mul(qv, quat_conjugated)
 
     -- Return the rotated vector in quaternion form
-    return rotated_qv;
-end
-```
-
-Create a helper function determine whether a specific value exists in a Lua table
-```lua
-function table_contains(tbl, val)
-    -- Iterate over all elements in the table using ipairs
-    for _, v in ipairs(tbl) do
-        -- If the element with required value is found, return true
-        if v == val then
-            return true
-        end
-    end
-    -- If no match was found, return false after completing the loop
-    return false
+    return rotated_qv
 end
 ```
 
@@ -563,12 +577,12 @@ function ot.script_module:on_initialize()
     cannon_got = false
     cannon_entered = false
     time_set = false
-    invader_01_loaded = false; 
-    invader_02_loaded = false; 
-    cannon_loaded = false;
-    is_loc_ready = false;
-    time_set = false;    
-    exit_game = false;
+    invader_01_loaded = false
+    invader_02_loaded = false
+    cannon_loaded = false
+    is_loc_ready = false
+    time_set = false  
+    exit_game = false
 
     timer = 0
     last_spawn_time = 0
@@ -678,7 +692,7 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
 
     -- Do not continue until cannon is loaded
     if not cannon then
-        return;
+        return
     end
 
     -- Do not continue on game over
@@ -718,7 +732,7 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
 
             -- Check if object was successfully received
             if triggered_invader_obj ~= nil then
-                local break_outer_loop = false;
+                local break_outer_loop = false
             
                 -- Loop through the invaders
                 for i = #invader_array, 1, -1 do
@@ -744,30 +758,19 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
                             -- Remove the invader
                             self:remove_object(triggered_id)
 
-                            -- If all invaders in the current line have been removed, remove the line from invader_array
-                            for k = #invader_array[i].invaders, 1, -1 do
-                                local current_invader = invader_array[i].invaders
-                                local all_removed = true
-
-                                -- Check if all invaders in the invader array are removed
-                                for _, inv in ipairs(current_invader) do
-                                    if not inv.removed then
-                                        all_removed = false
-                                        break
-                                    end
-                                end
-
-                                -- If all invaders are removed, remove this invader line from invader_array
-                                if all_removed then
-                                    table.remove(invader_array, i)
-                                end
+                            local current_line_invaders = invader_array[i].invaders
+                            
+                            -- Check if all invaders are removed
+                            if invaders_in_line_destroyed(current_line_invaders) then    
+                                -- If all invaders in the current line have been removed, remove the line from invader_array
+                                table.remove(invader_array, i)
                             end
 
                             -- Decrease hp
                             hearts_remaining = hearts_remaining - 1
 
                             -- If the triggered invader was found, break out of the outer loop
-                            break_outer_loop = true;
+                            break_outer_loop = true
                         end
 
                         ::continue_invader::
@@ -854,7 +857,7 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
 
             -- Check if the hit object was not earth
             if hit_id ~= 0xffffffff then                
-                local break_outer_loop = false;
+                local break_outer_loop = false
             
                 for i = 1, #invader_array do
                 
@@ -893,23 +896,12 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
                                 invader.removed = true
                                 invader.instance:remove_from_scene()
 
-                                -- Check if all invaders in the current line are "removed", if so, remove the invader line from the array
-                                for k = #invader_array[i].invaders, 1, -1 do
-                                    local current_invader = invader_array[i].invaders
-                                    local all_removed = true
-
-                                    -- Check if all invaders in the invader array are removed
-                                    for _, inv in ipairs(current_invader) do
-                                        if not inv.removed then
-                                            all_removed = false
-                                            break
-                                        end
-                                    end
-
-                                    -- If all invaders are removed, remove this invader line from invader_array
-                                    if all_removed then
-                                        table.remove(invader_array, i)
-                                    end
+                                local current_line_invaders = invader_array[i].invaders
+                                
+                                -- Check if all invaders in line are are removed
+                                if invaders_in_line_destroyed(current_line_invaders) then    
+                                    -- If all invaders in the current line have been removed, remove the line from invader_array
+                                    table.remove(invader_array, i)
                                 end
                             end
                             
@@ -967,10 +959,10 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
                 local sin_ang = math.sin(angle2)
 
                 local rot = {x = 0, y = 0 , z = 0, w = 0}
-                rot.x = axis.x * sin_ang;
-                rot.y = axis.y * sin_ang;
-                rot.z = axis.z * sin_ang;
-                rot.w = math.cos(angle2);
+                rot.x = axis.x * sin_ang
+                rot.y = axis.y * sin_ang
+                rot.z = axis.z * sin_ang
+                rot.w = math.cos(angle2)
 
                 local final_rot = vec_math.quat.mul(invader_rot, rot)
                 invader.instance:set_rot(final_rot)

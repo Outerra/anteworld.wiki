@@ -14,6 +14,9 @@ Welcome to the Outerra wiki!
 ***Aircrafts***
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-Aircraft-(javascript))
 
+***Minigames***
+* [Script minigame](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-script-minigame-(js))
+
 ### Lua
 
 ***Vehicles***
@@ -21,6 +24,9 @@ Welcome to the Outerra wiki!
 
 ***Aircrafts***
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-aircraft-(Lua))
+
+***Minigames***
+* [Script minigame](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-script-minigame-(lua))
 
 ### C++
 

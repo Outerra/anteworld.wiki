@@ -13,7 +13,9 @@
 If either **intensity** or **range** are specified alone, the other one is computed automatically. If neither one is specified, the **intensity** is taken from the **color** value, otherwise the colors are normalized.
 If both **intensity** and **range** are specified, the light can have shorter **range** to avoid leaking outside of cockpits etc.
 
-**Note:** the final "intensity" of light is affected not only by **intensity** parameter, but also by **angle** and **range**.
+**Note:** the final intensity of light is affected not only by **intensity** parameter, but also by **angle** and **range**.
+
+When defining spotlights (light with direction), the **intensity** parameter should not be used, only the **range** parameter. The combination of **intensity** and **range** should be used only in specific cases, such as when defining cabin lights.
 
 ## Lights used in vehicles
 

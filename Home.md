@@ -123,6 +123,8 @@ Welcome to the Outerra wiki!
 * [Aircraft_script](https://github.com/Outerra/anteworld/wiki/Aircraft_script)
 * [Charob script](https://github.com/Outerra/anteworld/wiki/charob_script)
 * [Gameob script](https://github.com/Outerra/anteworld/wiki/gameob_script)
+* [Script module](https://github.com/Outerra/anteworld/wiki/script_module)
+
 
 **Interfaces**
 * [Geomob interface](https://github.com/Outerra/anteworld/wiki/geomob-interface)

@@ -189,7 +189,11 @@ Use **create_instance** method to create static invaders
 * **1. parameter** - full model path under packages dir
 * **2. parameter** - world position of the pivot point
 * **3. parameter** - orientation of the model
-* **4. parameter** - if static object should be placed permanently into the world (true if instance should remain after game has been restarted)
+* **4. parameter** - if object is persistent(0), colliding(1) or kinematic(2), where: 
+* 0 - none
+* 1 - object is saved to the cache (creates a static object that needs to be activated). This object remains even after game is restarted
+* 2 - object is colliding with other objects (creates a collision object)
+* 4 - used for static objects that will be moved frequently in realtime
 
 ```lua
 function spawn_invader_line(api, invader_path, SPECIAL_INVADER_PATH, num_of_stronger_invaders)

@@ -32,7 +32,7 @@ Welcome to the Outerra wiki!
 
 * [Creating cpp project in Visual Studio](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
 
-***Vehicles***
+***(Ground) Vehicles***
 * [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(Cpp))
 
 ***Aircrafts***
@@ -61,18 +61,22 @@ Welcome to the Outerra wiki!
 * [Displays](https://github.com/Outerra/anteworld/wiki/Displays)
 
 ## Vehicles
+
+* [Spawning vehicles](https://github.com/Outerra/anteworld/wiki/Spawning-vehicles)
+
+**Ground vehicles**
 * [Vehicle_script](https://github.com/Outerra/anteworld/wiki/vehicle_script)
 * [Vehicle chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters)
 * [Wheel parameters](https://github.com/Outerra/anteworld/wiki/wheel-structure)
 * [Connecting vehicles](https://github.com/Outerra/anteworld/wiki/Connecting-vehicles)
 * [Wheel run-time data](https://github.com/Outerra/anteworld/wiki/wheel_data)
 
-## Aircrafts
+**Aircrafts**
 * [Aircraft_script](https://github.com/Outerra/anteworld/wiki/Aircraft_script)
 * [JSBSim & Aeromatic](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic)
 * [JSBSim properties](https://github.com/Outerra/anteworld/wiki/JSBSim-properties)
 
-## Watercraft
+**Watercraft**
 * [Watercraft parameters](https://github.com/Outerra/anteworld/wiki/Watercraft-parameters)
 
 ## Character
@@ -86,9 +90,6 @@ Welcome to the Outerra wiki!
 ## Objects
 * [Object interface](https://github.com/Outerra/anteworld/wiki/object-interface)
 
-## Sketch & canvas
-* [Canvas interface](https://github.com/Outerra/anteworld/wiki/canvas-interface)
-
 ## Animations
 * [Animation API](https://github.com/Outerra/anteworld/wiki/Animation-API)
 * [Animator editor](https://github.com/Outerra/anteworld/wiki/Animator-editor)
@@ -99,14 +100,37 @@ Welcome to the Outerra wiki!
 * [Procedural system 2.0](https://github.com/Outerra/anteworld/wiki/Procedural-system-2.0)
 
 ## Interactive
+* [Interactive scripting Cpp](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-Interactive-scripting-(Cpp))
+* [Interactive scripting JS](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-Interactive-scripting-(javascript))
+* [Interactive scripting Lua](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-Interactive-scripting-(Lua))
 * [Vehicle Interactive elements setup (Vehicle IK)](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Interactive-elements)
 * [Interactive elements - how to use them in script](https://github.com/Outerra/anteworld/wiki/Interactive-elements-%E2%80%90-how-to-use-them)
 * [Knobs - positions table](https://github.com/Outerra/anteworld/wiki/Input-system)
 * [Vehicle IK - steering wheel](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel)
-* [Brejlovec - interaction guide](https://github.com/Outerra/anteworld/wiki/Brejlovec-%E2%80%90-interaction-guide)
 
 ## Game menus (UI)
 * [Entity properties](https://github.com/Outerra/anteworld/wiki/Entity-properties)
+* [Scene editor (focused on assets), vehicle spawner and train spawner](https://github.com/Outerra/anteworld/wiki/Spawning-vehicles)
+
+## Model guides
+* [Brejlovec - interaction guide](https://github.com/Outerra/anteworld/wiki/Brejlovec-%E2%80%90-interaction-guide)
+
+## APIs & interfaces
+
+**APIs**
+
+* [Vehicle_script](https://github.com/Outerra/anteworld/wiki/vehicle_script)
+* [Aircraft_script](https://github.com/Outerra/anteworld/wiki/Aircraft_script)
+* [Charob script](https://github.com/Outerra/anteworld/wiki/charob_script)
+* [Gameob script](https://github.com/Outerra/anteworld/wiki/gameob_script)
+
+**Interfaces**
+* [Geomob interface](https://github.com/Outerra/anteworld/wiki/geomob-interface)
+* [Sound interface](https://github.com/Outerra/anteworld/wiki/sndgrp-interface)
+* [Canvas interface](https://github.com/Outerra/anteworld/wiki/canvas-interface)
+* [Sketch interface](https://github.com/Outerra/anteworld/wiki/sketch-interface)
+* [Object interface](https://github.com/Outerra/anteworld/wiki/object-interface)
+
 
 ## Misc
 * [Message logging](https://github.com/Outerra/anteworld/wiki/Message-logging)
@@ -115,4 +139,5 @@ Welcome to the Outerra wiki!
 * [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)
 * [Intergen](https://github.com/Outerra/anteworld/wiki/Intergen)
 * [Explosions interface](https://github.com/Outerra/anteworld/wiki/explosions-interface)
+
 

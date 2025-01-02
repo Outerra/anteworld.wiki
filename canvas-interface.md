@@ -1,5 +1,16 @@
 Canvas interface is used to draw lines, texts, images etc. on screen.
 
+## Getting interface in script
+### JavaScript
+```js
+    this.canvas = this.$query_interface("ot::js::canvas.create", true, true);
+```
+
+### Lua
+```lua
+    self.canvas = query_interface("lua.ot.canvas.create", true, true)
+```
+
 ## Methods
 
 
@@ -549,7 +560,7 @@ Canvas interface is used to draw lines, texts, images etc. on screen.
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>ref<texture_2d> get_rt_texture();</code></pre>
+      <pre lang="cpp"><code>ref&lt;texture_2d&gt; get_rt_texture();</code></pre>
     </td>
   </tr>
   <tr>

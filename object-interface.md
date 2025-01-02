@@ -1,3 +1,33 @@
+## Getting interface in script
+### JavaScript
+In script_module api
+```js
+    this.object = this.get_object(object_id);
+```
+
+Can be also retreived from creating instance script_module api (object of created instance is returned)
+```js
+    this.object = this.create_instance(instance_path, start_pos, start_rot, object_type);
+    // or
+    this.object = this.create_static_instance(instance_path, start_pos, start_rot, object_type);
+```
+
+### Lua
+In script_module api
+```lua
+    self.object = self:get_object(object_id);
+```
+
+Can be also retreived from creating instance script_module api (object of created instance is returned)
+```lua
+    self.object = self:create_instance(instance_path, start_pos, start_rot, object_type);
+    // or
+    self.object = self:create_static_instance(instance_path, start_pos, start_rot, object_type);
+```
+
+## Methods
+
+
 <table>
 <tr>
     <td colspan="3">
@@ -503,7 +533,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual iref<ot::geomob> get_geomob(int id = 0) const = 0;</code></pre>
+        <pre lang="cpp"><code>virtual iref&lt;ot::geomob&gt; get_geomob(int id = 0) const = 0;</code></pre>
     </td>
 </tr>
 <tr>
@@ -569,7 +599,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual void fetch_controls(ifc_out coid::dynarray32<int32>& buf, bool append) = 0;</code></pre>
+        <pre lang="cpp"><code>virtual void fetch_controls(ifc_out coid::dynarray32&lt;int32&gt;& buf, bool append) = 0;</code></pre>
     </td>
 </tr>
 <tr>

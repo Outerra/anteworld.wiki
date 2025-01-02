@@ -130,7 +130,7 @@ Welcome to the Outerra wiki!
 * [Canvas interface](https://github.com/Outerra/anteworld/wiki/canvas-interface)
 * [Sketch interface](https://github.com/Outerra/anteworld/wiki/sketch-interface)
 * [Object interface](https://github.com/Outerra/anteworld/wiki/object-interface)
-
+* [Explosions interface](https://github.com/Outerra/anteworld/wiki/explosions-interface)
 
 ## Misc
 * [Message logging](https://github.com/Outerra/anteworld/wiki/Message-logging)
@@ -138,6 +138,6 @@ Welcome to the Outerra wiki!
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
 * [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)
 * [Intergen](https://github.com/Outerra/anteworld/wiki/Intergen)
-* [Explosions interface](https://github.com/Outerra/anteworld/wiki/explosions-interface)
+
 
 

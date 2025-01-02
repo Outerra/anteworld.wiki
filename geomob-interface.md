@@ -1,3 +1,15 @@
+## Getting interface in script
+### JavaScript
+From vehicle_script, aircraft_script or charob_script
+```js
+    this.geom = this.get_geomob(0);
+```
+
+### Lua
+From vehicle_script, aircraft_script or charob_script
+```lua
+    self.geom = self:get_geomob(0)
+```
 
 ## Methods
 
@@ -1199,7 +1211,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>coid::range<pkg::transform> get_bone_model_data() const;</code></pre>
+      <pre lang="cpp"><code>coid::range&lt;pkg::transform&gt; get_bone_model_data() const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -1561,7 +1573,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>coid::range<const pkg::mesh_desc> get_meshes() const;</code></pre>
+      <pre lang="cpp"><code>coid::range&lt;const pkg::mesh_desc&gt; get_meshes() const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -1580,7 +1592,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>coid::dynarray<pkg::mesh_group> get_lods() const;</code></pre>
+      <pre lang="cpp"><code>coid::dynarray&lt;pkg::mesh_group&gt; get_lods() const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -1637,7 +1649,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>void attach_to(const iref<ot::geomob>& geom, uint joint_id = pkg::InvalidBoneId, bool preserve_location = true);</code></pre>
+      <pre lang="cpp"><code>void attach_to(const iref&lt;ot::geomob&gt;& geom, uint joint_id = pkg::InvalidBoneId, bool preserve_location = true);</code></pre>
     </td>
   </tr>
   <tr>
@@ -2155,7 +2167,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>coid::dynarray<coid::charstr> get_displays_names() const;</code></pre>
+      <pre lang="cpp"><code>coid::dynarray&lt;coid::charstr&gt; get_displays_names() const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -2212,7 +2224,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::canvas> get_display_canvas(display_handle display_id);</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::canvas&gt; get_display_canvas(display_handle display_id);</code></pre>
     </td>
   </tr>
   <tr>
@@ -2250,7 +2262,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>coid::dynarray<entity_handle> get_attached_entities() const;</code></pre>
+      <pre lang="cpp"><code>coid::dynarray&lt;entity_handle&gt; get_attached_entities() const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -2269,7 +2281,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>void get_bones_with_attributes(ifc_out coid::dynarray32<uint>& bones_ids_out);</code></pre>
+      <pre lang="cpp"><code>void get_bones_with_attributes(ifc_out coid::dynarray32&lt;uint&gt;& bones_ids_out);</code></pre>
     </td>
   </tr>
   <tr>
@@ -2288,7 +2300,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>void get_bones_containing_attribute(coid::token attribute_key, ifc_out coid::dynarray32<uint>& bones_ids_out);</code></pre>
+      <pre lang="cpp"><code>void get_bones_containing_attribute(coid::token attribute_key, ifc_out coid::dynarray32&lt;uint&gt;& bones_ids_out);</code></pre>
     </td>
   </tr>
   <tr>
@@ -2307,7 +2319,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>bool get_bone_attributes_keys(uint bone_id, ifc_out coid::dynarray32<coid::charstr>& bone_attributes_keys_out);</code></pre>
+      <pre lang="cpp"><code>bool get_bone_attributes_keys(uint bone_id, ifc_out coid::dynarray32&lt;coid::charstr&gt;& bone_attributes_keys_out);</code></pre>
     </td>
   </tr>
   <tr>

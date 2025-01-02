@@ -1,3 +1,18 @@
+## Getting interface in script
+### JavaScript
+From vehicle_script, aircraft_script or charob_script
+```js
+    this.snd = this.sound();
+```
+
+### Lua
+From vehicle_script, aircraft_script or charob_script
+```lua
+    self.snd = self:sound()
+```
+
+## Methods
+
 <table>
   <tr>
     <td colspan="3">

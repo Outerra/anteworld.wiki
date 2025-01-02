@@ -1,3 +1,16 @@
+## Getting interface in script
+### JavaScript
+```js
+    this.explosions = this.$query_interface('ot::js::explosions.get');
+```
+
+### Lua
+```lua
+    self.explosions = query_interface("lua.ot.explosions.get")
+```
+
+## Methods
+
 <table>
   <tr>
     <td colspan="3">
@@ -96,7 +109,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>const coid::dynarray<ot::impact_info>& landed_tracers() const;</code></pre>
+      <pre lang="cpp"><code>const coid::dynarray&lt;ot::impact_info&gt;& landed_tracers() const;</code></pre>
     </td>
   </tr>
   <tr>

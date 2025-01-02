@@ -1,3 +1,18 @@
+Canvas interface is used to draw lines, texts, images etc. in scene (world).
+
+## Getting interface in script
+### JavaScript
+```js
+    this.sketch = this.$query_interface("ot::js::sketch.get");
+```
+
+### Lua
+```lua
+    self.sketch = query_interface("lua.ot.sketch.get")
+```
+
+## Methods
+
 <table>
   <tr>
     <td colspan="3">

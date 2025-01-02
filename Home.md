@@ -32,7 +32,7 @@ Welcome to the Outerra wiki!
 
 * [Creating cpp project in Visual Studio](https://github.com/Outerra/anteworld/wiki/Tutorial-%E2%80%90-creating-cpp-project-in-Visual-Studio)
 
-***(Ground) Vehicles***
+***Vehicles***
 * [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(Cpp))
 
 ***Aircrafts***
@@ -64,19 +64,19 @@ Welcome to the Outerra wiki!
 
 * [Spawning vehicles](https://github.com/Outerra/anteworld/wiki/Spawning-vehicles)
 
-**Ground vehicles**
+***Ground vehicles***
 * [Vehicle_script](https://github.com/Outerra/anteworld/wiki/vehicle_script)
 * [Vehicle chassis return parameters](https://github.com/Outerra/anteworld/wiki/Vehicle-chassis-parameters)
 * [Wheel parameters](https://github.com/Outerra/anteworld/wiki/wheel-structure)
 * [Connecting vehicles](https://github.com/Outerra/anteworld/wiki/Connecting-vehicles)
 * [Wheel run-time data](https://github.com/Outerra/anteworld/wiki/wheel_data)
 
-**Aircrafts**
+***Aircrafts***
 * [Aircraft_script](https://github.com/Outerra/anteworld/wiki/Aircraft_script)
 * [JSBSim & Aeromatic](https://github.com/Outerra/anteworld/wiki/JSBSim-&-Aeromatic)
 * [JSBSim properties](https://github.com/Outerra/anteworld/wiki/JSBSim-properties)
 
-**Watercraft**
+***Watercraft***
 * [Watercraft parameters](https://github.com/Outerra/anteworld/wiki/Watercraft-parameters)
 
 ## Character

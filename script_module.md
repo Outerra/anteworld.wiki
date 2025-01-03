@@ -412,7 +412,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> create_instance(const coid::token& model, const double3& pos, const glm::quat& rot, ot::object_create_flags flags)</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; create_instance(const coid::token& model, const double3& pos, const glm::quat& rot, ot::object_create_flags flags)</code></pre>
     </td>
   </tr>
   <tr>
@@ -436,7 +436,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> create_static_instance(const coid::token& model, const double3& pos, const glm::quat& rot, ot::object_create_flags flags)</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; create_static_instance(const coid::token& model, const double3& pos, const glm::quat& rot, ot::object_create_flags flags)</code></pre>
     </td>
   </tr>
   <tr>
@@ -483,7 +483,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>const coid::dynarray32<ot::triggered_sensor_info>& get_tiggered_sensors() const</code></pre>
+      <pre lang="cpp"><code>const coid::dynarray32&lt;ot::triggered_sensor_info&gt;& get_tiggered_sensors() const</code></pre>
     </td>
   </tr>
   <tr>
@@ -502,7 +502,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>const coid::dynarray<ot::impact_info>& get_landed_projectiles() const</code></pre>
+      <pre lang="cpp"><code>const coid::dynarray&lt;ot::impact_info&gt;& get_landed_projectiles() const</code></pre>
     </td>
   </tr>
   <tr>
@@ -902,7 +902,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> find_object(const double3& from, const float3& ray, float maxlen, ifc_out double3* hitpoint = 0, ifc_out float3* normal = 0, entity_handle exclude_obj = entity_handle()) const</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; find_object(const double3& from, const float3& ray, float maxlen, ifc_out double3* hitpoint = 0, ifc_out float3* normal = 0, entity_handle exclude_obj = entity_handle()) const</code></pre>
     </td>
   </tr>
   <tr> 
@@ -932,7 +932,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> find_object_mesh(const double3& from, const float3& ray, float maxlen, ifc_out int& mesh_id, ifc_out double3* hitpoint = 0, ifc_out float3* normal = 0, entity_handle exclude_obj = entity_handle()) const;</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; find_object_mesh(const double3& from, const float3& ray, float maxlen, ifc_out int& mesh_id, ifc_out double3* hitpoint = 0, ifc_out float3* normal = 0, entity_handle exclude_obj = entity_handle()) const;</code></pre>
     </td>
   </tr>
   <tr> 
@@ -1007,7 +1007,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> get_object(entity_handle eid) const;</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; get_object(entity_handle eid) const;</code></pre>
     </td>
   </tr>
   <tr> 
@@ -1159,7 +1159,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>virtual void update_actions_script(float dt, const coid::range<int32>& actbuf) { }</code></pre>
+      <pre lang="cpp"><code>virtual void update_actions_script(float dt, const coid::range&lt;int32&gt;& actbuf) { }</code></pre>
     </td>
   </tr>
   <tr> 
@@ -1341,7 +1341,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>virtual void on_before_reload(coid::dynarray<uint8>& user_data) { }</code></pre>
+      <pre lang="cpp"><code>virtual void on_before_reload(coid::dynarray&lt;uint8&gt;& user_data) { }</code></pre>
     </td>
   </tr>
   <tr> 
@@ -1363,7 +1363,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>virtual void on_after_reload(const coid::dynarray<uint8>& user_data) { }</code></pre>
+      <pre lang="cpp"><code>virtual void on_after_reload(const coid::dynarray&lt;uint8&gt;& user_data) { }</code></pre>
     </td>
   </tr>
   <tr> 
@@ -1494,4 +1494,3 @@
     </td>
   </tr>
 </table>
-

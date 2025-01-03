@@ -43,7 +43,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::geomob> get_geomob(int id = 0) const;</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::geomob&gt; get_geomob(int id = 0) const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -463,7 +463,7 @@
 <table>
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> object_test(const float3& pos, const float3& dir, float maxdist, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}, uint joint = pkg::InvalidBoneId) const;</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; object_test(const float3& pos, const float3& dir, float maxdist, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}, uint joint = pkg::InvalidBoneId) const;</code></pre>
     </td>
   </tr>
   <tr>
@@ -492,7 +492,7 @@
 <table>
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>void attach_object(const iref<ot::object>& obj, uint joint_id, const float3& pos, const quat& rot, uint custom_id);</code></pre>
+      <pre lang="cpp"><code>void attach_object(const iref&lt;ot::object&gt;& obj, uint joint_id, const float3& pos, const quat& rot, uint custom_id);</code></pre>
     </td>
   </tr>
   <tr>
@@ -518,7 +518,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::object> detach_object(uint custom_id, bool activate);</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; detach_object(uint custom_id, bool activate);</code></pre>
     </td>
   </tr>
   <tr>
@@ -538,10 +538,31 @@
     <td colspan="3"></td>
   </tr>
 
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; get_attached_to() const;</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th width="500">Parameter Description</th>
+    <th width="500">Returns</th>
+    <th width="500">Description</th>
+  </tr>
+  <tr>
+    <td>
+    </td>
+    <td><strong>return:</strong> the object this object is attached to or nullptr if this object is free</td>
+    <td>Get object we are attached to</td>
+  </tr>
+  <tr>
+    <td colspan="3">
+    </td>
+  </tr>
+
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>bool detach_ot_object(const iref<ot::object>& object, bool activate);</code></pre>
+      <pre lang="cpp"><code>bool detach_ot_object(const iref&lt;ot::object&lg;& object, bool activate);</code></pre>
     </td>
   </tr>
   <tr>
@@ -812,7 +833,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::sndgrp> sound();</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::sndgrp&gt; sound();</code></pre>
     </td>
   </tr>
   <tr>
@@ -1352,7 +1373,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::canvas> get_display_canvas(uint display_id);</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::canvas&gt; get_display_canvas(uint display_id);</code></pre>
     </td>
   </tr>
   <tr>
@@ -1374,7 +1395,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>coid::dynarray<coid::charstr> get_display_names();</code></pre>
+      <pre lang="cpp"><code>coid::dynarray&lt;coid::charstr&gt; get_display_names();</code></pre>
     </td>
   </tr>
   <tr>
@@ -1569,7 +1590,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>void fetch_controls(coid::dynarray32<int32>& buf, bool append);</code></pre>
+      <pre lang="cpp"><code>void fetch_controls(coid::dynarray32&lt;int32&gt;& buf, bool append);</code></pre>
     </td>
   </tr>
   <tr>
@@ -1632,7 +1653,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>coref<ot::component::animator> get_animator();</code></pre>
+      <pre lang="cpp"><code>coref&lt;ot::component::animator&gt; get_animator();</code></pre>
     </td>
   </tr>
   <tr>
@@ -1652,7 +1673,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>iref<ot::jsb> jsb();</code></pre>
+      <pre lang="cpp"><code>iref&lt;ot::jsb&gt; jsb();</code></pre>
     </td>
   </tr>
   <tr>
@@ -1980,7 +2001,7 @@
 
   <tr>
     <td colspan="3">
-      <pre lang="cpp"><code>virtual void update_actions_script( float dt, const coid::range<int32>& actbuf ) {}</code></pre>
+      <pre lang="cpp"><code>virtual void update_actions_script( float dt, const coid::range&lt;int32&gt;& actbuf ) {}</code></pre>
     </td>
   </tr>
   <tr>
@@ -2104,4 +2125,3 @@
   </tr>
 
 </table>
-

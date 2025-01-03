@@ -25,7 +25,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual iref<ot::geomob> get_geomob(int id = 0) const;</code></pre>
+        <pre lang="cpp"><code>virtual iref&lt;ot::geomob&gt; get_geomob(int id = 0) const;</code></pre>
     </td>
 </tr>
 <tr>
@@ -395,7 +395,7 @@
 <table>
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual iref<ot::object> object_test(const float3& pos, const float3& dir, float maxdist, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}, uint joint = pkg::InvalidBoneId) const;</code></pre>
+        <pre lang="cpp"><code>virtual iref&lt;ot::object&gt; object_test(const float3& pos, const float3& dir, float maxdist, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}, uint joint = pkg::InvalidBoneId) const;</code></pre>
     </td>
 </tr>
 <tr>
@@ -420,7 +420,7 @@
 <table>
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual void attach_object(const iref<ot::object>& obj, uint joint_id, const float3& pos, const quat& rot, uint custom_id);</code></pre>
+        <pre lang="cpp"><code>virtual void attach_object(const iref&lt;ot::object&gt;& obj, uint joint_id, const float3& pos, const quat& rot, uint custom_id);</code></pre>
     </td>
 </tr>
 <tr>
@@ -444,7 +444,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual iref<ot::object> detach_object(uint custom_id, bool activate);</code></pre>
+        <pre lang="cpp"><code>virtual iref&lt;ot::object&gt; detach_object(uint custom_id, bool activate);</code></pre>
     </td>
 </tr>
 <tr>
@@ -465,7 +465,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual iref<ot::object> get_attached_to() const;</code></pre>
+        <pre lang="cpp"><code>virtual iref&lt;ot::object&gt; get_attached_to() const;</code></pre>
     </td>
 </tr>
 <tr>
@@ -483,7 +483,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual bool detach_ot_object(const iref<ot::object>& object, bool activate);</code></pre>
+        <pre lang="cpp"><code>virtual bool detach_ot_object(const iref&lt;ot::object&gt;& object, bool activate);</code></pre>
     </td>
 </tr>
 <tr>
@@ -720,7 +720,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>iref<ot::sndgrp> sound();</code></pre>
+        <pre lang="cpp"><code>iref&lt;ot::sndgrp&gt; sound();</code></pre>
     </td>
 </tr>
 <tr>
@@ -1200,7 +1200,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>iref<ot::canvas> get_display_canvas(uint display_id);</code></pre>
+        <pre lang="cpp"><code>iref&lt;ot::canvas&gt; get_display_canvas(uint display_id);</code></pre>
     </td>
 </tr>
 <tr>
@@ -1220,7 +1220,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>coid::dynarray<coid::charstr> get_display_names();</code></pre>
+        <pre lang="cpp"><code>coid::dynarray&lt;coid::charstr&gt; get_display_names();</code></pre>
     </td>
 </tr>
 <tr>
@@ -1407,7 +1407,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>void fetch_controls(coid::dynarray32<int32>& buf, bool append);</code></pre>
+        <pre lang="cpp"><code>void fetch_controls(coid::dynarray32&lt;int32&gt;& buf, bool append);</code></pre>
     </td>
 </tr>
 <tr>
@@ -1470,7 +1470,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>coref<ot::component::animator> get_animator();</code></pre>
+        <pre lang="cpp"><code>coref&lt;ot::component::animator&gt; get_animator();</code></pre>
     </td>
 </tr>
 <tr>
@@ -1488,7 +1488,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>iref<ot::object> spawn_object(const coid::token& model, const float3& pos, const glm::quat& rot, bool persistent);</code></pre>
+        <pre lang="cpp"><code>iref&lt;ot::object&gt; spawn_object(const coid::token& model, const float3& pos, const glm::quat& rot, bool persistent);</code></pre>
     </td>
 </tr>
 <tr>
@@ -1511,7 +1511,7 @@
 <table>
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>iref<ot::object> object_test_from_camera(float maxdist, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}) const;</code></pre>
+        <pre lang="cpp"><code>iref&lt;ot::object&gt; object_test_from_camera(float maxdist, ifc_out ot::hitpoint* hp = 0, ot::hit_flags hpflags = {.hit = true, .normal = true, .objects = true, .dynamic = true, .selftest = false}) const;</code></pre>
     </td>
 </tr>
 <tr>
@@ -1528,6 +1528,140 @@
     <td><strong>returns:</strong> iref of the object</td>
     <td>Test object interaction from camera view</td>
 </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>iref&lt;ot::object&gt; get_object_in_focus() const;</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th>Parameter Description</th>
+    <th>Returns</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td></td>
+    <td><strong>return:</strong> object in interactive focus</td>
+    <td>Returns the object that is currently in the interactive focus of the character.</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void move(const float3&amp; pos, float yawd = 0.0f, float pitch = 0.0f, float roll = 0.0f);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th>Parameter Description</th>
+    <th>Returns</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>
+      <strong>pos:</strong> Relative position in tangent space (x: side, y: forward, z: up)<br>
+      <strong>yawd:</strong> Yaw angle delta in radians (default: 0.0)<br>
+      <strong>pitch:</strong> Pitch angle in radians (default: 0.0)<br>
+      <strong>roll:</strong> Roll angle in radians (default: 0.0)
+    </td>
+    <td></td>
+    <td>Moves the character relative to its current position in tangent space.3 <br> 
+        <strong>Only dynamic game objects can move.</strong></td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void rotate(const float3&amp; fwd);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th>Parameter Description</th>
+    <th>Returns</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td><strong>fwd:</strong> Forward vector to align to (in ECEF space)</td>
+    <td></td>
+    <td>Sets the rotation of the object. This method is primarily for initial setup of the object's rotation. For runtime rotation, the move method is recommended.</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>float height() const;</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th>Parameter Description</th>
+    <th>Returns</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td></td>
+    <td><strong>return:</strong> height above terrain</td>
+    <td>Returns the current height of the object above the terrain.</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>iref&lt;ot::interactor&gt; enter_vehicle(const iref&lt;ot::object&gt;&amp; obj, uint bone_id = pkg::InvalidBoneId, bool preserve_position = true, const float3&amp; pos = float3(), const quat&amp; rot = quat(), ot::ECameraMode camode = ot::CamPrevious, ot::EControlsBinding bindio = ot::BindControls);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th>Parameter Description</th>
+    <th>Returns</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>
+      <strong>obj:</strong> Object to enter (can be null if re-entering a different bone)<br>
+      <strong>bone_id:</strong> Bone to attach to (default is the model pivot)<br>
+      <strong>preserve_position:</strong> True to preserve the current world position relative to the bone, false to reset<br>
+      <strong>pos:</strong> Relative position<br>
+      <strong>rot:</strong> Relative rotation<br>
+      <strong>camode:</strong> Camera mode to use<br>
+      <strong>bindio:</strong> Bind user controls
+    </td>
+    <td><strong>return:</strong> entered object (can be different than the one passed in, in case static object was awakened)</td>
+    <td>Enters a vehicle/interactor object. </td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr>
+    <td colspan="3">
+      <pre lang="cpp"><code>void exit_vehicle(bool preserve_position, const float3&amp; pos = float3(), const quat&amp; rot = quat(), ot::ECameraMode camode = ot::CamPrevious);</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <th>Parameter Description</th>
+    <th>Returns</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>
+      <strong>preserve_position:</strong> True to preserve current position relative to the exited object<br>
+      <strong>pos:</strong> Relative position to the exited object<br>
+      <strong>rot:</strong> Relative rotation to the exited object<br>
+      <strong>camode:</strong> Camera mode to use after exit
+    </td>
+    <td></td>
+    <td>Exits the entered object. <br>
+        <strong>Note:</strong> currently, this method is only usable for vehicles.</td>
+  </tr>
+  <tr>
+    <td colspan="3"></td>
+  </tr>
 
 </table>
 
@@ -1577,7 +1711,7 @@
 
 <tr>
     <td colspan="3">
-        <pre lang="cpp"><code>virtual void update_actions_script(float dt, const coid::range<int32>& actbuf);</code></pre>
+        <pre lang="cpp"><code>virtual void update_actions_script(float dt, const coid::range&lt;int32&gt;& actbuf);</code></pre>
     </td>
 </tr>
 <tr>

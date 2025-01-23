@@ -66,7 +66,7 @@ To spawn a train or wagon, you can either double click on it, or use the ![image
 
 ![image](https://github.com/user-attachments/assets/b4dc04b5-3634-4efd-8ffc-bc778461827b)
 
-**Note:** When spawning trains/wagons using the train spawner, you have to look at the rails from the side (as show in picture bellow). Otherwise it either doesn't spawn or in case of trains, it wont work if it's not correctly placed on rails. 
+**Warning:** when spawning trains/wagons using the train spawner, you have to look at the rails from the side, while having the rails in the middle of the screen (as show in picture bellow). Otherwise it either doesn't spawn or in case of trains, it wont work if it's not correctly placed on rails. 
 
 ![image](https://github.com/user-attachments/assets/0f1fd5e0-d5f1-4b77-b056-aa03b28e24f2)
 

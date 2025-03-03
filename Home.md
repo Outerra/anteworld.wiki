@@ -140,6 +140,6 @@ Welcome to the Outerra wiki!
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
 * [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)
 * [Intergen](https://github.com/Outerra/anteworld/wiki/Intergen)
-
+* [Vecmath](https://github.com/Outerra/anteworld/wiki/vecmath.js)
 
 

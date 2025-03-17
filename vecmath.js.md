@@ -41,7 +41,7 @@ It is located in `bin/lib` folder.
 
 **Parameters:**
 - `obj` *(Vec2)*: The input vector.
-- `result` *(Vec2, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec2, optional)*: Optional vector to store the result.
 
 **Returns:** The negated vector.
 
@@ -52,7 +52,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec2)*: The first vector.
 - `obj2` *(Vec2)*: The second vector.
-- `result` *(Vec2, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec2, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after addition.
 
@@ -63,7 +63,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec2)*: The first vector.
 - `obj2` *(Vec2)*: The second vector.
-- `result` *(Vec2, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec2, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after subtraction.
 
@@ -74,7 +74,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec2)*: The first vector.
 - `obj2` *(Vec2)*: The second vector.
-- `result` *(Vec2, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec2, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after multiplication.
 
@@ -86,7 +86,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj` *(Vec2)*: The vector object.
 - `scalar` *(number)*: The scaling factor.
-- `result` *(Vec2, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec2, optional)*: Optional vector to store the result.
 
 **Returns:** The scaled vector.
 
@@ -246,7 +246,7 @@ It is located in `bin/lib` folder.
 
 **Parameters:**
 - `obj` *(Vec3)*: The input vector.
-- `result` *(Vec3, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** The negated vector.
 
@@ -258,7 +258,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec3)*: The first vector.
 - `obj2` *(Vec3)*: The second vector.
-- `result` *(Vec3, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after addition.
 
@@ -269,7 +269,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec3)*: The first vector.
 - `obj2` *(Vec3)*: The second vector.
-- `result` *(Vec3, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after subtraction.
 
@@ -280,7 +280,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec3)*: The first vector.
 - `obj2` *(Vec3)*: The second vector.
-- `result` *(Vec3, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after multiplication.
 
@@ -292,7 +292,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec3)*: The first vector.
 - `obj2` *(Vec3)*: The second vector.
-- `result` *(Vec3, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** The cross product vector.
 
@@ -304,7 +304,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec3)*: The first vector.
 - `obj2` *(Vec3)*: The second vector.
-- `result` *(Vec3, optional)*: Vector used when inputs are nearly parallel.
+- `fallback` *(Vec3, optional)*: Vector used when inputs are nearly parallel.
 
 **Returns:** A perpendicular vector or fallback if needed.
 
@@ -316,7 +316,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj` *(Vec3)*: The vector object.
 - `scalar` *(number)*: The scaling factor.
-- `result` *(Vec3, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** The scaled vector.
 
@@ -389,7 +389,7 @@ It is located in `bin/lib` folder.
 - `fromObj` *(Vec3)*: Start vector.
 - `toObj ` *(Vec3)*: End vector.
 - `t` *(number)*: Interpolation factor (0 to 1).
-- `result` *(Vec3, optional)*: Stores the result if provided.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** An interpolated vector.
 
@@ -401,7 +401,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj` *(Vec3)*:  Vector to rotate.
 - `q` *(Quaternion)*: Rotation quaternion.
-- `result` *(Vec3, optional)*: Stores the result if provided.
+- `result` *(Vec3, optional)*: Optional vector to store the result.
 
 **Returns:** The rotated vector.
 
@@ -539,7 +539,7 @@ It is located in `bin/lib` folder.
 
 **Parameters:**
 - `obj` *(Vec4)*: The input vector.
-- `result` *(Vec4, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec4, optional)*: Optional vector to store the result.
 
 **Returns:** The negated vector.
 
@@ -551,19 +551,19 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec4)*: The first vector.
 - `obj2` *(Vec4)*: The second vector.
-- `result` *(Vec4, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec4, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after addition.
 
 
 ***
-### Vec4.sub(obj1, obj2, result)`
+### `Vec4.sub(obj1, obj2, result)`
 **Description:** Subtracts one vector from another.
 
 **Parameters:**
 - `obj1` *(Vec4)*: The first vector.
 - `obj2` *(Vec4)*: The second vector.
-- `result` *(Vec4, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec4, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after subtraction.
 
@@ -575,7 +575,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj1` *(Vec4)*: The first vector.
 - `obj2` *(Vec4)*: The second vector.
-- `result` *(Vec4, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec4, optional)*: Optional vector to store the result.
 
 **Returns:** The resulting vector after multiplication.
 
@@ -587,7 +587,7 @@ It is located in `bin/lib` folder.
 **Parameters:**
 - `obj` *(Vec4)*: The vector object.
 - `scalar` *(number)*: The scaling factor.
-- `result` *(Vec4, optional)*: A vector to store the result. If omitted, a new vector is returned.
+- `result` *(Vec4, optional)*: Optional vector to store the result.
 
 **Returns:** The scaled vector.
 
@@ -705,3 +705,265 @@ It is located in `bin/lib` folder.
 - `result` *(Vec4, optional)*: Optional vector to store the result.
 
 **Returns:** Copied vector.
+
+
+
+
+## Quaternion functions
+
+### `Quaternion.get(obj, index)`
+**Description:** Retrieves a specific component of a quaternion based on an index.
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion object.
+- `index` *(number)*: The index (0 = x, 1 = y, 2 = z, 3 = w).
+
+**Returns:** The corresponding component value or NaN if the index is out of range.
+
+***
+### `Quaternion.set(obj, index, val)`
+**Description:** Sets a specific component of a quaternion based on an index.
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion object.
+- `index` *(number)*: The index (0 = x, 1 = y, 2 = z, 3 = w).
+- `val` *(number)*: The value to assign.
+
+**Returns:** The modified quaternion object.
+
+
+***
+### `Quaternion.setAll(obj, x, y, z, w)`
+**Description:** Sets all four components of a quaternion at once.
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion object.
+- `x, y, z, w` *(numbers)*: The new values for each component.
+
+**Returns:** The modified quaternion object.
+
+***
+### `Quaternion.setFromAxisAngle(axis, angle, result)`
+**Description:** Creates a quaternion from an axis-angle rotation.
+
+**Parameters:**
+- `obj` *(Vec3)*: A normalized vector representing the rotation axis.
+- `angle` *(number)*: The rotation angle in radians.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** A new quaternion or the modified result quaternion.
+
+***
+### `Quaternion.setFromAxisCos(axis, cosAngle, ccw, result)`
+**Description:** Creates a quaternion from a given axis and cosine of the angle.
+
+**Parameters:**
+- `axis` *(Vec3)*: A normalized rotation axis.
+- `cosAngle` *(number)*: Cosine of the rotation angle.
+- `ccw` *(boolean, optional)*: If true, applies a counterclockwise rotation.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+
+**Returns:** A new quaternion or the modified result.
+
+***
+### `Quaternion.setFromAxisCosSin(axis, cosAngle, sinAngle, result)`
+**Description:** Constructs a quaternion from an axis of rotation and the cosine and sine of an angle.
+
+**Parameters:**
+- `axis` *(Vec3)*: The axis around which the rotation happens.
+- `cosAngle` *(number)*: Cosine of the rotation angle.
+- `sinAngle` *(number)*: Sine of the rotation angle.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+
+**Returns:** A new quaternion or the modified result.
+
+
+***
+### `Quaternion.setFromTwoVectors(u, v, result)`
+**Description:** Computes a quaternion that rotates vector `u` to align with vector `v`.
+
+**Parameters:**
+- `u` *(Vec3)*: The initial normalized vector.
+- `v` *(Vec3)*: The target normalized vector.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** A quaternion representing the rotation from u to v.
+
+***
+### `Quaternion.setFromTwoVectors2(u, v, plane, result)`
+**Description:** Computes a quaternion that rotates vector `u` to align with vector `v`. Handles edge cases where `u` and `v` are opposite directions.
+
+**Parameters:**
+- `u` *(Vec3)*: The initial vector.
+- `v` *(Vec3)*: The target vector.
+- `plane` *(Vec3, optional)*: A reference plane to handle 180-degree flips. it's used to compute a perpendicular vector.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** A quaternion representing the rotation from u to v.
+
+
+***
+### `Quaternion.setFromEuler(euler, order, result)`
+**Description:** Creates a quaternion from Euler angles.
+
+**Parameters:**
+- `euler` *(Vec3)*: The Euler angles in radians (x = pitch, y = yaw, z = roll).
+- `order` *(string, optional)*: Rotation order (e.g., 'XYZ').
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** A new quaternion or the modified result.
+
+***
+### `Quaternion.convertToEuler(q, order, result)`
+**Description:** Converts a quaternion to Euler angles.
+
+**Parameters:**
+- `q` *(Quaternion)*: The quaternion to convert.
+- `order` *(string, optional)*: Rotation order ('XYZ' default).
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** Euler angles as a Vec3.
+
+
+***
+### `Quaternion.setFromFwdAndUpVector(fwd, up, camera, result)`
+**Description:** Creates a quaternion that aligns a forward vector and an up vector.
+
+**Parameters:**
+- `fwd` *(Vec3)*: The forward vector.
+- `up` *(Vec3)*: The up vector.
+- `camera` *(boolean, optional)*: If true, adjusts for camera orientation.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** A quaternion that aligns fwd and up.
+
+***
+### `Quaternion.setFromHpr(wpos, h, p, r, camera, result)`
+**Description:** Creates a quaternion from heading, pitch, and roll (HPR).
+
+**Parameters:**
+- `wpos` *(Vec3)*: The world position.
+- `h` *(number)*: Heading (yaw) in radians.
+- `p` *(number)*: Pitch in radians.
+- `r` *(number)*: Roll in radians.
+- `camera` *(boolean, optional)*: If true, applies camera adjustments.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** Quaternion representing the HPR rotation.
+
+***
+### `Quaternion.convertToHpr(wpos, quat, camera, result)`
+**Description:** Converts a quaternion into heading, pitch, and roll.
+
+**Parameters:**
+- `wpos` *(Vec3)*: The world position.
+- `quat` *(Quaternion)*: The quaternion to convert.
+- `camera` *(boolean, optional)*: If true, adjusts for camera orientation.
+- `result` *(Quaternion, optional)*:Optional quaternion to store the result.
+
+**Returns:** A Vec3 containing heading, pitch, and roll.
+
+***
+### `Quaternion.conjugate(obj, result)`
+**Description:** Computes the conjugate of a quaternion (negates x, y, z).
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion to conjugate.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** New quaternion or the modified result.
+
+
+***
+### `Quaternion.normalize(obj, result)`
+**Description:** Normalizes a quaternion to unit length.
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion to normalize.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** New quaternion or the modified result.
+
+***
+### `Quaternion.inverse(obj, result)`
+**Description:** Computes the inverse of a quaternion by conjugating it and then normalizing the result.
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion to invert.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** New quaternion or the modified result.
+
+***
+### `Quaternion.mul(obj1, obj2, result)`
+**Description:** Performs quaternion multiplication, combining two rotations.
+
+**Parameters:**
+- `obj1` *(Quaternion)*: The first quaternion.
+- `obj2` *(Quaternion)*: The second quaternion.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** New quaternion or the modified result.
+
+***
+### `Quaternion.dot(obj1, obj2)`
+**Description:** Computes the dot product between two quaternions, measuring similarity.
+
+**Parameters:**
+- `obj1` *(Quaternion)*: The first quaternion.
+- `obj2` *(Quaternion)*: The second quaternion.
+
+**Returns:** A number representing the dot product of obj1 and obj2.
+
+***
+### `Quaternion.slerp(qa, qb, t, result)`
+**Description:** Performs spherical linear interpolation (SLERP) between two quaternions for smooth rotation transitions.
+
+**Parameters:**
+- `qa` *(Quaternion)*: The starting quaternion.
+- `qb` *(Quaternion)*: The target quaternion.
+- `t` *(number)*: A value between 0 and 1 representing the interpolation amount.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** New quaternion or the modified result.
+
+***
+### `Quaternion.angle(obj1, obj2)`
+**Description:** Computes the angle between two quaternions.
+
+**Parameters:**
+- `obj1` *(Quaternion)*: The first quaternion.
+- `obj2` *(Quaternion)*: The second quaternion.
+
+**Returns:** The angle (in radians) between obj1 and obj2.
+
+***
+### `Quaternion.distance(obj1, obj2)`
+**Description:** Computes the distance between two quaternions based on their dot product.
+
+**Parameters:**
+- `obj1` *(Quaternion)*: The first quaternion.
+- `obj2` *(Quaternion)*: The second quaternion.
+
+**Returns:** A value representing the distance between obj1 and obj2.
+
+***
+### `Quaternion.getLength(obj)`
+**Description:** Computes the magnitude (length) of a quaternion.
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion whose length is to be computed.
+
+**Returns:** The magnitude of obj.
+
+***
+### `Quaternion.copy(obj, result)`
+**Description:** Copies a quaternion into another quaternion or creates a new one with the same values.
+
+**Parameters:**
+- `obj` *(Quaternion)*: The quaternion to copy.
+- `result` *(Quaternion, optional)*: Optional quaternion to store the result.
+
+**Returns:** Quaternion - copy of obj.

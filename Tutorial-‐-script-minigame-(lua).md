@@ -68,7 +68,7 @@ local instances_count
 local invaders_destroyed
 local game_over
 
--- Location and time related variables
+-- Location and day time
 local is_loc_ready
 local time_set
 
@@ -346,17 +346,18 @@ Recognized tokens for relative path:
 **transp** - true or 1 if the window should support transparency
 
 ```lua
+function on_game_over(api)
     game_over = true
 
     -- Open a window, loading the specified HTML
     api:open_window("www/GameOverScreen.html?width=" .. screen_size.x .. "&height=" .. screen_size.y)
 end
 ```
+Create helper function to remove remaining spawned invaders from the scene
 
-Create function, which is used to reload the minigame
 
 ```lua
-function reload_game()
+function remove_spawned_invaders()
     -- Remove remaining invaders from the scene
     for i = 1, #invader_array do
         for j = 1, #invader_array[i].invaders do
@@ -367,6 +368,15 @@ function reload_game()
             end
         end
     end
+end 
+```
+
+Create function, which is used to reload the minigame, when "Reload" button is pressed in "Game over" HTML menu
+
+```lua
+function reload_game()
+    -- Remove spawned invaders from scene
+    remove_spawned_invaders()
 
     -- Set values to initial state
     timer = 0
@@ -385,6 +395,8 @@ function reload_game()
     invaders_destroyed = 0
     game_over = false
     time_set = false
+    is_loc_ready = false 
+    exit_game = false
 
     trigger_sensor = {}
     invader_array = {}
@@ -578,16 +590,13 @@ function ot.script_module:on_initialize()
     cannon_geom = nil
     game_over = false
     spawning = true
-    cannon_got = false
     cannon_entered = false
-    time_set = false
-    invader_01_loaded = false
-    invader_02_loaded = false
+    invader_01_loaded = false 
+    invader_02_loaded = false 
     cannon_loaded = false
-    is_loc_ready = false
-    time_set = false  
+    time_set = false
+    is_loc_ready = false  
     exit_game = false
-
     timer = 0
     last_spawn_time = 0
     score = 0
@@ -634,8 +643,9 @@ function ot.script_module:on_initialize()
 end
 ```
 
-
-**before_simulation_step** is called 60 times per second, similiar to simulation_step from vehicle_script api
+**before_simulation_step** is called before simulation step, 60 times per second
+* **1. param** -  dtns - time delta [ns] since simulation step
+* **2. param** -  ns_sim - absolute simulation time [ns]
 
 Method **set_time** is used, to set time of the day.
 * **1. parameter** - day of the year
@@ -654,6 +664,17 @@ Method **get_landed_projectiles** returns an array of landed projectiles (tracer
 ```lua
 function ot.script_module:before_simulation_step(dtns, ns_sim)
 
+    -- Do not continue on game over
+    if game_over then
+        return
+    -- When all lives are lost, set game over
+    elseif hearts_remaining <= 0 then
+        game_over = true
+        on_game_over(self)
+
+        return
+    end
+
     -- Check if location is ready
     -- returns - true if last loaded location is ready
     is_loc_ready = self:is_location_ready()
@@ -669,14 +690,19 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
         self:set_time(1, 36000, false)
         
         time_set = true
+        
+        return
     end
 
+    -- When cannon is loaded, spawn the cannon, get it's geometry and enter it 
     if cannon_loaded and not cannon_entered then
+        -- If cannon is not yet spawned
         if cannon == nil then
-            -- Spawn cannon
-            local cannon_start_pos = {x = -1941613.3096685943, y = 5212175.574482916, z = 3123162.568296084}
+            -- Spawn cannon 
+            local cannon_start_pos = {x = -1941609.2055510941, y = 5212173.27245129, z = 3123161.9673035163}
             local cannon_start_rot = {x = -0.49617794156074524, y = -0.09487587213516235, z = 0.14400778710842133, w = 0.8509216904640198}
             cannon = self:create_static_instance(CANNON_PATH, cannon_start_pos, cannon_start_rot, 2)
+        -- When cannon is spawned
         else
             -- Get cannon geometry
             cannon_geom = cannon:get_geomob()
@@ -694,26 +720,10 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
         end
     end
 
-    -- Do not continue until cannon is loaded
-    if not cannon then
+    -- Do not continue until cannon and invaders models are loaded
+    if not cannon or not cannon_geom or not cannon_entered or not invader_01_loaded or not invader_02_loaded then
         return
     end
-
-    -- Do not continue on game over
-    if game_over then
-        return
-    -- When all lives are lost, set game over
-    elseif hearts_remaining <= 0 then
-        game_over = true
-        on_game_over(self)
-
-        return
-    end
-
-    -- Calculate dt
-    local dt = dtns / 1000000000
-    -- Increment the timer by the delta time
-    timer = timer + dt
 
     -- Load projectile after some time
     if timer - loaded_time > PROJECTILE_LOAD_TIME and projectiles_loaded < MAX_PROJECTILES then
@@ -721,11 +731,14 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
         projectiles_loaded = projectiles_loaded + 1
     end
 
-    -- Check if invaders got to end position (if they triggered the sensor on end position)
-    -- Method "get_tiggered_sensors" returns an array of objects that triggered the sensor in the current frame
-    local trigger_sensor = self:get_tiggered_sensors()
+    -- For performance reasons, start with triggered sensor after some time... 
+    if timer > 15 then
+        -- Check if invaders got to end position (if they triggered the sensor on end position)
+        -- Method "get_tiggered_sensors" returns an array of objects that triggered the sensor in the current frame
+        trigger_sensor = self:get_tiggered_sensors()
+    end
 
-    -- If an invader triggered the sensor, loop through the invaders to find the triggered one, based on its id
+    -- If an invader triggered the sensor, loop through the invaders in reverse order to find the triggered one, based on its id
     if #trigger_sensor > 0 then
         for t = #trigger_sensor, 1, -1 do
             -- Get the id of the invader that triggered the sensor
@@ -741,6 +754,7 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
                 -- Loop through the invaders
                 for i = #invader_array, 1, -1 do
                 
+                    -- To break out of the outer loop
                     if break_outer_loop == true then
                         break
                     end
@@ -756,7 +770,7 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
                         end
 
                         -- Check if the invader is the one that triggered the sensor, by comparing the id
-                        if triggered_invader_obj:id() == invader.instance:id() then
+                        if triggered_invader_obj:scene_id() == invader.instance:scene_id() then
                             -- Set the "removed" flag
                             invader.removed = true
                             -- Remove the invader
@@ -815,14 +829,14 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
 
         -- Adjust the spawn time for early waves
         if lvl_stage == 1 then
-            invader_line.spawn_time = invader_line.spawn_time - 26 * (1 / INVADERS_SPEED)
+            invader_line.spawn_time = invader_line.spawn_time - 22.5 * (1 / INVADERS_SPEED)
         elseif lvl_stage == 2 then
             invader_lines_in_group = 2
 
             if spawned_lines == 0 then
-                invader_line.spawn_time = invader_line.spawn_time - 13 * (1 / INVADERS_SPEED)
-            elseif spawned_lines == 1 then
                 invader_line.spawn_time = invader_line.spawn_time - 11.5 * (1 / INVADERS_SPEED)
+            elseif spawned_lines == 1 then
+                invader_line.spawn_time = invader_line.spawn_time - 10 * (1 / INVADERS_SPEED)
             end
         end
 
@@ -862,19 +876,26 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
             -- Check if the hit object was not earth
             if hit_id ~= 0xffffffff then                
                 local break_outer_loop = false
-            
+                
+                -- Loop through each invader line
                 for i = 1, #invader_array do
                 
+                    -- To break out of the outer loop
                     if break_outer_loop == true then
                         break
                     end
                 
+                    -- Loop through each invader in the current line
                     for j = 1, #invader_array[i].invaders do
                         local invader = invader_array[i].invaders[j]
 
-                        -- Check if the hit ID matches the invader's ID
-                        if hit_id == invader.instance:id() then
+                        -- Check if the hit ID matches the current invader's ID
+                        if hit_id == invader.instance:scene_id() then
+                            -- Get invaders ECEF position
                             local invader_pos = invader.instance:get_pos()
+                            
+                            -- Calculate ECEF hit position, by adding relative hit position to invaders ECEF position (ECEF position needed for creating explosion...)
+                            -- Note: returned relative hit position is oriented in world space, so there is no need to change rotation
                             local hit_pos_ecef = {
                                 x = invader_pos.x + hit_pos.x,
                                 y = invader_pos.y + hit_pos.y,
@@ -883,11 +904,13 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
 
                             -- Create explosion
                             create_explosion(self, hit_pos_ecef, true)
-
+    
+                            -- Decrease the number of invader lives
                             invader.lives = invader.lives - 1
 
                             -- If invader has no lives remaining
                             if invader.lives <= 0 then
+                                -- Increase the destroyed invaders count
                                 invaders_destroyed = invaders_destroyed + 1
 
                                 -- Add score based on the invader type
@@ -897,18 +920,20 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
                                     score = score + 1
                                 end
 
+                                -- Mark the hit invader as removed
                                 invader.removed = true
+                                -- Remove the hit invader from the scene
                                 invader.instance:remove_from_scene()
 
                                 local current_line_invaders = invader_array[i].invaders
                                 
-                                -- Check if all invaders in line are are removed
+                                -- Check if all invaders in line are are removed (marked as remoed)
                                 if invaders_in_line_destroyed(current_line_invaders) then    
                                     -- If all invaders in the current line have been removed, remove the line from invader_array
                                     table.remove(invader_array, i)
                                 end
                             end
-                            
+                            -- Break out of the outer loop
                             break_outer_loop = true
                         end
                     end
@@ -916,72 +941,6 @@ function ot.script_module:before_simulation_step(dtns, ns_sim)
             else
                 -- Create explosion for non-invader hits
                 create_explosion(self, hit_pos, false)
-            end
-        end
-    end
-
-    -- Check if invader model was loaded
-    if not invader_01_loaded then
-        return
-    end
-
-    -- Check if there are any invaders in the array
-    if #invader_array > 0 then
-        for i = #invader_array, 1, -1 do
-            local line_timer = timer - invader_array[i].spawn_time
-            local invaders_line = invader_array[i].invaders
-
-            for index = #invaders_line, 1, -1 do
-                local invader = invaders_line[index]
-
-                if invader.removed then
-                    goto continue_invader_2
-                end
-
-                local invader_pos = invader.instance:get_pos()
-                local invader_rot = invader.instance:get_rot()
-
-                local distance_traveled = line_timer * INVADERS_SPEED
-                local local_movement = {x = 0, y = INVADERS_SPEED * dt * 30, z = 0}
-
-                -- Define the axis of rotation and angle
-                local axis = {x = 0, y = 0, z = -1}
-                local angle = 0
-
-                -- Adjust movement and rotation at different points in the path
-                if distance_traveled > 1 and distance_traveled < 8.7 then
-                    angle = 0.0015 * INVADERS_SPEED
-                    local_movement = {x = 0, y = (0.4 + index / 22) * INVADERS_SPEED, z = 0}
-                elseif distance_traveled > 45.5 and distance_traveled < 70 then
-                    local_movement = {x = 0, y = (0.4 + index / 40) * INVADERS_SPEED, z = 0}
-                    angle = 0.00082 * INVADERS_SPEED
-                end
-
-                -- Rotate invader and apply movement
-                
-                local angle2 = angle / 2
-                local sin_ang = math.sin(angle2)
-
-                local rot = {x = 0, y = 0 , z = 0, w = 0}
-                rot.x = axis.x * sin_ang
-                rot.y = axis.y * sin_ang
-                rot.z = axis.z * sin_ang
-                rot.w = math.cos(angle2)
-
-                local final_rot = vec_math.quat.mul(invader_rot, rot)
-                invader.instance:set_rot(final_rot)
-
-                local world_movement = rotate_vector_by_quaternion(local_movement, invader_rot)
-
-                local new_position = {
-                    x = invader_pos.x + world_movement.x * dt / (1 / 60),
-                    y = invader_pos.y + world_movement.y * dt / (1 / 60),
-                    z = invader_pos.z + world_movement.z * dt / (1 / 60)
-                }
-
-                invader.instance:set_pos(new_position)
-
-                ::continue_invader_2::
             end
         end
     end
@@ -999,6 +958,9 @@ end
 ```
 
 **visual_update** is called each frame, similiar to **update_frame** from **vehicle_script** api
+* **1. param** - dtrender - time delta [s] since the last frame
+* **2. param** - dtsim - simulation time delta [s] since the last frame
+* **3. param** - dtinterpolate - delta time from last simulation step to predicted frame time
 
 Use **fill_rect** method from **canvas interface**, to fill rectangle on screen
 * **1.parameter** - start of the rectangle on x axis
@@ -1024,19 +986,101 @@ Use **draw_image_wh** method from **canvas interface**, to draw image on screen
 ```lua
 function ot.script_module:visual_update(dtrender, dtsim, dtinterpolate)
 
-    if not cannon then
-        -- Fill the whole screen with black rectangle, until the cannon is loaded
-        canvas:fill_rect(0, 0, screen_size.x, screen_size.y, {r = 0, g = 0, b = 0, a = 255})
+    -- Show loading screen until game is loaded
+    if not is_loc_ready or not cannon or not cannon_geom or not cannon_entered or not invader_01_loaded or not invader_02_loaded then
+        -- Fill the whole screen with black rectangle
+        self.canvas:fill_rect(0, 0, screen_size.x, screen_size.y, {r = 0, g = 0, b = 0, a = 255})
 
-        -- Draw loading text on screen, until the cannon is loaded
-        canvas:draw_text(font, screen_center.x - 70, screen_center.y - 7, "Loading minigame... ", {r = 255, g = 255, b = 255, a = 255})
+        -- Draw loading text on screen
+        self.canvas:draw_text(font, screen_center.x - 70, screen_center.y - 7, "Loading minigame... ", {r = 255, g = 255, b = 255, a = 255})
 
         return
     end
 
-    -- Return if the location is not loaded
-    if not is_loc_ready then
-        return
+    -- Clamp delta time, to avoid issues caused by rendering lag
+    local dt_clamped = math.min(dtrender, 1/10)
+    
+    -- Increment the timer by the clamped dt
+    timer = timer + dt_clamped
+
+    -- Check if there are any invaders in the array
+    if #invader_array > 0 then
+        -- Loop through each invader line in reverse order
+        for i = #invader_array, 1, -1 do
+            -- Calculate the time since the invader line was spawned
+            local line_timer = timer - invader_array[i].spawn_time
+            
+            -- Get the array of invaders in the current line
+            local invaders_line = invader_array[i].invaders
+
+            -- Loop through each invader in the current line in reverse order
+            for index = #invaders_line, 1, -1 do
+                local invader = invaders_line[index]
+
+                -- If the invader is removed (marked as removed), skip to the next invader
+                if invader.removed then
+                    goto next_invader
+                end
+
+                -- Get the current position and rotation of the invader
+                local invader_pos = invader.instance:get_pos()
+                local invader_rot = invader.instance:get_rot()
+
+                -- Define the local movement vector
+                local distance_traveled = line_timer * INVADERS_SPEED
+                local move_step =  INVADERS_SPEED * dt_clamped
+                local local_movement = {x = 0, y = move_step * 32.5, z = 0}
+                local move_step_turn = move_step * 65
+
+                -- Define the axis of rotation and angle
+                local axis = {x = 0, y = 0, z = -1}
+                local angle = 0
+                
+                -- Adjust the angle and the movement speed when at the first curve
+                if distance_traveled > 1 and distance_traveled < 8.5 then
+                    -- Calculate the position for the invader by applying the offset based on the index (i) of the invader
+                    -- The offset is dependent on the index to ensure that invaders with higher indices move more,
+                    -- allowing for correct movement and spacing when turning
+                    angle = 0.00156 * move_step_turn
+                    local_movement = {x = 0, y = (0.4 + index / 22) * move_step_turn, z = 0}
+                -- Adjust the angle and the movement speed when at the end curve
+                elseif distance_traveled > 39 and distance_traveled < 63 then
+                    angle = 0.00082 * move_step_turn
+                    local_movement = {x = 0, y = (0.4 + index / 40) * move_step_turn, z = 0}
+                end
+
+                -- Rotate invader and apply movement
+                local angle2 = angle / 2
+                local sin_ang = math.sin(angle2)
+
+                local rot = {x = 0, y = 0 , z = 0, w = 0}
+                rot.x = axis.x * sin_ang
+                rot.y = axis.y * sin_ang
+                rot.z = axis.z * sin_ang
+                rot.w = math.cos(angle2)
+
+                local final_rot = vec_math.quat.mul(invader_rot, rot)
+                
+                -- Set the new rotation for the invader
+                invader.instance:set_rot(final_rot)
+
+                -- Rotate the local movement vector by the invader rotation quaternion
+                local world_movement = rotate_vector_by_quaternion(local_movement, invader_rot)
+
+                -- Calculate the new position for the invader by applying the world movement and index coefficient
+                local new_position = {
+                    x = invader_pos.x + world_movement.x,
+                    y = invader_pos.y + world_movement.y,
+                    z = invader_pos.z + world_movement.z
+                }
+
+                -- Move the invader
+                invader.instance:set_pos(new_position)
+
+                -- To skip to next invader
+                ::next_invader::
+            end
+        end
     end
 
     -- Draw crosshair
@@ -1063,7 +1107,10 @@ function ot.script_module:visual_update(dtrender, dtsim, dtinterpolate)
 end
 ```
 
-**on_final_camera** is invoked after the final camera position in the frame is known
+**on_final_camera** is invoked after the final camera position in the frame is known. Cannon rotation is based on camera rotation, therefore the final camera position needs to be known, before setting cannon rotation.
+
+* **1. parameter** - pos - final camera position
+* **2. parameter** - rot - final camera rotation
 
 ```lua
 function ot.script_module:on_final_camera(pos, rot)

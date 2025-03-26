@@ -10,73 +10,73 @@ Declare and initialize constants, paths, and variables.
 
 ```js
 // Game settings (Parameters and Flags)
-const INVADERS_SPEED = 1
-const MAX_HEARTS = 5
-const MAX_PROJECTILES = 4
-const PROJECTILE_LOAD_TIME = 1
-const TIME_NEAR_END_CURVE = 43
+const INVADERS_SPEED = 1;
+const MAX_HEARTS = 5;
+const MAX_PROJECTILES = 4;
+const PROJECTILE_LOAD_TIME = 1;
+const TIME_NEAR_END_CURVE = 43;
 
 // Paths to objdefs
-const NORMAL_INVADER_PATH = "invader_ships/invader_ship_01"
-const  SPECIAL_INVADER_PATH = "invader_ships/invader_ship_02"
-const CANNON_PATH = "cannon/cannon"
+const NORMAL_INVADER_PATH = "invader_ships/invader_ship_01";
+const SPECIAL_INVADER_PATH = "invader_ships/invader_ship_02";
+const CANNON_PATH = "cannon/cannon";
 
 // Fonts
-let font_xolonium_50_bold 
-let font
+let font_xolonium_50_bold; 
+let font;
 
 // Images
-let projectile_img
-let heart_img
+let projectile_img;
+let heart_img;
 
 // Flags for object loading status
-let invader_01_loaded
-let invader_02_loaded
-let cannon_loaded
+let invader_01_loaded;
+let invader_02_loaded;
+let cannon_loaded;
 
 // Screen-related variables
-let screen_size
-let screen_center
+let screen_size;
+let screen_center;
 
 // Time-related variables
-let timer
-let last_spawn_time
+let timer;
+let last_spawn_time;
 
 // Invader and level management
-let invaders_in_line
-let spawning
-let spawned_lines
-let lvl_stage
-let invader_array
-let invader_lines_in_group
-let stronger_invaders_to_spawn
+let invaders_in_line;
+let spawning;
+let spawned_lines;
+let lvl_stage;
+let invader_lines_in_group;
+let stronger_invaders_to_spawn;
+let invader_array;
+
 
 // Cannon and projectile management
-let cannon
-let projectiles_loaded
-let loaded_time
-let cannnon_got
-let cannon_geom
-let barrel_tip_id
-let cannon_pitch_id
-let cannon_entered
+let cannon;
+let projectiles_loaded;
+let loaded_time;
+let cannon_geom;
+let barrel_tip_id;
+let cannon_pitch_id;
+let cannon_entered;
 
 // Game state variables
-let hearts_remaining
-let score
-let instances_count
-let invaders_destroyed
-let game_over
+let hearts_remaining;
+let score;
+let instances_count;
+let invaders_destroyed;
+let game_over;
 
-// Location and time related variables
-let is_loc_ready
-let time_set
+// Location and day time
+let is_loc_ready;
+let time_set;
 
 // End position trigger
-let trigger_sensor
+let trigger_sensor;
 
 // Miscellaneous flags
-let exit_game
+let exit_game;
 ```
 
 Create function to draw crosshair on screen.
@@ -201,8 +201,8 @@ function spawn_invader_line(invader_path, SPECIAL_INVADER_PATH = NORMAL_INVADER_
     }
 
     // Define the start position and orientation for the invader
-    let start_loc = {x:-1942405.2868467504,y:5212454.450893189,z:3122019.4702613624}
-    let start_rot = {x:0.22153694927692413,y:0.4521426856517792,z:0.6030480861663818,w:-0.618725597858429}
+    let start_loc = {x:-1942405.2868467504,y:5212454.450893189,z:3122019.4702613624};
+    let start_rot = {x:0.22153694927692413,y:0.4521426856517792,z:0.6030480861663818,w:-0.618725597858429};
 
     // Adjust the starting position of the first 3 waves, so that they are closer on the game start
     if(invader_array.length == 0 )
@@ -332,12 +332,12 @@ function on_game_over()
 }
 ```
 
-Create function, which is used to reload the minigame
+Create helper function, that removes remaining spawned invaders from the scene
 
 ```js
-function reload_game(script_module)
-{
-    //Remove remaining invaders from the scene
+function remove_spawned_invaders()
+{    
+    // Remove invaders
     for (let i = 0; i < invader_array.length; i++)
     {
         for (let j = 0; j < invader_array[i].invaders.length; j++)
@@ -350,7 +350,17 @@ function reload_game(script_module)
             }
         }
     }
+}
+```
 
+Create function, which is used to reload the minigame, when "Reload" is pressed in "Game over" HTML menu
+
+```js
+function reload_game()
+{
+    // Remove spawned invaders from scene
+    remove_spawned_invaders()
+ 
     // Set values to initial state
     timer = 0;
     last_spawn_time = 0;
@@ -368,7 +378,9 @@ function reload_game(script_module)
     invaders_destroyed = 0;
     game_over = false;
     time_set = false;
-
+    is_loc_ready = false;  
+    exit_game = false;
+    
     trigger_sensor = []
     invader_array = [];
 }
@@ -397,7 +409,7 @@ function on_set_value_num(a, b, value)
     if (a == 0 && b == 0)
     {
         //Reload game was selected
-        reload_game(this);
+        reload_game();
     }
 
     if (a == 0 && b == 1)
@@ -511,13 +523,24 @@ function on_preload_object_done(model_path)
 }
 ```
 
-Implement event, which is triggered when changed script is reloaded
+Implement event, which is called before script is reloaded
+
+**Note:** On script reload, the game state is automatically reloaded, but the spawned objects (cannon and invaders) need to be correctly removed from scene before that happens.
 
 ```js
-function on_reload()
+function on_before_reload()
 {
-    // Call function to reset game state
-    reload_game(this);
+    // The cannon should be exited before it is removed from the scene.
+    cannon.exit()
+    
+    // Remove old cannon
+    cannon.remove_from_scene()
+    
+    // Remove spawned invaders from scene
+    remove_spawned_invaders();
+    
+    //In js script, method "on_before_reload" should return an array (user data), which is then passed to method "on_after_reload" (can be empty array)...
+    return [];
 }
 ```
 
@@ -580,12 +603,11 @@ function on_initialize()
     cannon_geom = null;
     game_over = false;
     spawning = true;
-    cannnon_got = false;
     cannon_entered = false;
     time_set = false;
     invader_01_loaded = false; 
     invader_02_loaded = false; 
-    cannon_loaded = false;
+    cannon_loaded = false; 
     is_loc_ready = false;  
     exit_game = false;
     timer = 0;
@@ -599,7 +621,7 @@ function on_initialize()
     invaders_destroyed = 0;
     invader_lines_in_group = 1;
     stronger_invaders_to_spawn = 0;
-
+ 
     invader_array = [];
     trigger_sensor = [];
 
@@ -631,7 +653,10 @@ function on_initialize()
 ```
 
 
-**before_simulation_step** is called 60 times per second, similiar to simulation_step from vehicle_script api
+**before_simulation_step** is called before simulation step, 60 times per second
+* **1. parameter** -  dtns - time delta [ns] since simulation step
+* **2. parameter** -  ns_sim - absolute simulation time [ns]
+
 
 Method **set_time** is used, to set time of the day.
 * **1. parameter** - day of the year
@@ -650,7 +675,23 @@ Method **get_landed_projectiles** returns an array of landed projectiles (tracer
 ```js
 function before_simulation_step(dtns, ns_sim)
 {
-    // check if location is ready
+    
+    // Do not continue on game over
+    if(game_over == true)
+    {
+        return;
+    }
+    
+    // When all lives are lost, set game over
+    else if(hearts_remaining <= 0)
+    {
+        game_over = true;
+        this.on_game_over();
+
+        return;
+    }
+    
+    // Check if location is ready
     // returns - true if last loaded location is ready
     is_loc_ready = this.is_location_ready();
 
@@ -663,20 +704,26 @@ function before_simulation_step(dtns, ns_sim)
     // Set time, if not yet set (to not start the minigame at night...)
     if(!time_set)
     {
+        // Set the time of the day
         this.set_time(1, 36000, false);
         
         time_set = true;
+        
+        return;
     }
 
+    // When cannon is loaded, spawn the cannon, get it's geometry and enter it 
     if(cannon_loaded && cannon_entered === false)
     {
+        // If cannon is not yet spawned
         if (cannon == null) 
         {
-            // Spawn cannon
-            let cannon_start_pos = {x:-1941613.3096685943,y:5212175.574482916,z:3123162.568296084};
+            // Spawn cannon 
+            let cannon_start_pos = {x:-1941609.2055510941,y:5212173.27245129,z:3123161.9673035163};
             let cannon_start_rot = {x:-0.49617794156074524,y:-0.09487587213516235,z:0.14400778710842133,w:0.8509216904640198};
             cannon = this.create_static_instance(CANNON_PATH, cannon_start_pos, cannon_start_rot, 2);
         }
+        // When cannon is spawned
         else
         {
             // Get cannon geometry
@@ -696,30 +743,11 @@ function before_simulation_step(dtns, ns_sim)
 
     }
 
-    // Do not continue until cannon is loaded
-    if(!cannon)
+    // Do not continue until cannon and invaders models are loaded
+    if(!cannon || !cannon_geom || !cannon_entered || !invader_01_loaded || !invader_02_loaded)
     {
         return;
     }
-
-    // Do not continue on game over
-    if(game_over == true)
-    {
-        return;
-    }
-    // When all lives are lost, set game over
-    else if(hearts_remaining <= 0)
-    {
-        game_over = true;
-        this.on_game_over();
-
-        return;
-    }
-
-    // Calculate dt
-    let dt = dtns/1000000000
-    // Increment the timer by the delta time
-    timer += dt;
 
     // Load projectile after some time
     if( timer - loaded_time > PROJECTILE_LOAD_TIME && projectiles_loaded < MAX_PROJECTILES )
@@ -728,11 +756,16 @@ function before_simulation_step(dtns, ns_sim)
         projectiles_loaded ++;
     }
 
-    // Check if invaders got to end position (if they triggered the sensor on end position)
-    // Method "get_tiggered_sensors" returns an array of objects, that triggered the sensor in current frame
-    trigger_sensor = this.get_tiggered_sensors();
+    // For performance reasons, create and check triggered sensor after some time... 
+    if(timer > 15)
+    {
+        // Check if invaders got to end position (if they triggered the sensor on end position)
+        // Method "get_tiggered_sensors" returns an array of objects, that triggered the sensor in current frame
+        trigger_sensor = this.get_tiggered_sensors();
+    }
+        
 
-    // If an invader triggered the sensor, loop through the invaders to find the triggered one, based on it's id
+    // If an invader triggered the sensor, loop through the invaders in reverse order to find the triggered one, based on it's id
     if(trigger_sensor.length > 0)
     {
         for (let t = trigger_sensor.length - 1; t >= 0; t--)
@@ -750,7 +783,7 @@ function before_simulation_step(dtns, ns_sim)
                 outer_loop: for (let i = invader_array.length - 1; i >= 0; i--)
                 {
                     let invaders_line = invader_array[i].invaders;
-
+ 
                     for (let j = invaders_line.length - 1; j >= 0; j--)
                     {
                         let invader = invaders_line[j];
@@ -762,11 +795,12 @@ function before_simulation_step(dtns, ns_sim)
                         }
 
                         // Check if the invader is the one, that triggered the sensor, by comparing the id
-                        if (triggered_invader_obj.id() == invader.instance.id())
+                        if (triggered_invader_obj.scene_id() == invader.instance.scene_id())
                         {
                             // Set the "removed" flag
                             invader.removed = true;
                             // Remove the invader
+                            // param - entity id
                             this.remove_object(triggered_id);
 
                             // If all invaders in the current line have been removed (the entire invader line is empty), remove the line element (invader line) from the invader_array
@@ -787,7 +821,7 @@ function before_simulation_step(dtns, ns_sim)
         }
     }
 
-        // Spawn multiple lines of invaders each second
+    // Spawn multiple lines of invaders each second
     if(lvl_stage <= 2 ||  spawning == true && timer - last_spawn_time > 1 )
     {
         // Initialize invader line object
@@ -816,9 +850,9 @@ function before_simulation_step(dtns, ns_sim)
 
         // This is made to spawn first 2 groups of invaders closer, when the game starts
         if(lvl_stage === 1)
-        {
+        { 
             // As the invaders are spawned closer, the spawn time needs to be adjusted, so that they follow their route correcty (based on their timer and speed)
-            invader_line.spawn_time -= 26 * (1 / INVADERS_SPEED);
+            invader_line.spawn_time -= 22.5 * (1 / INVADERS_SPEED);
         }
         else if(lvl_stage === 2)
         {
@@ -828,11 +862,11 @@ function before_simulation_step(dtns, ns_sim)
              // Adjust the spawn time
             if(spawned_lines == 0)
             {
-                invader_line.spawn_time -=  13 * (1 / INVADERS_SPEED);
+                invader_line.spawn_time -=  11.5 * (1 / INVADERS_SPEED);
             }
             else if(spawned_lines == 1)
             {
-                invader_line.spawn_time -= 11.5 * (1 / INVADERS_SPEED);
+                invader_line.spawn_time -= 10 * (1 / INVADERS_SPEED);
             }
         }
 
@@ -889,7 +923,7 @@ function before_simulation_step(dtns, ns_sim)
 
             // Check if the hit object was not earth
             if (hit_id != -1)
-            {
+            {  
                 // Loop through each invader line
                 outer_loop: for (let i = 0; i < invader_array.length; i++)
                 {
@@ -897,7 +931,7 @@ function before_simulation_step(dtns, ns_sim)
                     for (let j = 0; j < invader_array[i].invaders.length; j++)
                     {
                         // Check if the hit ID matches the current invader's ID
-                        if (hit_id == invader_array[i].invaders[j].instance.id())
+                        if (hit_id == invader_array[i].invaders[j].instance.scene_id())
                         {
                             // Current invader
                             let invader = invader_array[i].invaders[j];
@@ -935,7 +969,7 @@ function before_simulation_step(dtns, ns_sim)
                                 // Remove the hit invader from the scene
                                 invader.instance.remove_from_scene();
 
-                                // Check if all invaders in the current line are "removed", if so, remove the invader line from the array
+                                // Check if all invaders in the current line are removed (marked as removed), if so, remove the invader line from the array
                                 if (invader_array[i].invaders.every(inv => inv.removed))
                                 {
                                     invader_array.splice(i, 1);
@@ -950,103 +984,26 @@ function before_simulation_step(dtns, ns_sim)
             }
             else
             {
-                //Create explosion
+                //Create explosion for non-invader hits
                 this.create_explosion(hit_pos, false);
             }
         });
     }
 
-    //Check if invader model was loaded
-    if(!invader_01_loaded)
-    {
-        return;
-    }
-
-    // Check if there are any invaders in the array
-    if (invader_array.length > 0 )
-    {
-        // Loop through each invader line in reverse order
-        for (let i = invader_array.length - 1; i >= 0; i--)
-        {
-            // Calculate the time since the invader line was spawned
-            let line_timer = timer - invader_array[i].spawn_time;
-
-            // Get the array of invaders in the current line
-            let invaders_line = invader_array[i].invaders;
-
-            // Loop through each invader in the current line in reverse order
-            for (let index = invaders_line.length - 1; index >= 0; index--)
-            {
-                let invader = invaders_line[index];
-
-                // If the invader is marked as removed, skip to the next invader
-                if(invader.removed == true)
-                {
-                    continue;
-                }
-
-                // Get the current position and rotation of the invader
-                let invader_pos = invader.instance.get_pos();
-                let invader_rot = invader.instance.get_rot();
-
-                let distance_traveled = line_timer * INVADERS_SPEED;
-
-                // Define the local movement vector
-                let local_movement = {x: 0, y: INVADERS_SPEED * dt * 30, z: 0};
-
-                // Define the axis of rotation and initialize the angle
-                let axis = {x:0,y:0,z:-1};
-                let angle = 0;
-
-                // Adjust the angle and the movement speed when at the first curve
-                if (distance_traveled > 1 && distance_traveled < 8.7)
-                {
-                    angle = 0.0015 * INVADERS_SPEED;
-                    // Calculate the position for the invader by applying the offset based on the index (i) of the invader
-                    // The offset is dependent on the index to ensure that invaders with higher indices move more,
-                    // allowing for correct movement and spacing when turning
-                    local_movement = {x:0, y:(0.4 + index/22) * INVADERS_SPEED, z:0};
-                }
-                // Adjust the angle and the movement speed when at the end curve
-                else if (distance_traveled > 45.5 && distance_traveled < 70)
-                {
-                    local_movement = {x:0, y:(0.4 + index/40) * INVADERS_SPEED , z:0};
-                    angle = 0.00082 * INVADERS_SPEED;
-                }
-
-                // Create a quaternion for the rotation based on the axis and angle
-                let rot = Quaternion.setFromAxisAngle(axis,angle);
-                // Multiply the current invader rotation by the new rotation quaternion
-                let final_rot = Quaternion.mul(invader_rot, rot)
-
-                // Set the new rotation for the invader
-                invader.instance.set_rot(final_rot);
-
-                // Rotate the local movement vector by the invader rotation quaternion
-                let world_movement = this.rotate_vector_by_quaternion(local_movement, invader_rot);
-
-                // Calculate the new position for the invader by applying the world movement and index coefficient
-                let new_position = {
-                    x: invader_pos.x + world_movement.x * dt/(1/60),
-                    y: invader_pos.y + world_movement.y * dt/(1/60),
-                    z: invader_pos.z + world_movement.z * dt/(1/60)
-                };
-
-                // Move the invader
-               invader.instance.set_pos(new_position);
-            };
-        };
-    }
-
+ 
     // Update the remaining invaders count
     instances_count = invader_array.reduce((total, line) => {
-        let activeInvaders = line.invaders.filter(invader => !invader.removed);
-        return total + activeInvaders.length;
+        let active_invaders = line.invaders.filter(invader => !invader.removed);
+        return total + active_invaders.length;
     }, 0);
 }
 ```
 
 **visual_update** is called each frame, similiar to **update_frame** from **vehicle_script** api
+* **1. parameter** - dtrender - time delta [s] since the last frame
+* **2. parameter** - dtsim - simulation time delta [s] since the last frame
+* **3. parameter** - dtinterpolate - delta time from last simulation step to predicted frame time
+
 
 Use **fill_rect** method from **canvas interface**, to fill rectangle on screen
 * **1. parameter** - start of the rectangle on x axis
@@ -1072,23 +1029,102 @@ Use **draw_image_wh** method from **canvas interface**, to draw image on screen
 ```js
 function visual_update( dtrender, dtsim, dtinterpolate )
 {
-    if(!cannon)
+    // Show loading screen until game is loaded
+    if(!is_loc_ready || !cannon || !cannon_geom || !cannon_entered || !invader_01_loaded || !invader_02_loaded)
     {
-        // Fill the whole screen with black rectangle, until the cannon is loaded
+        // Fill the whole screen with black rectangle
         this.canvas.fill_rect(0, 0, screen_size.x, screen_size.y, {r: 0,g: 0,b: 0, a:255});
 
-        // Draw loading text on screen, until the cannon is loaded
+        // Draw loading text on screen
         this.canvas.draw_text(font, screen_center.x - 70, screen_center.y - 7, "Loading minigame... ", {r: 255,g: 255,b: 255, a:255});
 
         return;
-    }
-
-    // Return if the location is not loaded
-    if(!is_loc_ready)
+    } 
+    
+    // Clamp delta time, to avoid issues caused by rendering lag
+    let dt_clamped = Math.min(dtrender, 1/10)
+    
+    // Increment the timer by the clamped dt
+    timer += dt_clamped;
+    
+    // Check if there are any invaders in the array
+    if (invader_array.length > 0 )
     {
-        return;
+        // Loop through each invader line in reverse order
+        for (let i = invader_array.length - 1; i >= 0; i--)
+        {
+            // Calculate the time since the invader line was spawned
+            let line_timer = timer - invader_array[i].spawn_time;
+
+            // Get the array of invaders in the current line
+            let invaders_line = invader_array[i].invaders;
+
+            // Loop through each invader in the current line in reverse order
+            for (let index = invaders_line.length - 1; index >= 0; index--)
+            {
+                let invader = invaders_line[index];
+
+                // If the invader is removed (marked as removed), skip to the next invader
+                if(invader.removed == true)
+                {
+                    continue;
+                }
+  
+                // Get the current position and rotation of the invader
+                let invader_pos = invader.instance.get_pos();
+                let invader_rot = invader.instance.get_rot();
+
+                // Define the local movement vector
+                let distance_traveled = line_timer * INVADERS_SPEED;
+                let move_step =  INVADERS_SPEED * dt_clamped;        
+                let local_movement = {x: 0, y: move_step * 32.5, z: 0};
+                let move_step_turn = move_step * 65;
+
+                // Define the axis of rotation and initialize the angle
+                let axis = {x:0, y:0, z:-1};
+                let angle = 0;
+
+                // Adjust the angle and the movement speed when at the first curve
+                if (distance_traveled > 1 && distance_traveled < 8.5)
+                {
+                    // Calculate the position for the invader by applying the offset based on the index (i) of the invader
+                    // The offset is dependent on the index to ensure that invaders with higher indices move more,
+                    // allowing for correct movement and spacing when turning
+                    angle = 0.0015 * move_step_turn;
+                    local_movement = {x:0, y:(0.4 + index/22) * move_step_turn , z:0};
+                }
+                // Adjust the angle and the movement speed when at the end curve
+                else if (distance_traveled > 39 && distance_traveled < 63)
+                {
+                    angle = 0.00082 * move_step_turn;
+                    local_movement = {x:0, y:(0.4 + index/40) * move_step_turn , z:0};
+                }
+
+                // Create a quaternion for the rotation based on the axis and angle
+                let rot = Quaternion.setFromAxisAngle(axis,angle);
+                // Multiply the current invader rotation by the new rotation quaternion
+                let final_rot = Quaternion.mul(invader_rot, rot)
+
+                // Set the new rotation for the invader
+                invader.instance.set_rot(final_rot);
+
+                // Rotate the local movement vector by the invader rotation quaternion
+                let world_movement = this.rotate_vector_by_quaternion(local_movement, invader_rot);
+
+                // Calculate the new position for the invader by applying the world movement and index coefficient
+                let new_position = {
+                    x: invader_pos.x + world_movement.x,
+                    y: invader_pos.y + world_movement.y,
+                    z: invader_pos.z + world_movement.z
+                };
+
+                // Move the invader
+               invader.instance.set_pos(new_position);
+            };
+        };
     }
 
+    // Draw crosshair
     this.draw_crosshair();
 
     // Draw background behind the score
@@ -1096,6 +1132,7 @@ function visual_update( dtrender, dtsim, dtinterpolate )
 
     // Draw score on the screen
     this.canvas.draw_text(font_xolonium_50_bold, 30, screen_size.y - 67, "score: "+ score, {r: 0,g: 150,b: 150, a:255});
+    
     // Draw number of remaining invaders on the screen
     this.canvas.draw_text(font, screen_size.x - 250, screen_size.y - 67, "Invaders remaining: "+ instances_count, {r: 0,g: 0,b: 0, a:255});
 
@@ -1110,27 +1147,22 @@ function visual_update( dtrender, dtsim, dtinterpolate )
     for( let h = 0; h < MAX_HEARTS; h++)
     {
         this.canvas.draw_image_wh(heart_img, screen_size.x - 50 - (40 * h) ,20, 40, 40,{r:255, g:255, b:255, a: h < hearts_remaining ? 255 : 100});
-    }
+    } 
 }
 ```
 
-**on_final_camera** is invoked after the final camera position in the frame is known
-
+**on_final_camera** is invoked after the final camera position in the frame is known. Cannon rotation is based on camera rotation, therefore the final camera position needs to be known, before setting cannon rotation.
+* **1. parameter** - pos - final camera position
+* **2. parameter** - rot - final camera rotation
 ```js
 function on_final_camera(pos, rot)
 {
-    // Return if the location is not loaded
-    if(!is_loc_ready)
+    // Return if the game is not loaded
+    if(!is_loc_ready || !cannon || !cannon_geom || !cannon_entered || !invader_01_loaded || !invader_02_loaded)
     {
         return;
     }
-
-    // Check if cannon and it's geometry were successfully loaded
-    if(cannon == null || cannon_geom == null)
-    {
-        return;
-    }
-
+    
     // Get cannon inverse rotaion
     let cannon_rot_inv = Quaternion.inverse(cannon_geom.get_rot());
 

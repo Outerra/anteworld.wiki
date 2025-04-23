@@ -31,6 +31,8 @@
 
 --Please do not forget that `color`, `roughness`, `f0` and `emissive_color` are just multipliers of their respective texture (`tex_albedo`, `tex_roughness`, `tex_reflectance` and `tex_emissive`).
 
+-- All the paths used in the material file are [URLs](https://github.com/Outerra/anteworld/wiki/URL-Resolving-System).
+
 `"shader" : "decal"` can be used for decals. Can use opacity. Geometry **must be placed on top of opaque geometry**, otherwise shadows are not correct.
 
 # Textures

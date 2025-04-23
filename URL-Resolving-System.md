@@ -13,7 +13,7 @@ In the string form, the `<root>` is followed by a path separator (`/` or `\`) be
 The URL is resolved by the URL resolver on the engine side, which takes a URL object, `main root path`, and `alternative root path` as arguments (e.g., the Material subsystem uses the parent directory of the material file as `main root path` and the corresponding package parent directory as `alternative root path`).  
 To see how the URL resolver works in practice, check the [examples](#examples) below.
 
-## URL Root Types
+## Root Types
 
 There are these types of `<root>`:
 

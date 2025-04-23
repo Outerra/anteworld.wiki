@@ -170,7 +170,7 @@ JSON fragment:
 Resolution:
 - File path:
   ```
-  C:/Outerra/game/packages/script.dll
+  C:/Outerra/game/packages/some_package/script.dll
   ```
 - Resource name:
   ```

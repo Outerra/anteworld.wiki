@@ -59,7 +59,8 @@ or
 ### 3. Project Packages URL Root Path
 - The resolver looks in the **project's package directory**.
 - The string form uses the `<pkg_proj>` tag as the **[URL root]**.
-- Followed by the **[file path]** and optionally the **[resource name]**.
+- Followed by the **[file path]** .
+- The **[resource name]** is optional.
 - Format:
 
 ```text
@@ -75,7 +76,8 @@ or
 ### 4. Root Packages URL Root Path
 - The resolver looks in the **application's root package directory**.
 - The string form uses the `<pkg_root>` tag as the **[URL root]**.
-- Followed by the **[file path]** and optionally the **[resource name]**.
+- Followed by the **[file path]**.
+- The **[resource name]** is optional.
 - Format:
 
 ```text

@@ -75,6 +75,8 @@ The following types of URL roots are supported:
 [absolute file path]@[resource name]
 ```
 
+> ⚠️ **Warning:** Using absolute paths is discouraged in production code. It is best to use them only for testing or debugging purposes.
+
 ### 2. Internal Path
 - Both the **[URL root]** and **[file path]** are not used.
 - Only the **[resource name]** is specified.

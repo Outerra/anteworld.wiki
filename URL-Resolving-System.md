@@ -14,11 +14,12 @@ An Outerra URL consists of three parts: the URL root, the file path, and the res
 - The **[file path]** may be preceded by a path separator (`/` or `\`) depending on context.
 - The **[resource name]** is used as an internal identifier within the file, and in string form is preceded by the `@` character.
 
-The URL is resolved by the engine-side URL resolver, which takes the URL, the **main root path**, and the **alternative root path** as arguments.
+The URL is resolved by the URL resolver on the engine side, which takes a URL object, `main root path`, and `alternative root path` as arguments (e.g., the Material subsystem uses the parent directory of the material file as `main root path` and the corresponding package parent directory as `alternative root path`).  
+To see how the URL resolver works in practice, check the [examples](#examples) below.
 
 ---
 
-## URL Root Types
+## Root Types
 
 The following types of URL roots are supported:
 
@@ -32,6 +33,13 @@ The following types of URL roots are supported:
 [file path]@[resource name]
 ```
 
+or
+
+```text
+[file path]
+```
+
+
 ### 2. Alternative URL Root Path
 - The resolver looks in the **alternative root path**.
 - In the string form, the **[URL root]** is still an empty string, but a leading path separator is used.
@@ -40,6 +48,12 @@ The following types of URL roots are supported:
 
 ```text
 /[file path]@[resource name]
+```
+
+or 
+
+```text
+/[file path]
 ```
 
 ### 3. Project Packages URL Root Path
@@ -52,6 +66,12 @@ The following types of URL roots are supported:
 <pkg_proj>/[file path]@[resource name]
 ```
 
+or
+
+```text
+<pkg_proj>/[file path]
+```
+
 ### 4. Root Packages URL Root Path
 - The resolver looks in the **application's root package directory**.
 - The string form uses the `<pkg_root>` tag as the **[URL root]**.
@@ -60,6 +80,12 @@ The following types of URL roots are supported:
 
 ```text
 <pkg_root>/[file path]@[resource name]
+```
+
+or
+
+```text
+<pkg_root>/[file path]
 ```
 
 ---

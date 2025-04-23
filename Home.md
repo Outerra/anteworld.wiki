@@ -135,7 +135,7 @@ Welcome to the Outerra wiki!
 * [Explosions interface](https://github.com/Outerra/anteworld/wiki/explosions-interface)
 
 ## Misc
-* [ot::URL]()
+* [Outerra URL](https://github.com/Outerra/anteworld/wiki/URL-Resolving-System)
 * [Message logging](https://github.com/Outerra/anteworld/wiki/Message-logging)
 * [Shortcut Keys](https://github.com/Outerra/anteworld/wiki/Shortcut%20Keys)
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)

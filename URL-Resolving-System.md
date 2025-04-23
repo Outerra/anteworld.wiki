@@ -136,7 +136,7 @@ Resolution:
   ```
 - `tex_normal` → no URL root, with leading separator → alternative root path:
   ```
-  C:/Outerra/game/packages/normal.dds
+  C:/Outerra/game/packages/some_package/normal.dds
   ```
 - `tex_roughness` → `<pkg_proj>` URL root → project packages path:
   ```

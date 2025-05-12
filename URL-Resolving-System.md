@@ -90,6 +90,22 @@ or
 <pkg_root>/[file path]
 ```
 
+### 5. Root URL Root Path
+- The resolver looks in the **application's root directory**.
+- The string form uses the `<root>` tag as the **[URL root]**.
+- Followed by the **[file path]**.
+- The **[resource name]** is optional.
+- Format:
+
+```text
+<root>/[file path]@[resource name]
+```
+
+or
+
+```text
+<root>/[file path]
+```
 ---
 
 ## Special Cases

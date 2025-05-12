@@ -169,6 +169,7 @@ JSON fragment:
   "tex_normal" : "/normal.dds",
   "tex_roughness" : "<pkg_proj>/shared_textures/rough.dds",
   "tex_reflectance" : "<pkg_root>/shared_textures/rough.dds",
+  "tex_emissive" : "<root>/textures/emissive.dds"
   "tex_opacity" : "C:/opacity.dds"
 }
 ```
@@ -189,6 +190,10 @@ Resolution:
 - `tex_reflectance` → `<pkg_root>` URL root → root packages path:
   ```
   C:/Outerra/packages/shared_textures/rough.dds
+  ```
+- `tex_emissive` → `<root>` URL root → root path:
+  ```
+  C:/Outerra/textures/emissive.dds
   ```
 - `tex_opacity` → absolute file path:
   ```

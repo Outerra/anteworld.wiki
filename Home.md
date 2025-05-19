@@ -51,7 +51,7 @@ Welcome to the Outerra wiki!
 * [Materials](https://github.com/Outerra/anteworld/wiki/Materials)
 * [Thermal materials](https://github.com/Outerra/anteworld/wiki/Thermal-materials)
 * [Substance Painter](https://github.com/Outerra/anteworld/wiki/Substance%20Painter)
-* [Dynamic recoloring and weathering](https://github.com/Outerra/anteworld/wiki/CDR-Shader-%E2%80%93-Re%E2%80%90Coloring,-Dirt,-Rust)
+* [Dynamic recoloring and weathering (CDR Shader -> Re‐Coloring, Dirt, Rust)](https://github.com/Outerra/anteworld/wiki/CDR-Shader-%E2%80%93-Re%E2%80%90Coloring,-Dirt,-Rust)
 
 ## For all models
 * [Geomob interface](https://github.com/Outerra/anteworld/wiki/geomob-interface)
@@ -141,5 +141,7 @@ Welcome to the Outerra wiki!
 * [Sandbox](https://github.com/Outerra/anteworld/wiki/Sandbox)
 * [IOMap configurations](https://github.com/Outerra/anteworld/wiki/IOMap-configurations)
 * [Vecmath.js](https://github.com/Outerra/anteworld/wiki/vecmath.js)
+* [Vecmath.lua](https://github.com/Outerra/anteworld/wiki/vec_math.lua)
+* [Collision shapes](https://github.com/Outerra/anteworld/wiki/Collision-shapes)
 
 

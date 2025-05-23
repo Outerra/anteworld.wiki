@@ -14,6 +14,8 @@
 "max_temperature_black" : 40,                    // *1
 "max_temperature_white" : 20,                    // *1
 "thermal" : "",                                  // *1
+"texel_density": 435.75,                         // Number of texels per meter on the object's mesh surface
+"height_scale": 0.092,                           // Maximum surface height variation represented by the heightmap texture (in meters)
 "tex_albedo" : "example_tex_albedo.dds",         // Albedo texture must be DXT1 format
 "tex_normal" : "example_tex_normal.dds",         // Normal texture must be DXT5/3dc2/ATI2 format
 "tex_roughness" : "example_tex_roughness.dds",   // Roughness texture (usually negative specular map) must be in BC4/ATI1 format
@@ -48,6 +50,7 @@ roughness (improved mips) | -bc4         | -linear -normal_to_roughness normalma
 opacity (alpha blending)  | -bc4         | -linear
 opacity (alpha masking)   | -bc4         | -linear -coverage 0.75 0 (enhance mip-maps) *
 reflectance               | -bc4         | -linear
+height                    | -bc4         | -linear
 emissive                  | -bc1         | 
 ambient occlusion         | -bc4         | -linear 
 CDR                       | -bc1         |  

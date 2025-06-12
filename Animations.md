@@ -1,0 +1,3 @@
+* [Animation API](https://github.com/Outerra/anteworld/wiki/Animation-API)
+* [Animator editor](https://github.com/Outerra/anteworld/wiki/Animator-editor)
+* [Using animator inputs through script](https://github.com/Outerra/anteworld/wiki/Using-animator-inputs-through-script) 

@@ -1,6 +1,6 @@
 Welcome to the Outerra wiki!
 
-## Scripting tutorials (C++, JS, Lua)
+## Scripting tutorials
 This section contains tutorials on scripting **ground vehicles and aircraft logic**, using **C++**, **JavaScript**, and **Lua**. 
 
 It also contains tutorials on **scripting minigames** in OWS with **JavaScript** and **Lua**.
@@ -27,12 +27,15 @@ This section focuses on **APIs** and **interfaces**, usable for scripting **grou
 ## Interactive
 This section focuses on **interactive elements** and **interactive scripting**.
 
-* [Interactive elements and scripting](https://github.com/Outerra/anteworld/wiki/Interactive)
+* [Interactive elements](https://github.com/Outerra/anteworld/wiki/Interactive#interactive-elemets)
+* [Interactive scripting](https://github.com/Outerra/anteworld/wiki/Interactive#interactive-scripting)
 
 ## Animation
-This section focuses on working with animations, animator editor and scripting with animation inputs.
+This section focuses on working with **animations**, **animation API**, **animation editor** and **scripting with animation inputs**.
 
-* [Animations](https://github.com/Outerra/anteworld/wiki/Animations)
+* [Animation API](https://github.com/Outerra/anteworld/wiki/Animations#animation-api)
+* [Animation editor](https://github.com/Outerra/anteworld/wiki/Animations#animation-editor)
+* [Animation scripting](https://github.com/Outerra/anteworld/wiki/Animations#animation-scripting)
 
 ## Guides - game menus, animation editors, vehicle operation
 This section focuses on menus (**Entity properties**, **Scene editor**, **Animator editor**, etc.), **vehicle spawning** and **vehicle operation guides**.
@@ -45,7 +48,8 @@ This section focuses on menus (**Entity properties**, **Scene editor**, **Animat
 ## Materials
 This section focuses on **materials**, **thermal materials**, **substance painter** and **dynamic recoloring and weathering**.
 
-* [Materials](https://github.com/Outerra/anteworld/wiki/Materials-page)
+* [Materials](https://github.com/Outerra/anteworld/wiki/Materials-page#materials)
+* [Painter & recoloring](https://github.com/Outerra/anteworld/wiki/Materials-page#painter--recoloring)
 
 ## Importer
 * [Importer](https://github.com/Outerra/anteworld/wiki/Importer)

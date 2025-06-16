@@ -162,6 +162,14 @@ function elevator_action(self, v)
 end
 ```
 
+### Create function rudder_action
+Function will be used to control the rudder.
+```lua
+function rudder_action(self, v)
+    self.jsbsim:set_property('fcs/elevator-cmd-norm', -v);
+end
+```
+
 ### Create function brake_action
  Function will be used to control the brake.
 ```lua
@@ -281,6 +289,7 @@ self:register_axis("air/lights/nav_lights", {minval = 0, maxval = 1, vel = 10, c
 self:register_event("air/engines/on", engine);
 self:register_axis("air/controls/aileron", { minval = -1, maxval = 1, center = 0.5, vel = 0.5, positions = 0 }, aileron_action );
 self:register_axis("air/controls/elevator", { minval = -1, maxval = 1, center = 0.5, vel = 0.5, positions = 0 }, elevator_action );
+self:register_axis("air/controls/rudder", { minval = -1, maxval = 1, center = 0.5, vel = 0.5, positions = 0 }, rudder_action );
 self:register_axis("air/controls/brake", { minval = 0}, brake_action );
 ```
 

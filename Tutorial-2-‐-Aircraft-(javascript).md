@@ -227,13 +227,21 @@ sounds.rumble = this.load_sound("sounds/engine/engn1.ogg");
 **Add action handlers**
 ```js
 this.register_axis("air/lights/landing_lights", {minval: 0, maxval: 1, vel: 10, center: 0 }, function(v) { this.light_mask( 0x3,v > 0); });
+
 this.register_axis("air/lights/nav_lights", {minval: 0, maxval: 1, vel: 10, center: 0 }, function(v) { this.light_mask( 0x3,v > 0, nav_light_offset); });
+
 this.register_event("air/engines/on", engine);
+
 this.register_axis("air/controls/aileron", { minval: -1, maxval: 1, cenvel: 0.5, vel: 0.5, positions: 0 }, function(v){
     this.jsbsim['fcs/aileron-cmd-norm'] = v;
 });
+
 this.register_axis("air/controls/elevator", { minval: -1, maxval: 1, cenvel: 0.5, vel: 0.5, positions: 0 }, function(v){
     this.jsbsim['fcs/elevator-cmd-norm'] = -v;
+});
+
+this.register_axis("air/controls/rudder", { minval: -1, maxval: 1, center: 0.5 vel: 0.5 }, function (v){
+        this.jsbsim['fcs/rudder-cmd-norm'] = -v;
 });
 
 this.register_axis("air/controls/brake", { minval: 0}, function(v) { 

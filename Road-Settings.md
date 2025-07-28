@@ -1,4 +1,4 @@
-**Waypoint**
+**Waypoint** <br>
 Road settings can only be applied on waypoints. A path is created by placing waypoints, the path will be created between them. 
 
 **How to set-up a simple road**

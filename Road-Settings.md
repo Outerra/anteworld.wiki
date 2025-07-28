@@ -13,11 +13,20 @@ Now we will go through all of the possible road settings.
 **Profile** <br>
 Profile lets you choose from different road types - for example, whether you want a city or a country road.
 
+***
+
+
 **Elevation** <br>
 Allows you to set the elevation of the waypoint - also doable by pressing Z and adjusting it to favored position. Elevation is relative to the ground the waypoint is at.
 
+***
+
+
 **Altitude** <br>
 The same thing as elevation, but relative to the mean sea level.
+
+***
+
 
 **Routing** <br>
 Lets you modify the routing of your road. For example if you want to create a smooth curved road or a sharp straight one: 

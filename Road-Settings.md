@@ -10,7 +10,7 @@ Now we will go through all of the possible road settings.
 ***
 
 
-<center> **Profile** <br>
+**Profile** <br>
 Profile lets you choose from different road types - for example, whether you want a city or a country road.
 
 ***

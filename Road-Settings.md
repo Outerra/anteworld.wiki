@@ -29,11 +29,58 @@ The same thing as elevation, but relative to the mean sea level.
 
 
 **Routing** <br>
-Lets you modify the routing of your road. For example if you want to create a smooth curved road or a sharp straight one: 
+Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is one that is not curved, while a smooth one is. You can also pick on which side the waypoint should be smooth or sharp. 
 
-Smooth: Creates a smooth curve between the previous and the next waypoint
-In: Creates a smooth curve between the previous and selected waypoint
-Out: Creates a smooth curve between the selected and next waypoint
-Sharp: Creates a straight sharp line between waypoints
+**Smooth **- The path curves through the waypoint in both directions. It creates a smooth line. <br>
+Sharp - The waypoint is sharp on both of its sides. <br>
+In - The waypoint is sharp towards the previous waypoint. The path approachs the waypoint with a sharp turn, but exits smoothly toward the next. <br>
+Out - The path enters the waypoint smoothly but makes a sharp turn toward the next point. <br>
 
-Smooth			In			Out			Sharp
+***
+
+
+**Slant**<br>
+With this you can make the road slanted. Useful for making for example a formula track.<br>
+
+***
+
+**Type**<br>
+In the type setting, you can choose between a one-way and a two-way road. Both can support multiple lanes, but they will be passable only in a single direction. <br>
+
+***
+
+**Center line**<br>
+Lets you choose the center line style. (For example if it is a double line, or a single one, or none) But also you can put there a special lane - like a guard. <br>
+
+***
+
+**Lane lines** <br>
+This option lets you change the style of lines in lanes. for example a dashed line or a solid one. <br>
+
+***
+
+**Style** <br>
+Style lets you choose some minor modifications to your road, for example you can add a sidewalk, or railing. <br>
+
+***
+
+**Lane count** <br>
+Sets the number of lanes on each side of the road. <br>
+*Perhaps adding an option called Symmetrical, which is defaultly set to true, it would determine whether or not there is the same amount of lanes on both sides. If it is unticked, you can only edit one Lane-count item. I recommend this, as 99% of times, the road will be symmetrical. <br>
+
+***
+
+**Converging lane** <br>
+Allows you to handle converging lanes. There are two main types of converging lanes: <br>
+Note that you can only create converging lanes if you have two waypoints and one of them has a different lane count than the other. First you select the lane you want to change - either outer or inner. If the next waypoint has less lanes then the selected, you will have these two options:
+
+***
+
+**Enter or Exit** <br>
+Enter option makes an entering lane, meaning that a lane is going to be added to your road
+Available when the previous waypoint has a larger lane count then the selected one 
+Exit option creates an exit lane, meaning that one lane will be removed from the main path
+Available when the following waypoint has a smaller lane count then the selected one <br>
+	
+In this photo, there is a waypoint with both an exit and an enter lane. The enter lane is on the left.
+

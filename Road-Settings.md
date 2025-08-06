@@ -12,13 +12,13 @@ Now we will go through all of the possible road settings.
 ## Basic Road Settings
 
 
-**Profile** <br>
+### **Profile** <br>
 Profile lets you choose from different road types - for example, whether you want a city or a country road.
 
 ***
 
 
-**Elevation** <br>
+### **Elevation** <br>
 Allows you to set the elevation of the waypoint - also doable by pressing Z and adjusting it to favored position. Elevation is relative to the ground the waypoint is at.
 
 ***
@@ -37,12 +37,18 @@ Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is 
 **Sharp** - The waypoint is sharp on both of its sides. <br>
 **In** - The waypoint is sharp towards the previous waypoint. The path approachs the waypoint with a sharp turn, but exits smoothly toward the next. <br>
 **Out** - The path enters the waypoint smoothly but makes a sharp turn toward the next point. <br>
+<img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/e5ba2f1d-32e4-41e0-9731-bb612743ed4f" />
+<img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/282f2cf0-2d68-4af2-8247-cfd1e5b3ecd9" />
+<img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/473bfe01-2bec-4521-9e26-b579356d9ef8" />
+<img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/09110eb4-08a6-4855-b33e-6024677e1e4a" />
+
 
 ***
 
 
 **Slant**<br>
 With this you can make the road slanted. Useful for making for example a formula track.<br>
+<img width="800" height="491" alt="image" src="https://github.com/user-attachments/assets/4c87b13e-8492-4219-8696-ce1aeffed638" />
 
 ***
 
@@ -84,4 +90,4 @@ Available when the following waypoint has a smaller lane count then the selected
 	
 In this photo, there is a waypoint with both an exit and an enter lane. The enter lane is on the left.
 
-# Advanced Road Settings
+## Advanced Road Settings

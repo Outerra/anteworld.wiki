@@ -1,4 +1,6 @@
-**Waypoint** <br>
+
+***
+## **Waypoint** <br>
 Road settings can only be applied on waypoints. A path is created by placing waypoints, the path will be created between them. 
 
 **How to set-up a simple road** <br>
@@ -7,7 +9,7 @@ After selecting Road Settings in the F9 Menu, press Q to place your first waypoi
 
 Now we will go through all of the possible road settings.
 
-***
+## Basic Road Settings
 
 
 **Profile** <br>
@@ -31,10 +33,10 @@ The same thing as elevation, but relative to the mean sea level.
 **Routing** <br>
 Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is one that is not curved, while a smooth one is. You can also pick on which side the waypoint should be smooth or sharp. 
 
-**Smooth **- The path curves through the waypoint in both directions. It creates a smooth line. <br>
-Sharp - The waypoint is sharp on both of its sides. <br>
-In - The waypoint is sharp towards the previous waypoint. The path approachs the waypoint with a sharp turn, but exits smoothly toward the next. <br>
-Out - The path enters the waypoint smoothly but makes a sharp turn toward the next point. <br>
+**Smooth** - The path curves through the waypoint in both directions. It creates a smooth line. <br>
+**Sharp** - The waypoint is sharp on both of its sides. <br>
+**In** - The waypoint is sharp towards the previous waypoint. The path approachs the waypoint with a sharp turn, but exits smoothly toward the next. <br>
+**Out** - The path enters the waypoint smoothly but makes a sharp turn toward the next point. <br>
 
 ***
 
@@ -68,8 +70,6 @@ Style lets you choose some minor modifications to your road, for example you can
 Sets the number of lanes on each side of the road. <br>
 *Perhaps adding an option called Symmetrical, which is defaultly set to true, it would determine whether or not there is the same amount of lanes on both sides. If it is unticked, you can only edit one Lane-count item. I recommend this, as 99% of times, the road will be symmetrical. <br>
 
-***
-
 **Converging lane** <br>
 Allows you to handle converging lanes. There are two main types of converging lanes: <br>
 Note that you can only create converging lanes if you have two waypoints and one of them has a different lane count than the other. First you select the lane you want to change - either outer or inner. If the next waypoint has less lanes then the selected, you will have these two options:
@@ -84,3 +84,4 @@ Available when the following waypoint has a smaller lane count then the selected
 	
 In this photo, there is a waypoint with both an exit and an enter lane. The enter lane is on the left.
 
+# Advanced Road Settings

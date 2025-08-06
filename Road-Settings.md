@@ -9,28 +9,32 @@ After selecting Road Settings in the F9 Menu, press Q to place your first waypoi
 
 Now we will go through all of the possible road settings.
 
-## Basic Road Settings
-
+## Visual Road Settings
 
 ### **Profile** <br>
 Profile lets you choose from different road types - for example, whether you want a city or a country road.
 
-***
+### **Style** <br>
+Style lets you choose some minor modifications to your road, for example you can add a sidewalk, or railing. <br>
 
+### **Type**<br>
+In the type setting, you can choose between a one-way and a two-way road. Both can support multiple lanes, but they will be passable only in a single direction. <br>
+
+## Road Position
 
 ### **Elevation** <br>
 Allows you to set the elevation of the waypoint - also doable by pressing Z and adjusting it to favored position. Elevation is relative to the ground the waypoint is at.
 
-***
 
-
-**Altitude** <br>
+### **Altitude** <br>
 The same thing as elevation, but relative to the mean sea level.
 
-***
+### **Slant**<br>
+With this you can make the road slanted. Useful for making for example a formula track.<br>
+<img width="800" height="491" alt="image" src="https://github.com/user-attachments/assets/4c87b13e-8492-4219-8696-ce1aeffed638" />
 
 
-**Routing** <br>
+### **Routing** <br>
 Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is one that is not curved, while a smooth one is. You can also pick on which side the waypoint should be smooth or sharp. 
 
 **Smooth** - The path curves through the waypoint in both directions. It creates a smooth line. <br>
@@ -43,51 +47,67 @@ Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is 
 <img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/09110eb4-08a6-4855-b33e-6024677e1e4a" />
 
 
-***
+## **Lane Settings** <br>
 
-
-**Slant**<br>
-With this you can make the road slanted. Useful for making for example a formula track.<br>
-<img width="800" height="491" alt="image" src="https://github.com/user-attachments/assets/4c87b13e-8492-4219-8696-ce1aeffed638" />
-
-***
-
-**Type**<br>
-In the type setting, you can choose between a one-way and a two-way road. Both can support multiple lanes, but they will be passable only in a single direction. <br>
-
-***
-
-**Center line**<br>
+### **Center line**<br>
 Lets you choose the center line style. (For example if it is a double line, or a single one, or none) But also you can put there a special lane - like a guard. <br>
 
-***
-
-**Lane lines** <br>
+### **Lane lines** <br>
 This option lets you change the style of lines in lanes. for example a dashed line or a solid one. <br>
 
-***
-
-**Style** <br>
-Style lets you choose some minor modifications to your road, for example you can add a sidewalk, or railing. <br>
-
-***
-
-**Lane count** <br>
+### **Lane count** <br>
 Sets the number of lanes on each side of the road. <br>
 *Perhaps adding an option called Symmetrical, which is defaultly set to true, it would determine whether or not there is the same amount of lanes on both sides. If it is unticked, you can only edit one Lane-count item. I recommend this, as 99% of times, the road will be symmetrical. <br>
 
-**Converging lane** <br>
+***
+
+### **Converging lane** <br>
 Allows you to handle converging lanes. There are two main types of converging lanes: <br>
 Note that you can only create converging lanes if you have two waypoints and one of them has a different lane count than the other. First you select the lane you want to change - either outer or inner. If the next waypoint has less lanes then the selected, you will have these two options:
 
-***
-
 **Enter or Exit** <br>
-Enter option makes an entering lane, meaning that a lane is going to be added to your road
-Available when the previous waypoint has a larger lane count then the selected one 
-Exit option creates an exit lane, meaning that one lane will be removed from the main path
+Enter option makes an entering lane, meaning that a lane is going to be added to your road <br>
+Available when the previous waypoint has a larger lane count then the selected one  <br>
+Exit option creates an exit lane, meaning that one lane will be removed from the main path <br>
 Available when the following waypoint has a smaller lane count then the selected one <br>
 	
 In this photo, there is a waypoint with both an exit and an enter lane. The enter lane is on the left.
+
+**Split or Merge** <br>
+Merge is used when you want to join two lanes into one. <br>
+Available when the previous waypoint has a larger lane count then the selected one. <br>
+Split is used when you want to create two lanes from a single one. <br>
+Available when the following waypoint has a smaller lane count then the selected one. <br>
+
+On the right, there is a merging lane, on the left a splitting lane. Both options are set to outer. <br>
+
+The same path, but the converging lanes are set to inner:  <br>
+
+
+ 
+
+### Side lane <br>
+Allows you to put special markings on your side lane. It is useful when you want to for example create a hatched part of the road or a bus lane.
+
+Current options: <br>
+None <br>
+**Hatch** - Creates an arch-shaped hatch <br>
+**Hatch trail** - Creates a hatch starting from the selected waypoint on full size. Terminates on the next waypoint. <br>
+**Hatch lead** - Creates a hatch starting from the next waypoint and terminates on the selected one. <br>
+**Hatch full** - Create a full hatch stretching between the selected and next waypoint. <br>
+
+
+### Side lane align <br> 
+Lets you select either inner or outer lane.
+
+### Side width <br>
+Lets you set the width of a lane.
+
+### Border <br> 
+Lets you set the width of the border.
+
+### Transition <br>
+???
+
 
 ## Advanced Road Settings

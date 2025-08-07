@@ -41,10 +41,10 @@ Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is 
 **Sharp** - The waypoint is sharp on both of its sides. <br>
 **In** - The waypoint is sharp towards the previous waypoint. The path approachs the waypoint with a sharp turn, but exits smoothly toward the next. <br>
 **Out** - The path enters the waypoint smoothly but makes a sharp turn toward the next point. <br>
-<img width="252" height="188" alt="image" src="https://github.com/user-attachments/assets/e5ba2f1d-32e4-41e0-9731-bb612743ed4f" />
-<img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/282f2cf0-2d68-4af2-8247-cfd1e5b3ecd9" />
-<img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/473bfe01-2bec-4521-9e26-b579356d9ef8" />
-<img width="504" height="375" alt="image" src="https://github.com/user-attachments/assets/09110eb4-08a6-4855-b33e-6024677e1e4a" />
+<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/e5ba2f1d-32e4-41e0-9731-bb612743ed4f" />
+<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/282f2cf0-2d68-4af2-8247-cfd1e5b3ecd9" />
+<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/473bfe01-2bec-4521-9e26-b579356d9ef8" />
+<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/09110eb4-08a6-4855-b33e-6024677e1e4a" />
 
 
 ## **Lane Settings** <br>

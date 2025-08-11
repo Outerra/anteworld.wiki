@@ -53,7 +53,7 @@ Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is 
 # **Lane Settings** <br>
 
 ### **Center line**<br>
-Lets you choose the center line style. (For example if it is a double line, or a single one, or none) But also you can put there a special lane - like a guard. <br>
+Lets you choose what divides your lanes. For example a center line. You can select the style of the center line. You can also put a center lane there, or a guard.  <br>
 
 ### **Lane lines** <br>
 This option lets you change the style of lines in lanes. for example a dashed line or a solid one. <br>

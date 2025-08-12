@@ -37,9 +37,10 @@ With this you can make the road slanted. Useful for making for example a formula
 ***
 
 
-### **Routing** <br>
-Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is one that is not curved, while a smooth one is. You can also pick on which side the waypoint should be smooth or sharp. 
+## **Routing** <br>
+Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is one that is not curved, while a smooth one is. You can also pick on which side the waypoint should be smooth or sharp. <br>
 
+### **Horizontal Routing** <br>
 **Smooth** - The path curves through the waypoint in both directions. It creates a smooth line. <br>
 **Sharp** - The waypoint is sharp on both of its sides. <br>
 **In** - The waypoint is sharp towards the previous waypoint. The path approachs the waypoint with a sharp turn, but exits smoothly toward the next. <br>
@@ -52,6 +53,16 @@ Here are examples of what you can create with these settings:
 Furthermore, here is an example of what it looks like when we have a simple three-waypoint road created, and we switch its settings:
 <img width="761" height="571" alt="image" src="https://github.com/user-attachments/assets/e8cff8e2-676c-4728-8719-8f073d2e93cf" />
 
+### **Vertical Routing** <br>
+Vertical routing provides the same options as the horizontal one, except for sharp. It does the same thing, but on a vertical level. To better illustrate how it works, I selected this exaggerated terrain where we can easily see what it does:
+<img width="757" height="466" alt="image" src="https://github.com/user-attachments/assets/26483995-1ee2-43b4-b864-154837b3cab3" />
+
+This is what it looks like from side, when we select the **smooth** option: <br>
+<img width="757" height="466" alt="image" src="https://github.com/user-attachments/assets/6aab8e9a-5081-4096-b04e-c1a3e6adea3e" />
+**Out** option. As we can see, the hill is sharp towards the previous waypoint, and smooth towards the next. <br>
+<img width="732" height="515" alt="image" src="https://github.com/user-attachments/assets/477cd349-3424-4344-a7aa-bfd87aee2072" />
+**In** option. As we can see the hill is smooth towards the previous waypoint and sharp towards the next. <br>
+<img width="718" height="483" alt="image" src="https://github.com/user-attachments/assets/4d0a11f4-e6c4-4e38-9757-15cbe44ab73a" />
 
 
 # **Lane Settings** <br>

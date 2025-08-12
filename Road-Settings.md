@@ -54,15 +54,15 @@ Furthermore, here is an example of what it looks like when we have a simple thre
 <img width="761" height="571" alt="image" src="https://github.com/user-attachments/assets/e8cff8e2-676c-4728-8719-8f073d2e93cf" />
 
 ### **Vertical Routing** <br>
-Vertical routing provides the same options as the horizontal one, except for sharp. It does the same thing, but on a vertical level. To better illustrate how it works, I selected this exaggerated terrain where we can easily see what it does:
-<img width="757" height="466" alt="image" src="https://github.com/user-attachments/assets/26483995-1ee2-43b4-b864-154837b3cab3" />
+Vertical routing provides the same options as the horizontal one, except for sharp. It does the same thing, but on a vertical level. To better illustrate how it works, I selected this exaggerated terrain where we can easily see what it does: <br>
+<img width="757" height="466" alt="image" src="https://github.com/user-attachments/assets/26483995-1ee2-43b4-b864-154837b3cab3" /> <br>
 
 This is what it looks like from side, when we select the **smooth** option: <br>
-<img width="757" height="466" alt="image" src="https://github.com/user-attachments/assets/6aab8e9a-5081-4096-b04e-c1a3e6adea3e" />
+<img width="757" height="466" alt="image" src="https://github.com/user-attachments/assets/6aab8e9a-5081-4096-b04e-c1a3e6adea3e" /> <br>
 **Out** option. As we can see, the hill is sharp towards the previous waypoint, and smooth towards the next. <br>
-<img width="732" height="515" alt="image" src="https://github.com/user-attachments/assets/477cd349-3424-4344-a7aa-bfd87aee2072" />
+<img width="732" height="515" alt="image" src="https://github.com/user-attachments/assets/477cd349-3424-4344-a7aa-bfd87aee2072" /> <br>
 **In** option. As we can see the hill is smooth towards the previous waypoint and sharp towards the next. <br>
-<img width="718" height="483" alt="image" src="https://github.com/user-attachments/assets/4d0a11f4-e6c4-4e38-9757-15cbe44ab73a" />
+<img width="718" height="483" alt="image" src="https://github.com/user-attachments/assets/4d0a11f4-e6c4-4e38-9757-15cbe44ab73a" /> <br>
 
 
 # **Lane Settings** <br>

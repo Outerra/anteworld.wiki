@@ -44,10 +44,14 @@ Routing lets you decide between sharp and smooth waypoints. A sharp waypoint is 
 **Sharp** - The waypoint is sharp on both of its sides. <br>
 **In** - The waypoint is sharp towards the previous waypoint. The path approachs the waypoint with a sharp turn, but exits smoothly toward the next. <br>
 **Out** - The path enters the waypoint smoothly but makes a sharp turn toward the next point. <br>
-<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/e5ba2f1d-32e4-41e0-9731-bb612743ed4f" />
-<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/282f2cf0-2d68-4af2-8247-cfd1e5b3ecd9" />
-<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/473bfe01-2bec-4521-9e26-b579356d9ef8" />
-<img width="378" height="281" alt="image" src="https://github.com/user-attachments/assets/09110eb4-08a6-4855-b33e-6024677e1e4a" />
+
+Here are examples of what you can create with these settings: 
+
+<img width="772" height="523" alt="image" src="https://github.com/user-attachments/assets/8bdb31ce-ccda-46e9-b14d-8657bffbefbd" />
+
+Furthermore, here is an example of what it looks like when we have a simple three-waypoint road created, and we switch its settings:
+<img width="761" height="571" alt="image" src="https://github.com/user-attachments/assets/e8cff8e2-676c-4728-8719-8f073d2e93cf" />
+
 
 
 # **Lane Settings** <br>
@@ -61,7 +65,7 @@ This option lets you change the style of lines in lanes. for example a dashed li
 ### **Lane count** <br>
 Sets the number of lanes on each side of the road. <br>
 
-**Side lane** <br>
+### **Side lane** <br>
 Allows you to put special markings on your side lane. It is useful when you want to create a hatched part of the road or a bus lane.
 
 Current options: <br>
@@ -70,6 +74,9 @@ Current options: <br>
 * **Hatch trail** - Creates a hatch starting from the selected waypoint on full size. Terminates on the next waypoint. <br>
 * **Hatch lead** - Creates a hatch starting from the next waypoint and terminates on the selected one. <br>
 * **Hatch full** - Create a full hatch stretching between the selected and next waypoint. <br>
+
+<img width="878" height="507" alt="image" src="https://github.com/user-attachments/assets/43a38c5c-ebd5-4256-a32f-e1b7df57638f" />
+
 
 
 **Side lane align** <br> 

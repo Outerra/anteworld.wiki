@@ -50,7 +50,7 @@ Here are examples of what you can create with these settings:
 
 <img width="772" height="523" alt="image" src="https://github.com/user-attachments/assets/8bdb31ce-ccda-46e9-b14d-8657bffbefbd" />
 
-Furthermore, here is an example of what it looks like when we have a simple three-waypoint road created, and we switch its settings:
+Furthermore, here is an example of what it looks like when we have a simple three-waypoint road created, and we switch its settings: <br>
 <img width="761" height="571" alt="image" src="https://github.com/user-attachments/assets/e8cff8e2-676c-4728-8719-8f073d2e93cf" />
 
 ### **Vertical Routing** <br>

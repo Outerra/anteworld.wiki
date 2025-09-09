@@ -90,5 +90,5 @@ Once you set the parameters, you can now add the wheels one by one. This is how 
     wheels.RRwheel = this.add_wheel('wheel_r1', wheel_params); //rear right wheel (will have ID 3)
 ```
 
-Note that `'wheel_l0'` is how the wheel object is called in the example car's obj file. If you are doing it with your own, name it according to your wheel's name. <br>
+Note that `'wheel_l0'` is how the wheel object is called in the example car's obj file. If you are doing it with your own, name it according to your wheel's name. FLwheel is the new name inside the script, you can name it anyhow you want. You do not need to be bothered about IDs, but if you care INSERT LINK. <br>
 If you are importing for example a tractor, which has multiple wheels of different sizes, you will have to us add_wheel on the different wheels with different wheel parameters.

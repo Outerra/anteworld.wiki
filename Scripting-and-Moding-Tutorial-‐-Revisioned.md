@@ -9,30 +9,39 @@ This is what we need to configure in order to make the model ready:
 6. Set up the sounds
 7. Miscellaneous
 
+***
+***
+
 ## 1. Set physics (pre-configuration)
 
 After importing the model, the game cannot tell whether you imported a vehicle, or a simple asset. In step 1, all we have to do, is to go to the .objdef file (which the game automatically creates after using the asset importer, it is located in INSERT ADDRESS). In there set `physics` to `"vehicle"` . <br>
 This simple step marks the imported object as a vehicle. Now we can set up the rest.
 
+This is what the .objdef file should look like:
+```
+{
+	"obj" : "example",
+	"matlib" : "example",
+	"physics" : "vehicle",
+	"script" : "",
+	"description" : "",
+	"parameters" : "",
+	"parts" : "",
+	"tags" : ""
+}
+```
+
+***
+***
+
 ## 2. Create a script
+
 
 Every vehicle needs its own script. A script is a code which tells the game how the vehicle should work within the world. And what properties it has. For example, in the script, you can find what is the top speed, which objects are the wheels and so on. <br>
 
-In order to create a script the easy way, we are simply going to steal an already functioning script from a different model.
-For this example, we are robbing from the Example Car 1. Found in `Outerra World Sandbox\prg\game\mods\example_models_js\packages\tutorial_car_js` . (If you are doing it from Steam, open Steam, go to your library, right-click on Outerra game, select `Manage`, then `Browse local files`. <br>
 
-Now open `Version 0 - Info`. In there, there is a file called `car0.js`. Copy it and put it to the folder with your own vehicle, next to the `.objdef`.
-<br>
-Open the file `car0.js`. Ideally, you should open it with a JavaScript code editor, or Notepad++, but you can do it with Notepad too. <br>
-A vehicle in Outerra needs four things:
-1. `Physics` set to `"vehicle"`.
-2. `init_chassis()` function in the script.
-3. `init_vehicle()` function in the script.
-4. `update_frame()` function in the script.
+Add a JavaScript file to your folder and paste this code in it:<br>
 
-We already set the `physics` to `"vehicle"` in the first step. The file `car0.js` contains the other three requirements (as it contains those functions). Once we finish this step, we will find our new vehicle in the vehicle selector inside the game. (But it will not be able to move yet). If you want, you can check it out.
-
-This is what the base script looks like:
 ```
 
 function init_chassis(param) {
@@ -53,14 +62,40 @@ function init_vehicle() {}
 function update_frame(dt, engine, brake, steering, parking) {}
 
 ```
+_*If you don't know how to create a JavaScript file, you can steal one from `Outerra World Sandbox\prg\game\mods\example_models_js\packages\tutorial_car_js` - accessible from Steam Library (right-click on Outerra game, select `Manage`, then `Browse local files`. <br>)._
+***
 
-As you can see, there are only three functions in the code. Two of them do nothing yet. You don't need to do anything with them, but they need to exist. `init_chassis` has to return something, but for now you can just copy that what is written in the example. You need `init_chassis` in the first step because it sets the mass of the vehicle. It is defaultly set to 1000kg, but you can set it to your own value.
+This script contains all three base functions a vehicle needs to work in Outerra. For basic use, you don't need to understand them more deeply, but if you want, here you go HERE.
+
+1. In ```init_chassis``` you can set the mass to whatever your vehicle weights. Default value is ```1000kg```. 
+2. Note that all three functions need to be in the script, otherwise the vehicle won't work.
+3. After you finished this, save the file and link it in the .objdef file. For example if your script is called car.js, this is what it should look like:
+
+```
+{
+	"obj" : "example",
+	"matlib" : "example",
+	"physics" : "vehicle",
+	"script" : "car.js",
+	"description" : "",
+	"parameters" : "",
+	"parts" : "",
+	"tags" : ""
+}
+```
+
+If you did these two steps correctly, you will be able to find your vehicle in F3 vehicle spawner and spawn it. So far you will not be able to move it.
+<img width="2489" height="1446" alt="image" src="https://github.com/user-attachments/assets/137e97b7-d317-46fb-9712-2af4692426f6" />
+
+Example: Spawing the bus_double_joint example vehicle.
+***
+***
 
 ## 3. Set up the wheels
 
-By now, you can spawn the vehicle in-game, you can even enter it, but it will not work as it has got no wheels. In this step we fix that.
+By now, you can spawn the vehicle in-game, you can even enter it, but it will not work as the game cannot detect any wheels yet. In this step we fix that.
 
-Wheels by added using `add_wheel`. You need to add each wheel separately. The function requires two arguments: the name of the wheel object and a set of parameters:
+Wheels are added by using `add_wheel`. You need to add each wheel separately. The function requires two arguments: the name of the wheel object and a set of parameters:
 
 ```
     let wheel_params = {
@@ -75,7 +110,7 @@ Wheels by added using `add_wheel`. You need to add each wheel separately. The fu
     };
 ```
 
-This is a set of technical parameter a wheel can have. Here INSERT LINK you can view what each of them means. But if you want to just do something quick and simple, the main thing you need to do is to set the radius and minimal and maximal suspension. 
+This is a set of technical parameters a wheel can have. Here INSERT LINK you can view what each of them means. But if you want to just do something quick and simple, the main thing you need to do is to set the radius and minimal and maximal suspension. 
 If the radius is off, the vehicle will either be levitating or underground. Radius is in meters. You can either measure the radius in a 3D modeling software, or guess it, look at the vehicle in-game and see if it is off.. and then try again.
 Suspension dictates how far up and down the vehicle can move.
 

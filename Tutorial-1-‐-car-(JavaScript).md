@@ -984,7 +984,15 @@ this.snd.enqueue_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running
 
 First, you need to add knobs to your model in your modeling program. You can find more information about this on our [Interactive](https://github.com/Outerra/anteworld/wiki/Interactive#interactive-elemets) page.
 
-Once you’ve properly added the knobs to your model, you need to add them to your bones list in **global scope** and map each knob to the corresponding bone ID for control in **function init_chassis**. If you don’t plan to change any settings for your knobs from the modeling program, you don’t need to add them to the bones list or map them in init_chassis. An example ("knob_action_transmission_lever") is shown below.
+Once you’ve properly added the knobs to your model, you can import it into OWS using the Asset Importer (press F5 to open it). Select the File section and open your model file. Check that all model components are correct and if they are, go to the Import section and click Import All. After completing this, you can access your knobs in first-person camera mode (press C to switch camera), then enter edit mode by pressing Tab, a hand will appear, allowing you to interact with the objects.
+
+You can also view and change your knob properties after selecting your vehicle in the Outerra Engine’s Scene Editor (press F9 to open it). Then, go to Plugins > Knobs Editor. You’ll see a list of your knobs and by clicking on a knob, you can view its properties like this:
+
+<img width="1055" height="944" alt="Screenshot 2025-10-14 162642" src="https://github.com/user-attachments/assets/35f05e61-b718-400a-adb0-211ad6f81c52" />
+
+You can change the knob values ​​under Current state.
+
+Now you have interactive knobs, but they need to be registered to be functional. Before registering, if you want to define custom behavior for any of your knobs in the script, you need to add them to the bones list in the global scope and map each knob to its corresponding bone ID in the init_chassis function. In this example, we’ll register handlers to give the bonnet and trunk knobs specific rotation behavior.
 
 **Example of bones list:**
 ```js
@@ -1001,9 +1009,8 @@ let bones = {
 **Mapping each knob to the corresponding bone ID:**
 ```js
 function init_chassis() {
-/*
-Other codes
-*/
+// Other codes here
+
       bones.steer_wheel = this.get_joint_id('steering_wheel');
       bones.speed_gauge = this.get_joint_id('dial_speed');
       bones.accel_pedal = this.get_joint_id('pedal_accelerator');
@@ -1011,13 +1018,13 @@ Other codes
       bones.driver_door = this.get_joint_id('door_l0');
       bones.bonnet = this.get_joint_id('bonnet'); 
       bones.trunk = this.get_joint_id('trunk'); 
-/*
-Other codes
-*/
-```
-Lastly, we need to register them with a handler so they can be used as interactive objects.
 
-**Examples:**
+// Other codes here
+}
+```
+Now we need to register all the knobs we want to use. We register a handler for the transmission knob without custom behavior, and handlers for the bonnet and trunk knobs to define their specific rotation behaviors.
+
+**Example of registering knobs:**
 ```js
 // Registering a new handler that links the "knob_action_transmission_lever" event to the reverse_action function
 this.register_handler("knob_action_transmission_lever", reverse_action);
@@ -1031,8 +1038,3 @@ this.register_handler("knob_action_trunk_lever", function(v) {
     this.geom.rotate_joint_orig(bones.trunk, v * 0.7, { x: -1 });
 });
 ```
-You can also edit your knobs after selecting your vehicle in the Outerra engine’s Scene Editor (press F9 to open it). Then, go to Plugins > Knobs Editor.
-
-<img width="536" height="707" alt="Knobs_Editor" src="https://github.com/user-attachments/assets/1e3fe418-872c-4da4-81bb-f05dab439940" />
-
-After completing these steps successfully, you can access your knobs in first-person camera mode (press C to switch camera) and then open the edit mode by pressing Tab on your keyboard, a hand will appear which allowing you to interact with the objects.

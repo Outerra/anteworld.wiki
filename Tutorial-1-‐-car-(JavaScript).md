@@ -1042,4 +1042,4 @@ this.register_handler("knob_action_trunk_lever", function(v) {
     this.geom.rotate_joint_orig(bones.trunk, v * 0.7, { x: -1 });
 });
 ```
-This completes the setup process, making your knobs fully functional and ready to interact with the vehicle’s systems. You can follow this same approach to register any other knobs in your vehicle, linking them to custom functions or defining unique behaviors to make your setup fully interactive.
+This completes the setup process, making your knobs fully functional and ready to interact with the vehicle’s systems. You can follow this same approach to register any other knobs in your vehicle, linking them to custom functions or defining custom behaviors to make your setup fully interactive.

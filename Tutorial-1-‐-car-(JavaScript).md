@@ -982,7 +982,7 @@ this.snd.enqueue_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running
 
 ![transmission_lever_interact](https://github.com/user-attachments/assets/b40728eb-ec24-4c16-9358-6ebaf4a7f93b)
 
-First, you need to add knobs to your model in your modeling program. You can find more information about this on our [Interactive](https://github.com/Outerra/anteworld/wiki/Interactive#interactive-elemets) page.
+First, you need to add knobs to your model in your modeling program. You can find more information about this on our [Interactive](https://github.com/Outerra/anteworld/wiki/Interactive#interactive-elemets) page. If you bind the act_name of your knobs to existing config files—matching them exactly (for example, "vehicle/lights/turn" for turn signals)—you can trigger them using shortcut keys, see your interactive object move, and use the object simultaneously.
 
 Once you’ve properly added the knobs to your model, you can import it into OWS using the Asset Importer (press F5 to open it). Select the File section and open your model file. Verify that all model components are correct and if they are, go to the Import section and click Import All. After completing this, you can access your knobs in first-person camera mode (press C to switch camera), then enter Interactive Mode by pressing Tab-a hand will appear, allowing you to interact with the objects.
 

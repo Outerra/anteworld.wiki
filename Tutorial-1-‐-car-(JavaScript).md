@@ -978,23 +978,27 @@ this.snd.enqueue_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running
 ```
 
 # Version 5 - Knobs
-**Knobs are interactive objects that allow you to interact with vehicle components such as the engine start/stop button, handbrake lever, and turn or normal lights while in edit mode. To add knobs, you have to do following steps**.
+**Knobs are interactive objects that allow you to interact with vehicle components such as the engine start/stop button, handbrake lever and turn or normal lights while in edit mode. To add knobs, you have to do following steps**.
 
 ![transmission_lever_interact](https://github.com/user-attachments/assets/b40728eb-ec24-4c16-9358-6ebaf4a7f93b)
 
 First, you need to add knobs to your model in your modeling program. You can find more information about this on our [Interactive](https://github.com/Outerra/anteworld/wiki/Interactive#interactive-elemets) page.
 
-Once you’ve properly added the knobs to your model, you can import it into OWS using the Asset Importer (press F5 to open it). Select the File section and open your model file. Check that all model components are correct and if they are, go to the Import section and click Import All. After completing this, you can access your knobs in first-person camera mode (press C to switch camera), then enter edit mode by pressing Tab, a hand will appear, allowing you to interact with the objects.
+Once you’ve properly added the knobs to your model, you can import it into OWS using the Asset Importer (press F5 to open it). Select the File section and open your model file. Verify that all model components are correct and if they are, go to the Import section and click Import All. After completing this, you can access your knobs in first-person camera mode (press C to switch camera), then enter Interactive Mode by pressing Tab-a hand will appear, allowing you to interact with the objects.
 
-You can also view and change your knob properties after selecting your vehicle in the Outerra Engine’s Scene Editor (press F9 to open it). Then, go to Plugins > Knobs Editor. You’ll see a list of your knobs and by clicking on a knob, you can view its properties like this:
+You can also view and adjust your knob properties after selecting your vehicle in the Outerra Engine’s Scene Editor (press F9 to open it). Then, go to Plugins > Knobs Editor. You’ll see a list of your knobs and by clicking on a knob, you can view its properties like this:
 
-<img width="1055" height="944" alt="Screenshot 2025-10-14 162642" src="https://github.com/user-attachments/assets/35f05e61-b718-400a-adb0-211ad6f81c52" />
+<img width="1027" height="702" alt="Screenshot 2025-10-15 101258" src="https://github.com/user-attachments/assets/5a3234b0-0132-451d-af31-767b2b83f779" />
 
-You can change the knob values ​​under Current state.
+You can temporarily change the knob values under Current State, but this will not affect the package configuration.
 
-Now you have interactive knobs, but they need to be registered to be functional. Before registering, if you want to define custom behavior for any of your knobs in the script, you need to add them to the bones list in the global scope and map each knob to its corresponding bone ID in the init_chassis function. In this example, we’ll register handlers to give the bonnet and trunk knobs specific rotation behavior.
+Now you have interactive knobs such as levers and buttons but they need to be registered to be functional. Some knobs, like a gear lever, can be directly registered with existing vehicle functions (for example, the transmission system) and will work automatically.
 
-**Example of bones list:**
+However, if you want a knob to perform a custom action—such as opening the bonnet or trunk when pressed—you first need to define the bones of those parts (e.g., the bonnet and trunk) in the bones list within the global scope and map each one to its corresponding bone ID in the init_chassis function. This step is not required for the knob itself but because those parts are physical bones in the model.
+
+Once this setup is complete, you can register the knob with the corresponding bone and specify custom parameters or behaviors in your handler function. Below is an example of how to register handlers to define specific rotation behavior for these bones.
+
+**Adding the bonnet and trunk bones to the bones list:**
 ```js
 let bones = {
     steer_wheel: -1,
@@ -1002,11 +1006,11 @@ let bones = {
     accel_pedal: -1,
     brake_pedal: -1,
     driver_door: -1,
-    bonnet: -1, 
-    trunk: -1, 
+    bonnet: -1,
+    trunk: -1,
 };
 ```
-**Mapping each knob to the corresponding bone ID:**
+**Mapping each bones to the corresponding bone ID:**
 ```js
 function init_chassis() {
 // Other codes here
@@ -1016,13 +1020,13 @@ function init_chassis() {
       bones.accel_pedal = this.get_joint_id('pedal_accelerator');
       bones.brake_pedal = this.get_joint_id('pedal_brake');
       bones.driver_door = this.get_joint_id('door_l0');
-      bones.bonnet = this.get_joint_id('bonnet'); 
-      bones.trunk = this.get_joint_id('trunk'); 
+      bones.bonnet = this.get_joint_id('bonnet');
+      bones.trunk = this.get_joint_id('trunk');
 
 // Other codes here
 }
 ```
-Now we need to register all the knobs we want to use. We register a handler for the transmission knob without custom behavior, and handlers for the bonnet and trunk knobs to define their specific rotation behaviors.
+Now we need to register all the knobs we want to make functional. In this example, we register a handler for the transmission lever knob without any custom behavior and handlers for the bonnet and trunk levers to define their specific rotation behaviors.
 
 **Example of registering knobs:**
 ```js
@@ -1038,3 +1042,4 @@ this.register_handler("knob_action_trunk_lever", function(v) {
     this.geom.rotate_joint_orig(bones.trunk, v * 0.7, { x: -1 });
 });
 ```
+This completes the setup process, making your knobs fully functional and ready to interact with the vehicle’s systems. You can follow this same approach to register any other knobs in your vehicle, linking them to custom functions or defining unique behaviors to make your setup fully interactive.

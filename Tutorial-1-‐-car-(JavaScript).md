@@ -978,7 +978,7 @@ this.snd.enqueue_loop(sound_entity.src_eng_running, sound_entity.snd_eng_running
 ```
 
 # Version 5 - Knobs
-**Knobs are interactive objects that allow you to interact with vehicle components such as the engine start/stop button, handbrake lever and turn or normal lights while in edit mode. To add knobs, you have to do following steps**.
+**Knobs are interactive objects that allow you to interact with vehicle components such as the engine start/stop button, handbrake lever and turn or normal lights while in Interactive Mode. To add knobs, you have to do following steps**.
 
 ![transmission_lever_interact](https://github.com/user-attachments/assets/b40728eb-ec24-4c16-9358-6ebaf4a7f93b)
 

@@ -50,7 +50,21 @@ In the first part of the code, you must list all the wheels your vehicle has. No
 Start by defining a list of wheel IDs.
 Each wheel gets a variable initialized with -1. The names are arbitrary but should match the number of wheels on your vehicle.
 
-Example for an 8-wheel bus:
+Example for an 4-wheel car:
+
+```
+let wheels = { 
+
+    FLwheel: -1,
+    FRwheel: -1,
+    MLwheel: -1,
+    MRwheel: -1,
+
+
+};
+```
+
+This concrete example from a car with 4 wheels. If you were creating a large 8-wheel bus, this is what it would look like:
 
 ```
 let wheels = { 
@@ -67,19 +81,6 @@ let wheels = {
 };
 ```
 
-This concrete example is from a large bus with 8 wheels. If you are creating for example a car, with only 4 wheels, remove the last 4, so it would look like this:
-
-```
-let wheels = { 
-
-    FLwheel: -1,
-    FRwheel: -1,
-    MLwheel: -1,
-    MRwheel: -1,
-
-};
-```
-
 Next, connect each wheel ID to its corresponding bone name in your model using `add_wheel()`:
 
 ```
@@ -89,15 +90,13 @@ function set_wheels(){
     wheels.FRwheel = this.add_wheel('wheel_1_R', wheel_params);
     wheels.MLwheel = this.add_wheel('wheel_2_L', wheel_params);
     wheels.MRwheel = this.add_wheel('wheel_2_R', wheel_params);
-    wheels.XLwheel = this.add_wheel('wheel_3_L', wheel_params);
-    wheels.RRwheel = this.add_wheel('wheel_4_R', wheel_params);
-    wheels.XRwheel = this.add_wheel('wheel_3_R', wheel_params);
-    wheels.RLwheel = this.add_wheel('wheel_4_L', wheel_params);
 
 
 ```
 
-The part `'wheel_1_L'` is the bone name, wheel `FLwheel` holds the id. DO NOT modify the `wheels.` part, nor the ` = this.addwheel('` part, just the concrete names of the bones/names. Again, you should have as many `add_wheels` as you have got wheels.
+The part `'wheel_1_L'` is the bone name, wheel `FLwheel` holds the id. 
+* DO NOT modify the `wheels.` part, nor the ` = this.addwheel('` part, just the concrete names of the bones/names. <br>
+You should have as many `add_wheels` as you have got wheels.
 
 Now, for the last part, you get to modify the wheel parameters:
 
@@ -173,7 +172,7 @@ light_props = {
 * `edge` decides how soft/hard your light is.
 * `color` decides its color, the `x, y, z` values are essentially `rgb` codes, where `x` is `r` and so on. So, if you want a red light, set the `x` value to `1`.
 * `intensity` decides intensity, the higher the value, the more intense the light.
-* `range` decides its range, how far it will get
+* `range` decides its range, how far it will get -
 * `fadeout` decides the time it takes to fade out after turning off.
 
 Then after you create one type of lights, copy the code and add another below it, change the name and change the properties.

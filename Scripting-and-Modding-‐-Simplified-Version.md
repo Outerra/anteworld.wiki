@@ -1,4 +1,4 @@
-_* this tutorial is meant to be followed after you import the vehicle via asset importer._
+_* this tutorial is meant to be followed after you import the vehicle via asset importer._ [Asset Importer Tutorial](https://github.com/Outerra/anteworld/wiki/Asset-importer)
 
 # Step 1 - Preconfiguration
 

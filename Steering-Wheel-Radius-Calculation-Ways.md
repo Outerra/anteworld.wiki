@@ -1,4 +1,4 @@
-# First of All: What is this Steering Wheel Radius?
+# What is this Steering Wheel Radius?
 The Steering Wheel Radius is a critical parameter used to define the circular bounds of a vehicle's steering wheel within our interaction system. It serves two primary purposes:
 
 Interactive Hands: When the player is not using a character model and presses the [TAB] key when in car, the system uses this radius to spawn and align the interactive hands correctly on the wheel.

@@ -9,7 +9,7 @@ Character IK Alignment: When player using a character and seated in the vehicle,
 
 # How We Gonna Calculate The Radius of Steering Wheel?
 
-Well, for this there are three primary ways to define and calculate this radius, ranked below from the most efficient to the last.
+Well, for this there are three ways to define and calculate this radius, ranked below from the most efficient to the last.
 
 ## 1. Blender Attribute (The Default One & Recommended Method)
 The most efficient way to provide radius data is by adding a custom Attribute directly to the steering wheel bone within Blender.

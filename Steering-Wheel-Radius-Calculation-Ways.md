@@ -1,11 +1,12 @@
-# Calculation Ways
-## 1. Blender Attribute (Default)
-The most efficient way to provide radius data is by adding a custom Attribute directly to the steering wheel bone within Blender.
+# Calculation of steering wheel radius
+
+## 1. Bone Attribute (Default)
+If a custom attribute "steering_wheel_radius" exists on the "steering_wheel" bone, radius is taken from its value.
 
 ## 2. Stub Based Calculation
-If an attribute isn't present, in script we can use a Stub (a helper bone) placed on the outer edge of the steering wheel.
+Else if there's a helper bone "steering_wheel_stub", the radius is computed from its distance to the steering_wheel bone Y-axis.
 
 ## 3. Mesh Based Calculation 
-If neither a bone attribute nor a stub is available, in script we must calculate the radius based on the actual Steering Wheel Mesh.
+Otherwise the radius is computed from the bounding box of mesh(es) attached to the steering bone.
 
 ![Screenshot 2026-02-05 162512 (1)](https://github.com/user-attachments/assets/4a5a2502-4d84-4621-a4cb-d393a5465f35)

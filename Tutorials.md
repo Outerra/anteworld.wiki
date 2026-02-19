@@ -7,7 +7,7 @@
 ***Vehicles***
 * [Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(javascript))
 
-* [Advanced Car](https://github.com/Outerra/anteworld/wiki/%23-Advanced-Version-%E2%80%90-Knobs)
+* [Advanced Car](https://github.com/Outerra/anteworld/wiki/Advanced-Version-%E2%80%90-Knobs)
 
 ***Aircrafts***
 * [Monoplane DA40-NG](https://github.com/Outerra/anteworld/wiki/Tutorial-2-%E2%80%90-Aircraft-(javascript))

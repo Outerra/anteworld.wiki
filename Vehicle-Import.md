@@ -19,6 +19,6 @@ Once your vehicle is successfully imported, find your files in your "C:\ProgramD
 
 <img width="227" height="120" alt="image" src="https://github.com/user-attachments/assets/66b54c9e-fc19-4247-a399-de8d01b27269" />
 
-Create a file with `.js` extension in package folder. Open `.objdef` file with notepad or similar text editor. Set the physics parameter to "vehicle", and set the script parameter with your script name with `.js` extension. After saving your changes in the `.objdef` file, you must restart the game for the changes to take effect.
+Create a file with `.js` extension in package folder. Open `.objdef` file with notepad or similar text editor. Set the physics parameter to "vehicle", and set the script parameter as your script name with `.js` extension. After saving your changes in the `.objdef` file, you must restart the game for the changes to take effect.
 
 If you need a help about scripting you can check our [Tutorial Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(javascript)) page and for further information you need, you can check our [wiki](https://github.com/Outerra/anteworld/wiki).

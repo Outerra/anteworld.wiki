@@ -9,7 +9,7 @@ Most important thing about importing vehicle to Outerra, your vehicle model must
 
 <img width="1005" height="419" alt="image" src="https://github.com/user-attachments/assets/32316828-c603-4c25-b8fe-9ee9e0ac8225" />
 
-After you successfully saved your model as a FBX file with wheels and possibly other bones like [steering wheel](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel), you need to import it. For this open your Asset Importer (F5) in Outerra. Click to "Select File" and then "Open file". Select your FBX file. You will see your vehicle bones and anything other its have. (For [asset hierarchy](https://github.com/Outerra/anteworld/wiki/Asset-importer) you can check our wiki page about it.) Select "Import" up there and then select "Import All". 
+After you successfully saved your model as a FBX file with wheels and possibly other bones like [steering wheel](https://github.com/Outerra/anteworld/wiki/Vehicle-IK:-Steering-wheel), you need to import it. For this open your Asset Importer (F5) in Outerra. Click to "Select File" and then "Open file". Select your FBX file. You will see your vehicle bones and anything other its have (For [asset hierarchy](https://github.com/Outerra/anteworld/wiki/Asset-importer) you can check our wiki page about it.). Before the import your model, check your bones for engine did detected your bones correctly. If you don't see bone icon before the name for your bones, click on name and select "Convert to joint node". After that you will see your bone with bone icon with blue colored name. Select "Import" up there and then select "Import All". 
 
 <img width="1027" height="702" alt="Screenshot 2026-02-19 154100" src="https://github.com/user-attachments/assets/7966449e-4ba1-4ca0-bf72-43cf941ac50a" />
 

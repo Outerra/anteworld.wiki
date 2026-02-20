@@ -17,6 +17,6 @@ When your vehicle is imported successfully, find your files in your C:\ProgramDa
 
 <img width="227" height="120" alt="image" src="https://github.com/user-attachments/assets/66b54c9e-fc19-4247-a399-de8d01b27269" />
 
-Open .objdef file in there with something which you can able to edit it. Once you opened, you will see your vehicle configs. Write "vehicle" to physics part for making your asset as a vehicle, and write your script name with extension (.js , .cpp) to script part. You should restart the game everytime, if you changed your vehicle .objdef file.
+Open .objdef file in there with something which you can able to edit it. Once you opened, you will see your vehicle configs. Write "vehicle" to physics part for making your asset as a vehicle, and write your script name with extension (.js , .cpp) to script part. You need restart the game every time, if you change your vehicle .objdef file.
 
 If you need a help about scripting you can check our [Tutorial Car](https://github.com/Outerra/anteworld/wiki/Tutorial-1-%E2%80%90-car-(javascript)) page and for further else you need, you can check our [wiki](https://github.com/Outerra/anteworld/wiki).

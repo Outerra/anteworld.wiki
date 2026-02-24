@@ -34,4 +34,4 @@ For a more customized import, go to **"Import Custom"** where you can specify th
 
 The files will be imported into the packages folder.
 
-**Note:** after the model has been imported, Outerra needs to be restarted. For texture loading you can follow [this tutorial](https://github.com/Outerra/anteworld/wiki/Texture-Loading).
+**Note:** after the model has been imported, Outerra needs to be restarted. For texture loading you can follow [this tutorial](https://github.com/Outerra/anteworld/wiki/Material-Editor).

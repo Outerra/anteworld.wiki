@@ -14,7 +14,7 @@ For character configuration in vehicles there is two different way to proper sit
 
 ### 1. cam_offset
 
-This offset used for camera focus point in third person mode.
+This offset used for camera focus point in third person mode. 
 
 Example of applied vs. unapplied offsets:
 
@@ -23,8 +23,10 @@ Example of applied vs. unapplied offsets:
 
 ### 2. cam_offset_inside 
 
-This offset used for camera focus point in third person mode when inside a vehicle like a bus passenger.
+This offset used for camera focus point in third person mode when inside a vehicle like a bus passenger. 
 
 ### 3. eye_offset 
 
-This offset used for place where first person camera look needs to be.
+This offset used for place where first person camera look needs to be. 
+
+**Note: All this offsets (eye, cam, cam_inside) calculating from the head bone.**

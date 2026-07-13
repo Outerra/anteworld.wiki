@@ -50,7 +50,8 @@ function init_chassis(param)
 		com: {x: 0.0, y: 0.0, z: 0.3},
 		steering_params:{
 			steering_ecf: 50,
-		},
+                }
+	}
 }
 ```
 

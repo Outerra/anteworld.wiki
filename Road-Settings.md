@@ -162,7 +162,7 @@ Lets you set the width of the border.
 
 To make tunnels goes through to mountains or hills, you should first select the waypoint you want to make as tunnel. After then you need to change profile as **City Tunnel** or **Highway Tunnel**. 
 
-**Note: **In the current version of Outerra, surface objects will be erased along the path of the tunnel and will appear like this:
+**Note:** In the current version of Outerra, surface objects will be erased along the path of the tunnel and will appear like this:
 
 
 <img width="800" height="491" alt="screen_1786628614" src="https://github.com/user-attachments/assets/0f1df104-1f3f-48f6-8c35-0ef67acb6da6" />

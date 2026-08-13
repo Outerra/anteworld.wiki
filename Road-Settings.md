@@ -175,3 +175,7 @@ Another important setting is **elevation level** of the waypoints. You need to m
 
 <img width="800" height="491" alt="screen_1786627871" src="https://github.com/user-attachments/assets/8d40163c-4250-4cca-bee3-2e9b5cd0ab05" />
 <img width="800" height="491" alt="screen_1785849407" src="https://github.com/user-attachments/assets/0f76bd46-c4b6-4f3e-b241-ae4e88a20212" />
+
+In the end correct tunnel entrance should look like this:
+
+<img width="800" height="491" alt="screen_1786628379" src="https://github.com/user-attachments/assets/13b141de-d9a5-4fa8-b706-62b817a65f7d" />

@@ -162,6 +162,8 @@ Lets you set the width of the border.
 
 To make tunnels goes through to mountains or hills, you should first select the waypoint you want to make as tunnel. After then you need to change profile as **City Tunnel** or **Highway Tunnel**. 
 
+<img width="1344" height="697" alt="Screenshot 2026-08-13 161942" src="https://github.com/user-attachments/assets/58f78441-24c7-44be-b0bf-08faa95cae07" />
+
 **Note:** In the current version of Outerra, surface objects will be erased along the path of the tunnel and will appear like this:
 
 
@@ -171,7 +173,7 @@ To prevent this issue, you need to **add** an additional waypoint right next to 
 
 <img width="800" height="491" alt="screen_1786628602" src="https://github.com/user-attachments/assets/64f72488-04d7-4e96-b4b8-d5b8d3ca56dc" />
 
-Another important setting is **elevation level** of the waypoints. You need to make them deeper than the normal roads to avoid visual clipping and surface tearing while also hiding the intentionally unmodeled bottom sections of the 3D model, preventing issues like these:
+Another important setting is **elevation level** of the waypoints. You need to make them deeper than the normal roads to avoid visual clipping and surface tearing while also hiding the intentionally unmodeled back sections of the 3D model, preventing issues like these:
 
 <img width="800" height="491" alt="screen_1786627871" src="https://github.com/user-attachments/assets/8d40163c-4250-4cca-bee3-2e9b5cd0ab05" />
 <img width="800" height="491" alt="screen_1785849407" src="https://github.com/user-attachments/assets/0f76bd46-c4b6-4f3e-b241-ae4e88a20212" />

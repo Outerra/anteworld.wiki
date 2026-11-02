@@ -91,7 +91,25 @@ Conventions used in this mod:
 * Actions return something HTML can branch on: true/false, or a status string such as "SUCCESS", "INSUFFICIENT_FUNDS", "NO_PARKING".
 * One-shot flags such as check_jobs_update() and check_just_completed() return their value once, then reset. Call them once per check, not in a loop that ignores the result.
 
-2.2 Opening an HTML window
+## 2.2 Opening an HTML window
 
+```
 let ui_params = `?width=${screen_size.x}&height=${screen_size.y}&transparent=true&frame=false&alpha=true`;
 engine_module.open_window("www/gas_station.html" + ui_params);
+```
+
+You can append your own parameters to pass one-time data when the window opens. The tow service does this:
+
+```
+engine_module.open_window("www/tow_service.html" + ui_params +
+    `&base_cost=${base_cost}&fuel_cost=${fuel_cost}&out_of_fuel=${is_out_of_fuel}`);
+```
+
+Use URL parameters for values computed at open time. Use $module.get_*() for values that can change while the window is open.
+
+## 2.3 Calling HTML from the game script
+
+The game script can also run a JS function inside the UI:
+```
+engine_module.ui.exec("hide_interaction_prompt();");
+```

@@ -57,4 +57,30 @@ if (script_api && typeof script_api.get_remaining_fuel === 'function') {
 
 > Always check typeof ... === 'function' first. Not every vehicle script exposes the same functions (mod vehicles especially). The check lets the game skip a missing function instead of crashing.
 
+# 2. Layer 2: Game script → HTML
 
+## 2.1 Exposing a function to HTML
+
+Everything assigned to this inside on_initialize() becomes callable from HTML as $module.<name>():
+
+```
+function on_initialize() {
+    engine_module = this;   // keep a reference for use outside on_initialize
+
+    // Read-only getter
+    this.get_fuel_price = function () {
+        return fuel_price_per_liter;
+    };
+
+    // Action: changes state, returns a result HTML can react to
+    this.refuel_vehicle = function () {
+        // ... checks zone and money, updates state ...
+        return true;   // or false
+    };
+
+    // Expose an existing top-level function as-is
+    this.get_carrier_data = get_carrier_data;
+
+    return true;
+}
+```

@@ -84,3 +84,14 @@ function on_initialize() {
     return true;
 }
 ```
+
+Conventions used in this mod:
+
+* Getters are named get_*, is_* or check_* and return plain data (numbers, strings, arrays, objects).
+* Actions return something HTML can branch on: true/false, or a status string such as "SUCCESS", "INSUFFICIENT_FUNDS", "NO_PARKING".
+* One-shot flags such as check_jobs_update() and check_just_completed() return their value once, then reset. Call them once per check, not in a loop that ignores the result.
+
+2.2 Opening an HTML window
+
+let ui_params = `?width=${screen_size.x}&height=${screen_size.y}&transparent=true&frame=false&alpha=true`;
+engine_module.open_window("www/gas_station.html" + ui_params);

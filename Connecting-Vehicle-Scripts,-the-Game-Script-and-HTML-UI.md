@@ -1,5 +1,6 @@
 This page explains how the three script layers of Transport Minigame talk to each other, using the fuel system as a worked example. Read it if you want to:
 
+* understand how Outerra engine connects script layers,
 * make your own vehicle work with the fuel system,
 * add a new HTML window that reads or changes game state,
 * understand where a value shown in the UI actually comes from.
@@ -20,6 +21,7 @@ Vehicle scripts have two init hooks. Pick the right one:
 
 Fuel is per vehicle (two jeeps have two tanks), so it lives in init_vehicle():
 
+```
 function init_vehicle() {
     // ...
     this.remaining_fuel = 57.0;   // litres, should match fuel_capacity in the DB
@@ -31,6 +33,7 @@ function init_vehicle() {
 
     this.set_remaining_fuel = function (amount) {
         this.remaining_fuel = amount;
-    }; 
+    };
 }
+```
 

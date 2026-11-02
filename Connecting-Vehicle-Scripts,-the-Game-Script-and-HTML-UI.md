@@ -37,3 +37,24 @@ function init_vehicle() {
 }
 ```
 
+The vehicle keeps using this.remaining_fuel internally:
+
+simulation_step(dt) drains it while the engine runs (throttle × RPM × slope × weight × 0.04 × dt) and stalls the engine at 0 ("Out of fuel!").
+update_frame(dt) moves the dashboard fuel needle toward remaining_fuel.
+
+## 1.2 Calling it from the game script
+
+The game script gets the vehicle object from ot::js::vehicle.create, then calls script_interface() to reach the functions defined in init_vehicle():
+
+```
+let vehicle = engine_module.$query_interface('ot::js::vehicle.create', path, pos, rot);
+
+let script_api = vehicle.script_interface();
+if (script_api && typeof script_api.get_remaining_fuel === 'function') {
+    let litres = script_api.get_remaining_fuel();
+}
+```
+
+> Always check typeof ... === 'function' first. Not every vehicle script exposes the same functions (mod vehicles especially). The check lets the game skip a missing function instead of crashing.
+
+

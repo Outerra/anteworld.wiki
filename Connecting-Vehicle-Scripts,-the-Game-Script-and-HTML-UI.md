@@ -1,6 +1,6 @@
 This page explains how the three script layers of Transport Minigame talk to each other, using the fuel system as a worked example. Read it if you want to:
 
-* understand how Outerra engine connects script layers,
+* understand how to Outerra engine connects script layers,
 * make your own vehicle work with the fuel system,
 * add a new HTML window that reads or changes game state,
 * understand where a value shown in the UI actually comes from.
@@ -147,3 +147,32 @@ Declare `$module` at the top of your script. The engine fills it in when the win
 Calls are **synchronous**: the return value is available immediately.
 
 Always call methods **on** `$module` (`$module.get_active_carrier_id(true)`). Do not copy them into a variable first (`let f = $module.get_active_carrier_id; f(true);`). Some functions use `this` internally and break when detached.
+
+## 3.2 Reading URL parameters
+
+Everything in the URL is a **string**. Convert explicitly:
+
+```js
+const urlParams = new URLSearchParams(window.location.search);
+
+const baseCost    = parseInt(urlParams.get('base_cost'));
+const isOutOfFuel = urlParams.get('out_of_fuel') === 'true';   // NOT just urlParams.get(...)
+const galId       = urlParams.get('gal_id');                   // may be the string "null"
+```
+
+This matters when you send values back. For example, `confirm_tow_service` checks `out_of_fuel === true`. If you pass the string `"true"`, the emergency fuel is never delivered.
+
+## 3.3 Closing a window correctly
+
+Always tell the game the menu is closed **before** closing the window:
+
+```js
+function closeUI() {
+    $module.close_active_menu();
+    window.close();
+}
+
+document.addEventListener("keydown", function (e) {
+    if (e.keyCode === 27) closeUI();   // ESC
+});
+```

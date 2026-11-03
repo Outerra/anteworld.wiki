@@ -113,3 +113,23 @@ The game script can also run a JS function inside the UI:
 ```
 engine_module.ui.exec("hide_interaction_prompt();");
 ```
+
+# 3. Layer 3: HTML → Game script
+
+## 3.1 Using `$module`
+
+Declare `$module` at the top of your script. The engine fills it in when the window opens:
+
+```html
+<script>
+    var $module;
+
+    window.onload = function () {
+        refreshUI();
+    };
+
+    function refreshUI() {
+        if (typeof $module === 'undefined') return;   // opened outside the game
+
+        let fuel = $module.get_vehicle_fuel();        // { current, max }
+        let price = $module.get_fuel_price();

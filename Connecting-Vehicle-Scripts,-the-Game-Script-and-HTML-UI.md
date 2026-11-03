@@ -133,3 +133,17 @@ Declare `$module` at the top of your script. The engine fills it in when the win
 
         let fuel = $module.get_vehicle_fuel();        // { current, max }
         let price = $module.get_fuel_price();
+
+        document.getElementById("fuel-text").innerText =
+            `${Math.floor(fuel.current)} / ${fuel.max} L`;
+    }
+
+    function requestRefuel() {
+        if ($module.refuel_vehicle()) refreshUI();
+    }
+</script>
+```
+
+Calls are **synchronous**: the return value is available immediately.
+
+Always call methods **on** `$module` (`$module.get_active_carrier_id(true)`). Do not copy them into a variable first (`let f = $module.get_active_carrier_id; f(true);`). Some functions use `this` internally and break when detached.

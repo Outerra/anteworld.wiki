@@ -1,178 +1,61 @@
-This page explains how the three script layers of Transport Minigame talk to each other, using the fuel system as a worked example. Read it if you want to:
+In Outerra a game usually has 3 parts:
 
-* understand how to Outerra engine connects script layers,
-* make your own vehicle work with the fuel system,
-* add a new HTML window that reads or changes game state,
-* understand where a value shown in the UI actually comes from.
+- a game script that runs the game (rules, money, jobs)
+- vehicles, and every vehicle has its own script
+- UI, the menus that the player sees, made with HTML
 
+Many times you need these 3 parts to talk to each other. For example the UI wants to show something that only the vehicle knows, or the game wants to change something on the vehicle, or the player clicks a button in the UI and the game needs to know it.
 
-***
-# 1. Layer 1: Vehicle script → Game script
+In this page you will see how to connect them. As an example we will make a fuel system: the vehicle uses fuel while driving, the player can see the fuel on the screen and can buy fuel at the gas station. The code is from Transport Minigame and it is already working, so you can copy it, try it and change it how you want.
 
-## 1.1 Exposing a function from a vehicle
+**What is in this page:**
 
-Vehicle scripts have two init hooks. Pick the right one:
+- Section 1: how the 3 parts talk to each other
+- Section 2: how the fuel system works, step by step
+- Sections 3, 4 and 5: the code for each connection
+- Section 6: common problems
 
-### Hook | Runs | Use it for
+---
 
-* init_chassis(param) | Once per model (shared by every copy of the vehicle) | Wheels, sounds, lights, input axes
+## 1. How the 3 parts talk to each other
 
-* init_vehicle() | Once per instance (each spawned vehicle) | Per-vehicle state and functions you want to expose
+Every part is a separate script. Here is what each one is, and what it does in the fuel system.
 
-Fuel is per vehicle (two jeeps have two tanks), so it lives in init_vehicle():
+**Vehicle script**
 
-```
-function init_vehicle() {
-    // ...
-    this.remaining_fuel = 57.0;   // litres, should match fuel_capacity in the DB
-    this.last_fuel_pos = null;
+Every vehicle model has its own script (for example the Willys Jeep). It controls the engine, wheels, sounds, lights and the fuel tank. If there are 2 jeeps in the world, each one runs its own copy, so each one has its own fuel.
 
-    this.get_remaining_fuel = function () {
-        return this.remaining_fuel;
-    };
+*In the fuel system:* it knows how much fuel is in the tank. It uses fuel when the engine is running and stops the engine when the tank is empty.
 
-    this.set_remaining_fuel = function (amount) {
-        this.remaining_fuel = amount;
-    };
-}
-```
+**Game script** (used example: `transport_minigame.js`)
 
-The vehicle keeps using this.remaining_fuel internally:
+There is only one. It keeps the money, jobs, the player's vehicles and the zones. It also spawns the vehicles.
 
-simulation_step(dt) drains it while the engine runs (throttle × RPM × slope × weight × 0.04 × dt) and stalls the engine at 0 ("Out of fuel!").
-update_frame(dt) moves the dashboard fuel needle toward remaining_fuel.
+*In the fuel system:* it sits between the vehicle and the UI. Every frame it asks the vehicle how much fuel is left and shows it on the screen. If the fuel is low, it warns the player. When the player buys fuel, it tells the vehicle the new amount.
 
-## 1.2 Calling it from the game script
+**HTML files** (`www/*.html`)
 
-The game script gets the vehicle object from ot::js::vehicle.create, then calls script_interface() to reach the functions defined in init_vehicle():
+The menus, like the gas station, the tow service and the phone. They don't keep any game data. They ask the game script for data and tell it when the player clicks something.
 
-```
-let vehicle = engine_module.$query_interface('ot::js::vehicle.create', path, pos, rot);
+*In the fuel system:* when the gas station menu opens, it asks the game script for the fuel and the price. When the player clicks "Fill Tank", it tells the game script.
 
-let script_api = vehicle.script_interface();
-if (script_api && typeof script_api.get_remaining_fuel === 'function') {
-    let litres = script_api.get_remaining_fuel();
-}
-```
+The UI never talks to the vehicle directly. Everything goes through the game script.
 
-> Always check typeof ... === 'function' first. Not every vehicle script exposes the same functions (mod vehicles especially). The check lets the game skip a missing function instead of crashing.
+| From | To | What | When |
+|---|---|---|---|
+| Vehicle | Game script | fuel left in the tank | every frame |
+| Game script | UI | fuel, tank size, price | when the menu opens |
+| UI | Game script | "player clicked Fill Tank" | when the button is clicked |
+| Game script | Vehicle | new fuel amount | after the player pays |
 
-# 2. Layer 2: Game script → HTML
-
-## 2.1 Exposing a function to HTML
-
-Everything assigned to this inside on_initialize() becomes callable from HTML as $module.<name>():
+These scripts can't see each other's variables. So if a script wants to share something, it **exposes** a function, which means it puts the function on an object that the other script can reach.
 
 ```
-function on_initialize() {
-    engine_module = this;   // keep a reference for use outside on_initialize
+ Vehicle script                     Game script                        HTML
+ ───────────────                    ───────────                        ────
+ exposes functions       ◄────      calls them with           ◄────    calls them with
+ in init_vehicle()                  vehicle.script_interface()         $module
 
-    // Read-only getter
-    this.get_fuel_price = function () {
-        return fuel_price_per_liter;
-    };
-
-    // Action: changes state, returns a result HTML can react to
-    this.refuel_vehicle = function () {
-        // ... checks zone and money, updates state ...
-        return true;   // or false
-    };
-
-    // Expose an existing top-level function as-is
-    this.get_carrier_data = get_carrier_data;
-
-    return true;
-}
-```
-
-Conventions used in this mod:
-
-* Getters are named get_*, is_* or check_* and return plain data (numbers, strings, arrays, objects).
-* Actions return something HTML can branch on: true/false, or a status string such as "SUCCESS", "INSUFFICIENT_FUNDS", "NO_PARKING".
-* One-shot flags such as check_jobs_update() and check_just_completed() return their value once, then reset. Call them once per check, not in a loop that ignores the result.
-
-## 2.2 Opening an HTML window
-
-```
-let ui_params = `?width=${screen_size.x}&height=${screen_size.y}&transparent=true&frame=false&alpha=true`;
-engine_module.open_window("www/gas_station.html" + ui_params);
-```
-
-You can append your own parameters to pass one-time data when the window opens. The tow service does this:
-
-```
-engine_module.open_window("www/tow_service.html" + ui_params +
-    `&base_cost=${base_cost}&fuel_cost=${fuel_cost}&out_of_fuel=${is_out_of_fuel}`);
-```
-
-Use URL parameters for values computed at open time. Use $module.get_*() for values that can change while the window is open.
-
-## 2.3 Calling HTML from the game script
-
-The game script can also run a JS function inside the UI:
-```
-engine_module.ui.exec("hide_interaction_prompt();");
-```
-
-# 3. Layer 3: HTML → Game script
-
-## 3.1 Using `$module`
-
-Declare `$module` at the top of your script. The engine fills it in when the window opens:
-
-```html
-<script>
-    var $module;
-
-    window.onload = function () {
-        refreshUI();
-    };
-
-    function refreshUI() {
-        if (typeof $module === 'undefined') return;   // opened outside the game
-
-        let fuel = $module.get_vehicle_fuel();        // { current, max }
-        let price = $module.get_fuel_price();
-
-        document.getElementById("fuel-text").innerText =
-            `${Math.floor(fuel.current)} / ${fuel.max} L`;
-    }
-
-    function requestRefuel() {
-        if ($module.refuel_vehicle()) refreshUI();
-    }
-</script>
-```
-
-Calls are **synchronous**: the return value is available immediately.
-
-Always call methods **on** `$module` (`$module.get_active_carrier_id(true)`). Do not copy them into a variable first (`let f = $module.get_active_carrier_id; f(true);`). Some functions use `this` internally and break when detached.
-
-## 3.2 Reading URL parameters
-
-Everything in the URL is a **string**. Convert explicitly:
-
-```js
-const urlParams = new URLSearchParams(window.location.search);
-
-const baseCost    = parseInt(urlParams.get('base_cost'));
-const isOutOfFuel = urlParams.get('out_of_fuel') === 'true';   // NOT just urlParams.get(...)
-const galId       = urlParams.get('gal_id');                   // may be the string "null"
-```
-
-This matters when you send values back. For example, `confirm_tow_service` checks `out_of_fuel === true`. If you pass the string `"true"`, the emergency fuel is never delivered.
-
-## 3.3 Closing a window correctly
-
-Always tell the game the menu is closed **before** closing the window:
-
-```js
-function closeUI() {
-    $module.close_active_menu();
-    window.close();
-}
-
-document.addEventListener("keydown", function (e) {
-    if (e.keyCode === 27) closeUI();   // ESC
-});
+                                    exposes functions
+                                    in on_initialize()
 ```

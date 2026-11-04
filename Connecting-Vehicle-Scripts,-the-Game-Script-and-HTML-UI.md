@@ -72,7 +72,7 @@ The fuel is saved in 2 places:
 - **In the vehicle script.** This is the real value. The vehicle lowers the fuel while driving.
 - **In the game script.** This is a copy, one for every vehicle, so the game remembers the fuel of every vehicle, also the ones the player is not driving. The game script uses this copy for the screen, the warnings and the menus.
 
-The tank size is also in the vehicle script (57 litres for the jeep). The game script asks the vehicle for the tank size, so it knows how much fuel a full tank is.
+The tank size is in the vehicle script (57 litres for the jeep). The game script asks the vehicle for the tank size, so it knows how much fuel a full tank is.
 
 ### 2.2 Every frame
 
@@ -86,8 +86,8 @@ The tank size is also in the vehicle script (57 litres for the jeep). The game s
 1. The player drives into a gas station zone. The game script sees that the player is in the zone and shows a text on the screen that tells the player to press the interaction key.
 2. The player presses the interaction key. The game script opens the gas station menu.
 3. The menu asks the game script for the fuel and the price, and shows them.
-4. The player clicks **FILL TANK**. The menu tells the game script.
+4. The player clicks **Fill Tank**. The menu tells the game script.
 5. The game script checks if the player is at a gas station and has enough money. Then it takes the money, sets its copy to a full tank, and tells the vehicle the new fuel amount.
-6. Now the vehicle has a full tank. The needle goes up and the engine can run again.
+6. Now the vehicle has a full tank and the fuel needle on the dashboard goes up.
 
 ---

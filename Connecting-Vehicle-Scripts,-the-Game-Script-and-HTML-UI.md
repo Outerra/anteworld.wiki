@@ -70,9 +70,9 @@ The code for each connection is in sections 3, 4 and 5.
 The fuel is saved in 2 places:
 
 - **In the vehicle script.** This is the real value. The vehicle lowers the fuel while driving.
-- **In the game script.** This is a copy, one for every vehicle, so the game remembers the fuel of every vehicle, also the ones the player is not driving. The game script updates this copy every frame and uses the copy for the screen, the warnings and the menus.
+- **In the game script.** This is a copy, one for every vehicle, so the game remembers the fuel of every vehicle, also the ones the player is not driving. The game script uses this copy for the screen, the warnings and the menus.
 
-The tank size is also in the vehicle script (57 litres for the jeep). The game script asks the vehicle for the tank size, to show "41 / 57 L" on the screen and to know how much fuel a full tank is when the player refuels.
+The tank size is also in the vehicle script (57 litres for the jeep). The game script asks the vehicle for the tank size, so it knows how much fuel a full tank is.
 
 ### 2.2 Every frame
 

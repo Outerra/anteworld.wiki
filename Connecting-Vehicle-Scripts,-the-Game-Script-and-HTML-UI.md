@@ -14,7 +14,7 @@ On this page you will see how to connect them. As an example we will make a fuel
 
 - [Section 1](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#1-how-the-3-parts-talk-to-each-other): how the 3 parts talk to each other
 - [Section 2](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#2-how-the-fuel-system-works-in-transport-minigame): how the fuel system works, step by step
-- [Sections 3](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts%2C-the-Game-Script-and-HTML-UI/_edit#3-vehicle-script--game-script), 4 and 5: the code for each connection
+- [Sections 3](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#3-vehicle-script--game-script), 4 and 5: the code for each connection
 - Section 6: common problems
 
 ---

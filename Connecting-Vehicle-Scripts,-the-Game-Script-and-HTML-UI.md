@@ -14,7 +14,7 @@ On this page you will see how to connect them. As an example we will make a fuel
 
 - [Section 1](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#1-how-the-3-parts-talk-to-each-other): how the 3 parts talk to each other
 - [Section 2](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#2-how-the-fuel-system-works-in-transport-minigame): how the fuel system works, step by step
-- Sections 3, 4 and 5: the code for each connection
+- Sections [3](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts%2C-the-Game-Script-and-HTML-UI/_edit#3-vehicle-script--game-script), 4 and 5: the code for each connection
 - Section 6: common problems
 
 ---
@@ -57,7 +57,7 @@ These scripts can't see each other's variables. So if a script wants to share so
 But how does one script reach the other?
 
 - **Game script → vehicle:** the game script spawns the vehicles itself. When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
-- **UI → game script:** when the game script opens a menu, the engine gives the game script to the menu as a variable called `$module`. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.
+- **UI → game script:** when the game script opens a menu, Outerra gives the game script to the menu as a variable called `$module`. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.
 
 The code for each connection is in sections 3, 4 and 5.
 
@@ -96,9 +96,9 @@ The tank size is in the vehicle script (57 litres for the jeep). The game script
 
 ### 3.1 Exposing a function from the vehicle
 
-The engine calls 2 setup functions in every vehicle script by itself:
+Outerra calls 2 setup functions in every vehicle script by itself:
 
-- **`init_chassis(param)`** runs one time, when the vehicle model is loaded. Everything here is shared by all vehicles of this model. The jeep sets up wheels, sounds, lights and controls here.
+- **`init_chassis()`** runs one time, when the vehicle model is loaded. Everything here is shared by all vehicles of this model. The jeep sets up wheels, sounds, lights and controls here.
 - **`init_vehicle()`** runs every time a vehicle is spawned. Everything here belongs only to that one vehicle.
 
 Every vehicle needs its own fuel tank, so the fuel code goes into `init_vehicle()`.
@@ -112,19 +112,19 @@ function init_vehicle() {
     // Tank size and fuel in the tank, in litres. The vehicle starts with a full tank.
     this.fuel_capacity = 57.0;
     this.remaining_fuel = this.fuel_capacity;
-    this.last_fuel_pos = null;
+    this.last_fuel_pos = null; // last position, used to burn more fuel when going uphill
 
-    // Game script uses this to read the tank size
+    // The game script calls this function to read the tank size
     this.get_fuel_capacity = function () {
         return this.fuel_capacity;
     };
 
-    // Game script uses this to read the fuel
+    // The game script calls this function to read the fuel
     this.get_remaining_fuel = function () {
         return this.remaining_fuel;
     };
 
-    // Game script uses this to change the fuel (for example when refueling)
+    // The game script calls this function to change the fuel (for example when refueling)
     this.set_remaining_fuel = function (amount) {
         this.remaining_fuel = amount;
     };

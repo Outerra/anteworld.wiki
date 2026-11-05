@@ -52,9 +52,11 @@ The menus, like the gas station, the tow service and the phone. They don't keep 
 | UI | Game script | "player clicked Fill Tank" | when the button is clicked |
 | Game script | Vehicle | new fuel amount | after the player pays |
 
-These scripts can't see each other's variables. So if a script wants to share something, it **exposes** a function: it makes the function available, so the other script can call it. So here is how does one script reach the other:
+These scripts can't see each other's variables. So if a script wants to share something, it **exposes** a function: it makes the function available, so the other script can call it. 
 
-- **Game script → vehicle:** the game script spawns (with `ot::js::vehicle.create`) the vehicles itself. When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
+The scripts reach each other like this:
+
+- **Game script → vehicle:** the game script spawns the vehicles itself (with `ot::js::vehicle.create`, [see](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts%2C-the-Game-Script-and-HTML-UI/_edit#32-calling-the-vehicles-functions-from-the-game-script)) . When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
 - **UI → game script:** when the game script opens a menu, Outerra gives the game script to the menu as a variable called `$module`. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.
 
 The code for each connection is in sections 3, 4 and 5.
@@ -69,7 +71,6 @@ The fuel is saved in 2 places:
 
 - **In the vehicle script.** This is the real value. The vehicle lowers the fuel while driving. The vehicle script also keeps the tank size (57 litres for the our example jeep here).
 - **In the game script.** This is a copy. The game script keeps one copy for every vehicle the player has, so when the player switches to another vehicle, the game gives that vehicle its saved fuel back. The game script also uses this copy for the screen, the warnings and the menus.
-
 
 
 ### 2.2 Every frame
@@ -147,3 +148,9 @@ The jeep script also uses `this.remaining_fuel` in 2 other places:
   - `slope_multiplier`: 1 on a flat road, up to 3 when going uphill, down to 0.1 when going downhill
   - `dt`: the time since the last physics step, in seconds
 - `update_frame(dt)` runs every frame and moves the fuel needle on the dashboard, using `this.remaining_fuel / this.fuel_capacity`.
+
+### 3.2 Calling the vehicle's functions from the game script
+
+`ot::js::vehicle.create` **spawns a new vehicle** in the world and gives back an object for that vehicle. The game script keeps this object and uses it later to control the vehicle (get in, move it, get its position and so on).
+
+To call a function from the vehicle's `init_vehicle()`, like `get_remaining_fuel()`, first call `script_interface()` on that object:

@@ -130,3 +130,8 @@ function init_vehicle() {
     };
 }
 ```
+
+The jeep script also uses `this.remaining_fuel` in 2 other places:
+
+- `simulation_step(dt)` runs on every physics step. When the engine is running, it lowers the fuel. More throttle, higher RPM, more weight and going uphill use more fuel. When the fuel is 0, the engine stops and the player sees "Out of fuel!".
+- `update_frame(dt)` runs every frame and moves the fuel needle on the dashboard, using `this.remaining_fuel / this.fuel_capacity`.

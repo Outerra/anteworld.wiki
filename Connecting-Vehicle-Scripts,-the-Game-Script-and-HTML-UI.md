@@ -91,3 +91,42 @@ The tank size is in the vehicle script (57 litres for the jeep). The game script
 6. Now the vehicle has a full tank and the fuel needle on the dashboard goes up.
 
 ---
+
+## 3. Vehicle script → Game script
+
+### 3.1 Exposing a function from the vehicle
+
+The engine calls 2 setup functions in every vehicle script by itself:
+
+- **`init_chassis(param)`** runs one time, when the vehicle model is loaded. Everything here is shared by all vehicles of this model. The jeep sets up wheels, sounds, lights and controls here.
+- **`init_vehicle()`** runs every time a vehicle is spawned. Everything here belongs only to that one vehicle.
+
+Every vehicle needs its own fuel tank, so the fuel code goes into `init_vehicle()`.
+
+Inside `init_vehicle()`, `this` means the vehicle that is being created. If you put a function on `this`, the game script can call it:
+
+```js
+function init_vehicle() {
+    // ...
+
+    // Tank size and fuel in the tank, in litres. The vehicle starts with a full tank.
+    this.fuel_capacity = 57.0;
+    this.remaining_fuel = this.fuel_capacity;
+    this.last_fuel_pos = null;
+
+    // Game script uses this to read the tank size
+    this.get_fuel_capacity = function () {
+        return this.fuel_capacity;
+    };
+
+    // Game script uses this to read the fuel
+    this.get_remaining_fuel = function () {
+        return this.remaining_fuel;
+    };
+
+    // Game script uses this to change the fuel (for example when refueling)
+    this.set_remaining_fuel = function (amount) {
+        this.remaining_fuel = amount;
+    };
+}
+```

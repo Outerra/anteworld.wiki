@@ -52,9 +52,7 @@ The menus, like the gas station, the tow service and the phone. They don't keep 
 | UI | Game script | "player clicked Fill Tank" | when the button is clicked |
 | Game script | Vehicle | new fuel amount | after the player pays |
 
-These scripts can't see each other's variables. So if a script wants to share something, it **exposes** a function: it makes the function available, so the other script can call it.
-
-But how does one script reach the other?
+These scripts can't see each other's variables. So if a script wants to share something, it **exposes** a function: it makes the function available, so the other script can call it. So here is how does one script reach the other:
 
 - **Game script → vehicle:** the game script spawns (with `ot::js::vehicle.create`) the vehicles itself. When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
 - **UI → game script:** when the game script opens a menu, Outerra gives the game script to the menu as a variable called `$module`. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.

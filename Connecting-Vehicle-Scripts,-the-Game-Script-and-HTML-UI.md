@@ -56,7 +56,7 @@ These scripts can't see each other's variables. So if a script wants to share so
 
 The scripts reach each other like this:
 
-- **Game script → vehicle:** the game script spawns the vehicles itself (with `ot::js::vehicle.create`, [see](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts%2C-the-Game-Script-and-HTML-UI/_edit#32-calling-the-vehicles-functions-from-the-game-script)) . When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
+- **Game script → vehicle:** the game script spawns the vehicles itself (with `ot::js::vehicle.create`, see [section 3.2](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts%2C-the-Game-Script-and-HTML-UI/_edit#32-calling-the-vehicles-functions-from-the-game-script)) . When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
 - **UI → game script:** when the game script opens a menu, Outerra gives the game script to the menu as a variable called `$module`. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.
 
 The code for each connection is in sections 3, 4 and 5.

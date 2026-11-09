@@ -173,3 +173,9 @@ In Transport Minigame all spawned vehicles are kept in `spawned_vehicles`, and t
 The `typeof ... === 'function'` check is there because not every vehicle has the same functions. A vehicle from another mod maybe doesn't have `get_remaining_fuel`. Without this check the script gives an error.
 
 ---
+
+## 4. Game script → UI
+
+### 4.1 Exposing a function to the UI
+
+The engine calls `on_initialize()` one time when the game starts. Here `this` means the game script itself. If you put a function on `this` here, every HTML menu can call it.

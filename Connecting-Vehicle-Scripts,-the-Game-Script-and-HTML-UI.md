@@ -179,3 +179,37 @@ The `typeof ... === 'function'` check is there because not every vehicle has the
 ### 4.1 Exposing a function to the UI
 
 The engine calls `on_initialize()` one time when the game starts. Here `this` means the game script itself. If you put a function on `this` here, every HTML menu can call it.
+
+```js
+function on_initialize() {
+    // Save the game script as engine_module (see the note in section 3.2)
+    engine_module = this;
+
+    // Only gives back a value
+    this.get_fuel_price = function () {
+        return fuel_price_per_liter;
+    };
+
+    // Changes something and says if it worked
+    this.refuel_vehicle = function () {
+        // ... checks if the player is at a gas station and has enough money ...
+        return true;   // or false
+    };
+
+    return true;
+}
+```
+
+Some simple rules we use for these functions:
+
+- Functions that start with `get_`, `is_` or `check_` only give back information, they don't change anything.
+- Functions that do something (buy, refuel, accept a job) give back a result, so the menu knows if it worked. This is `true`/`false` or a short text like `"SUCCESS"`, `"INSUFFICIENT_FUNDS"` or `"NO_PARKING"`.
+
+### 4.2 Opening a menu
+
+The game script opens a menu with `open_window`:
+
+```js
+let ui_params = `?width=${screen_size.x}&height=${screen_size.y}&transparent=true&frame=false&alpha=true`;
+engine_module.open_window("www/gas_station.html" + ui_params);
+```

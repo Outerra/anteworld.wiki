@@ -269,3 +269,33 @@ const baseCost    = parseInt(urlParams.get('base_cost'));        // text -> numb
 const isOutOfFuel = urlParams.get('out_of_fuel') === 'true';     // text -> true/false
 const galId       = urlParams.get('gal_id');                     // can be the text "null"
 ```
+
+This is important when you send the value back. For example `confirm_tow_service` checks if `out_of_fuel` is `true`. The text `"true"` is not the same, so if you send the text, the player doesn't get the emergency fuel.
+
+### 5.3 Closing a menu
+
+Before you close a menu, tell the game script that the menu is closed:
+
+```js
+function closeUI() {
+    $module.close_active_menu();
+    window.close();
+}
+
+// Also close with ESC
+document.addEventListener("keydown", function (e) {
+    if (e.keyCode === 27) closeUI();
+});
+```
+
+If you only call `window.close()`, the game script thinks the menu is still open. Then the zone prompt doesn't come back and the interaction key doesn't work until the player leaves the zone.
+
+---
+
+## 6. Common problems
+
+| Problem | Reason |
+|---|---|
+| After closing a menu, the zone prompt doesn't come back | `close_active_menu()` is not called before `window.close()` |
+| A button does nothing | A value from the URL is sent back as text (`"true"`), not as `true` |
+| A new vehicle always shows a full tank | The vehicle script doesn't have `get_remaining_fuel` / `set_remaining_fuel` / `get_fuel_capacity` (see section 3.1) |

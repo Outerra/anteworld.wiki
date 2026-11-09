@@ -213,3 +213,59 @@ The game script opens a menu with `open_window`:
 let ui_params = `?width=${screen_size.x}&height=${screen_size.y}&transparent=true&frame=false&alpha=true`;
 engine_module.open_window("www/gas_station.html" + ui_params);
 ```
+
+The part after `?` sets the size and the look of the window. You can also add your own values there and the menu can read them when it opens. The tow service menu gets its prices like this:
+
+```js
+engine_module.open_window("www/tow_service.html" + ui_params +
+    `&base_cost=${base_cost}&fuel_cost=${fuel_cost}&out_of_fuel=${is_out_of_fuel}`);
+```
+
+Use these values for things that are calculated one time when the menu opens. If something can change while the menu is open (like the fuel when refueling), call a game script function instead.
+
+---
+
+## 5. UI → Game script
+
+### 5.1 Using `$module`
+
+In the HTML, the game script is `$module`. Write `var $module;` at the top of your script, the engine fills it when it opens the menu. After that you can call every function from section 4.1 like `$module.function_name()`:
+
+```html
+<script>
+    var $module;
+
+    window.onload = function () {
+        refreshUI();
+    };
+
+    function refreshUI() {
+        // If you open the page outside the game (for example in a browser), $module is empty
+        if (typeof $module === 'undefined') return;
+
+        let fuel = $module.get_vehicle_fuel();     // gives { current, max }
+        let price = $module.get_fuel_price();
+
+        document.getElementById("fuel-text").innerText =
+            `${Math.floor(fuel.current)} / ${fuel.max} L`;
+    }
+
+    function requestRefuel() {
+        if ($module.refuel_vehicle()) refreshUI();
+    }
+</script>
+```
+
+You get the answer right away, you don't need to wait.
+
+### 5.2 Reading values from the URL
+
+Values from the URL (section 4.2) always come as **text**, even if they look like a number or `true`/`false`. So you need to change them first:
+
+```js
+const urlParams = new URLSearchParams(window.location.search);
+
+const baseCost    = parseInt(urlParams.get('base_cost'));        // text -> number
+const isOutOfFuel = urlParams.get('out_of_fuel') === 'true';     // text -> true/false
+const galId       = urlParams.get('gal_id');                     // can be the text "null"
+```

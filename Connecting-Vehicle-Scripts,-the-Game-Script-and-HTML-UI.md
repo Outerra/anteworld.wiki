@@ -154,3 +154,22 @@ The jeep script also uses `this.remaining_fuel` in 2 other places:
 `ot::js::vehicle.create` **spawns a new vehicle** in the world and gives back an object for that vehicle. The game script keeps this object and uses it later to control the vehicle (get in, move it, get its position and so on).
 
 To call a function from the vehicle's `init_vehicle()`, like `get_remaining_fuel()`, first call `script_interface()` on that object:
+
+```js
+// Spawn a vehicle and keep its object
+let vehicle = engine_module.$query_interface('ot::js::vehicle.create', path, pos, rot);
+
+// Later: call the functions from the vehicle script's init_vehicle()
+let script_api = vehicle.script_interface();
+if (script_api && typeof script_api.get_remaining_fuel === 'function') {
+    let litres = script_api.get_remaining_fuel();
+}
+```
+
+> **Note: what is `engine_module`?** It is the game script itself. Inside `on_initialize()`, `this` means the game script, but in other functions like `new_game()` or `visual_update()`, `this` is something else. So at the start of `on_initialize()` the game script saves itself in a variable: `engine_module = this;`. After that, every function can use `engine_module` to reach the game script. You will see it in many examples.
+
+In Transport Minigame all spawned vehicles are kept in `spawned_vehicles`, and the vehicle that the player drives is `current_vehicle`.
+
+The `typeof ... === 'function'` check is there because not every vehicle has the same functions. A vehicle from another mod maybe doesn't have `get_remaining_fuel`. Without this check the script gives an error.
+
+---

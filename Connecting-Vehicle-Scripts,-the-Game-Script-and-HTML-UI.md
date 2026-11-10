@@ -1,21 +1,19 @@
-# How Vehicle Scripts, the Game Script and the UI Talk to Each Other
-
 In Outerra a game usually has 3 parts:
 
 - a game script that runs the game (rules, money, jobs)
 - vehicles, and every vehicle has its own script
 - UI, the menus that the player sees, made with HTML
 
-Many times you need these 3 parts to talk to each other. For example the UI wants to show something that only the vehicle knows, or the game wants to change something on the vehicle, or the player clicks a button in the UI and the game needs to know it.
+Often you need these 3 parts to talk to each other. For example the UI wants to show something that only the vehicle knows, or the game wants to change something on the vehicle, or the player clicks a button in the UI and the game needs to know it.
 
-On this page you will see how to connect them. As an example we will make a fuel system: the vehicle uses fuel while driving, the player can see the fuel on the screen and can buy fuel at the gas station. The code is from Transport Minigame (a small game where the player delivers cargo with trucks) and it is already working, so you can copy it, try it and change it how you want.
+On this page you will see how to connect them. As an example we will make a fuel system: the vehicle uses fuel while driving, the player can see the fuel on the screen and can buy fuel at the gas station. The code is from Transport Minigame (a small game where the player delivers cargo with trucks), where this system already works. The examples are short parts of that code, so you can see how each connection works and use it the same way in your own scripts.
 
 **What is on this page:**
 
-- [Section 1](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#1-how-the-3-parts-talk-to-each-other): how the 3 parts talk to each other
-- [Section 2](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#2-how-the-fuel-system-works-in-transport-minigame): how the fuel system works, step by step
-- [Sections 3](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts,-the-Game-Script-and-HTML-UI#3-vehicle-script--game-script), 4 and 5: the code for each connection
-- Section 6: common problems
+- [Section 1](#1-how-the-3-parts-talk-to-each-other): how the 3 parts talk to each other
+- [Section 2](#2-how-the-fuel-system-works-in-transport-minigame): how the fuel system works, step by step
+- Sections [3](#3-vehicle-script--game-script), [4](#4-game-script--ui) and [5](#5-ui--game-script): the code for each connection
+- [Section 6](#6-common-problems): common problems
 
 ---
 
@@ -27,11 +25,11 @@ Every part is a separate script. Here is what each one is, and what it does in t
 
 Every vehicle model has its own script (for example the Willys Jeep). It controls the engine, wheels, sounds, lights and the fuel tank. If there are 2 jeeps in the world, each one runs its own copy, so each one has its own fuel.
 
-*In the fuel system:* the vehicle knows how big its tank is and how much fuel is in it. It uses fuel when the engine is running and stops the engine when the tank is empty.
+*In the fuel system:* the vehicle knows how big its tank is and how much fuel is in it. It uses fuel when the engine is running and the player presses the gas, and stops the engine when the tank is empty.
 
 ### Game script (in our example: `transport_minigame.js`)
 
-It's basically where the game starts and runs. It keeps the money, jobs, the player’s vehicles and the zones. It also spawns the vehicles. In our example it is one main file that loads a few other files (like the databases), but you can split it into more files as you like.
+It's basically where the game starts and runs. It keeps the money, jobs, the player’s vehicles and the zones (areas on the map, like a gas station). It also spawns (creates) the vehicles. In our example it is one main file that loads a few other files (like the databases), but you can split it into more files as you like.
 
 *In the fuel system:* the game script sits between the vehicle and the UI. Every frame it asks the vehicle how much fuel is left and shows the fuel on the screen. If the fuel is low, it warns the player. When the player buys fuel, it tells the vehicle the new amount.
 
@@ -43,20 +41,20 @@ The menus, like the gas station, the tow service and the phone. They don't keep 
 
 > The UI never talks to the vehicle directly. Everything goes through the game script.
 
-### Table summary
+### Who sends what
 
-| From | To | What | When |
-|---|---|---|---|
-| Vehicle | Game script | fuel left in the tank, tank size | every frame |
-| Game script | UI | fuel, tank size, price | when the menu opens |
-| UI | Game script | "player clicked Fill Tank" | when the button is clicked |
-| Game script | Vehicle | new fuel amount | after the player pays |
+| What | From | To | Who starts it | When |
+|---|---|---|---|---|
+| fuel left in the tank, tank size | Vehicle | Game script | the game script asks | every frame |
+| fuel, tank size, price | Game script | UI | the UI asks | when the menu opens |
+| "player clicked Fill Tank" | UI | Game script | the UI tells | when the button is clicked |
+| new fuel amount | Game script | Vehicle | the game script tells | after the player pays |
 
 These scripts can't see each other's variables. So if a script wants to share something, it **exposes** a function: it makes the function available, so the other script can call it. 
 
 The scripts reach each other like this:
 
-- **Game script → vehicle:** the game script spawns the vehicles itself (with `ot::js::vehicle.create`, see [section 3.2](https://github.com/Outerra/anteworld/wiki/Connecting-Vehicle-Scripts%2C-the-Game-Script-and-HTML-UI/_edit#32-calling-the-vehicles-functions-from-the-game-script)) . When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
+- **Game script → vehicle:** the game script spawns the vehicles itself (with `ot::js::vehicle.create`). When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
 - **UI → game script:** when the game script opens a menu, Outerra gives the game script to the menu as a variable called `$module`. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.
 
 The code for each connection is in sections 3, 4 and 5.
@@ -69,16 +67,15 @@ The code for each connection is in sections 3, 4 and 5.
 
 The fuel is saved in 2 places:
 
-- **In the vehicle script.** This is the real value. The vehicle lowers the fuel while driving. The vehicle script also keeps the tank size (57 litres for the our example jeep here).
-- **In the game script.** This is a copy. The game script keeps one copy for every vehicle the player has, so when the player switches to another vehicle, the game gives that vehicle its saved fuel back. The game script also uses this copy for the screen, the warnings and the menus.
+- **In the vehicle script.** This is the real value. The vehicle lowers the fuel while driving. The vehicle script also keeps the tank size (57 liters for the jeep).
+- **In the game script.** This is a copy, one for every vehicle the player has. The game script reads it from the vehicle and uses the copy for the screen, the warnings and the menus, so these parts don't have to ask the vehicle themselves.
 
+### 2.2 While driving
 
-### 2.2 Every frame
-
-1. The vehicle lowers its fuel if the engine is running.
-2. The game script reads the fuel from the vehicle and updates its copy.
-3. The game script shows the fuel on top of the screen, like "Fuel: 41 / 57 L". At 40 % or less the text becomes orange. At 10 % or less the text becomes red and blinks between the fuel and "LOW GASOLINE!".
-4. When the fuel goes under 10 %, and again when it is 0, the game script sends a message to the player's phone. Each message comes only one time in a game session for tutorial purposes. If the player refuels and the fuel goes low again, there is no new message.
+1. On every physics step, the vehicle lowers its fuel if the engine is running and the player presses the gas. At idle (no gas) it doesn't use fuel.
+2. Every frame, the game script reads the fuel from the vehicle and updates its copy.
+3. The game script shows the fuel on top of the screen, like "Fuel: 41 / 57 L". The game script draws this text itself with the canvas API, it is not an HTML menu. At 40% or less the text becomes orange. At 10% or less the text becomes red and blinks between the fuel and "LOW GASOLINE!".
+4. When the fuel goes under 10%, and again when it is 0, the game script sends a message to the player's phone. Each message comes only one time in a game session, for tutorial purposes. If the player refuels and the fuel goes low again, there is no new message.
 
 ### 2.3 Refueling at the gas station
 
@@ -89,7 +86,7 @@ The fuel is saved in 2 places:
 5. The game script checks if the player is at a gas station and has enough money. If yes, it takes the money, sets its copy to a full tank, and tells the vehicle the new fuel amount, so the fuel needle on the dashboard goes up. If the player doesn’t have enough money, the game script shows “Not enough funds for fuel!” on the screen and nothing changes.
 
 ---
-# The Codes
+## The Code
 
 **Now let’s look at the code behind the fuel system.**
 
@@ -99,8 +96,8 @@ The fuel is saved in 2 places:
 
 Outerra calls 2 setup functions in every vehicle script by itself:
 
-- **`init_chassis()`** runs only one time for a vehicle model, when the model is loaded. What it sets up is shared by all vehicles of this model, like wheels, sounds, lights and controls.
-- **`init_vehicle()`** runs again for every vehicle that is spawned. The code is the same for all jeeps, so they all start with the same values (for example 57 litres of fuel). But every vehicle gets its own copy of these values, so later they can be different: one jeep can have 10 litres left while another one is still full.
+- **`init_chassis()`** runs only one time for a vehicle model, when the model is loaded (and again if the model is reloaded). What it sets up is shared by all vehicles of this model, like wheels, sounds, lights and controls.
+- **`init_vehicle()`** runs again for every vehicle that is spawned. The code is the same for all jeeps, so they all start with the same values (for example 57 liters of fuel). But every vehicle gets its own copy of these values, so later they can be different: one jeep can have 10 liters left while another one is still full.
 
 Every vehicle needs its own fuel tank, so the fuel code goes into `init_vehicle()`.
 
@@ -110,7 +107,7 @@ Inside `init_vehicle()`, `this` means the vehicle that is being created. If you 
 function init_vehicle() {
     // ...
 
-    // Tank size and fuel in the tank, in litres. The vehicle starts with a full tank.
+    // Tank size and fuel in the tank, in liters. The vehicle starts with a full tank.
     this.fuel_capacity = 57.0;
     this.remaining_fuel = this.fuel_capacity;
     this.last_fuel_pos = null; // last position, used to burn more fuel when going uphill
@@ -134,17 +131,33 @@ function init_vehicle() {
 
 The jeep script also uses `this.remaining_fuel` in 2 other places:
 
-- `simulation_step(dt)` runs on every physics step. When the engine is running, it lowers the fuel. More throttle, higher RPM and going uphill use more fuel. When the fuel is 0, the engine stops and the player sees "Out of fuel!". The jeep uses this formula:
+- `simulation_step(dt)` runs on every physics step. When the engine is running and the player presses the gas, it lowers the fuel. At idle it doesn't use fuel. More throttle, higher RPM and going uphill use more fuel. When the fuel is 0, the engine stops and the player sees "Out of fuel!". The jeep uses this formula:
 
   ```js
-  let engine_load_total = throttle * weight_multiplier * slope_multiplier * rpm_ratio;
-  let fuel_drain = engine_load_total * jeep_base_rate * dt;   // jeep_base_rate = 0.04
-  this.remaining_fuel -= fuel_drain;
+  // In simulation_step(dt)
+  if (this.engine_state == EngineState.esStarted && this.remaining_fuel > 0) {
+      let throttle = Math.abs(this.engine_load || 0);
+
+      if (throttle > 0.01) {   // no gas = no fuel use
+          // ... calculate weight_multiplier, slope_multiplier and rpm_ratio ...
+          let engine_load_total = throttle * weight_multiplier * slope_multiplier * rpm_ratio;
+          let fuel_drain = engine_load_total * jeep_base_rate * dt;   // jeep_base_rate = 0.04
+          this.remaining_fuel -= fuel_drain;
+          if (this.remaining_fuel < 0) this.remaining_fuel = 0;
+      }
+  }
+
+  // Stop the engine when the tank is empty
+  if (this.remaining_fuel <= 0 && this.engine_state == EngineState.esStarted) {
+      this.engine_state = EngineState.esStalling;
+      this.fade("Out of fuel!");
+  }
   ```
+
 
   - `throttle`: how much the player presses the gas, from 0 to 1
   - `rpm_ratio`: engine RPM divided by the max RPM (at least 0.1)
-  - `weight_multiplier`: `1 + (mass / 1100) * 0.15`. The jeep's mass is always 1100, so this is always 1.15
+  - `weight_multiplier`: `1 + (mass / 1100) * 0.15`. It is there for heavier vehicles: more mass uses more fuel. The jeep's mass is always 1100, so for the jeep it is always 1.15
   - `slope_multiplier`: 1 on a flat road, up to 3 when going uphill, down to 0.1 when going downhill
   - `dt`: the time since the last physics step, in seconds
 - `update_frame(dt)` runs every frame and moves the fuel needle on the dashboard, using `this.remaining_fuel / this.fuel_capacity`.
@@ -162,7 +175,8 @@ let vehicle = engine_module.$query_interface('ot::js::vehicle.create', path, pos
 // Later: call the functions from the vehicle script's init_vehicle()
 let script_api = vehicle.script_interface();
 if (script_api && typeof script_api.get_remaining_fuel === 'function') {
-    let litres = script_api.get_remaining_fuel();
+    // Save the fuel in the game script's copy 
+    vehicle_fuel_levels[active_vehicle_id] = script_api.get_remaining_fuel();
 }
 ```
 
@@ -178,16 +192,25 @@ The `typeof ... === 'function'` check is there because not every vehicle has the
 
 ### 4.1 Exposing a function to the UI
 
-The engine calls `on_initialize()` one time when the game starts. Here `this` means the game script itself. If you put a function on `this` here, every HTML menu can call it.
+Outerra calls `on_initialize()` one time when the game starts. Here `this` means the game script itself. If you put a function on `this` here, every HTML menu can call it.
 
 ```js
 function on_initialize() {
-    // Save the game script as engine_module (see the note in section 3.2)
+    // Save the game script as engine_module
     engine_module = this;
 
     // Only gives back a value
     this.get_fuel_price = function () {
         return fuel_price_per_liter;
+    };
+
+    // Gives the fuel of the vehicle the player drives
+    this.get_vehicle_fuel = function () {
+        let script_api = current_vehicle.script_interface();
+        return {
+            current: vehicle_fuel_levels[active_vehicle_id],
+            max: script_api.get_fuel_capacity()
+        };
     };
 
     // Changes something and says if it worked
@@ -229,7 +252,7 @@ Use these values for things that are calculated one time when the menu opens. If
 
 ### 5.1 Using `$module`
 
-In the HTML, the game script is `$module`. Write `var $module;` at the top of your script, the engine fills it when it opens the menu. After that you can call every function from section 4.1 like `$module.function_name()`:
+In the HTML, the game script is `$module`. Write `var $module;` at the top of your script, Outerra fills it when it opens the menu. After that you can call every function that the game script exposes, like `$module.function_name()`:
 
 ```html
 <script>
@@ -260,7 +283,7 @@ You get the answer right away, you don't need to wait.
 
 ### 5.2 Reading values from the URL
 
-Values from the URL (section 4.2) always come as **text**, even if they look like a number or `true`/`false`. So you need to change them first:
+Values that the game script adds to the URL always come as **text**, even if they look like a number or `true`/`false`. So you need to change them first:
 
 ```js
 const urlParams = new URLSearchParams(window.location.search);
@@ -298,4 +321,4 @@ If you only call `window.close()`, the game script thinks the menu is still open
 |---|---|
 | After closing a menu, the zone prompt doesn't come back | `close_active_menu()` is not called before `window.close()` |
 | A button does nothing | A value from the URL is sent back as text (`"true"`), not as `true` |
-| A new vehicle always shows a full tank | The vehicle script doesn't have `get_remaining_fuel` / `set_remaining_fuel` / `get_fuel_capacity` (see section 3.1) |
+| A new vehicle always shows a full tank | The vehicle script doesn't have `get_remaining_fuel` / `set_remaining_fuel` / `get_fuel_capacity` |

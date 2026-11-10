@@ -107,7 +107,7 @@ The file is in JSON format. For example:
 | `bindings` | the keys for this action, there can be more than one |
 | `event_name` | the key, for example `"P"` |
 | `modifiers` | optional, keys that must be held together. One key like `"Ctrl"`, or more with a space, like `"Alt Shift"` |
-| `mode` | optional, only for values: what the key does with the value (see 4.3) |
+| `mode` | optional, only for values: what the key does with the value  |
 
 So in this example:
 
@@ -135,3 +135,47 @@ Some key names from Outerra's default file:
 ### 3.1 register_event
 
 In the game script, in `on_initialize()`, call `this.register_event()` with the full action name and a function:
+
+```js
+function on_initialize() {
+    engine_module = this;
+
+    // P: open a menu
+    this.register_event("ot/player/open_menu", function () {
+        engine_module.open_window("www/menu.html");
+    });
+
+    // Ctrl + Z: show a text on the screen
+    this.register_event("ot/player/show_info", function () {
+        engine_module.fade("Hello!");
+    });
+
+    return true;
+}
+```
+
+When the player presses the key, Outerra calls the function. Inside the function, use `engine_module` to reach the game script, like in other functions outside `on_initialize()`.
+
+A vehicle script can register events the same way, in its init function.
+
+### 3.2 Using actions that Outerra already has
+
+You don't have to add every action to your config file. You can also register a function for an action that is already in Outerra's default file, for example:
+
+```js
+// Left mouse button
+this.register_event("ot/player/fire", function () {
+    // ...
+});
+
+// V
+this.register_event("ot/player/toggle_seat", function () {
+    // ...
+});
+```
+
+You can find all existing actions and their keys in Outerra's default `iomap` files.
+
+---
+
+## 4. Values: keys that change a value

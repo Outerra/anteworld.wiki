@@ -1,7 +1,7 @@
 In Outerra a game usually has 3 parts:
 
 - a game script that runs the game (rules, money, jobs)
-- vehicles, and every vehicle has its own script
+- vehicles, and every vehicle model has its own script
 - UI, the menus that the player sees, made with HTML
 
 Often you need these 3 parts to talk to each other. For example the UI wants to show something that only the vehicle knows, or the game wants to change something on the vehicle, or the player clicks a button in the UI and the game needs to know it.
@@ -23,9 +23,9 @@ Every part is a separate script. Here is what each one is, and what it does in t
 
 ### Vehicle script
 
-Every vehicle model has its own script (for example the Willys Jeep). It controls the engine, wheels, sounds, lights and the fuel tank. If there are 2 jeeps in the world, each one runs its own copy, so each one has its own fuel.
+Every vehicle model has its own script (for example the Willys Jeep). It controls the engine, wheels, sounds, lights and the fuel tank.If there are 2 jeeps in the world, both use the same script, but each jeep is a separate vehicle instance with its own `this` object, so each one has its own fuel.
 
-*In the fuel system:* the vehicle knows how big its tank is and how much fuel is in it. It uses fuel when the engine is running and the player presses the gas, and stops the engine when the tank is empty.
+*In the fuel system:* each vehicle instance knows how big its tank is and how much fuel is in it. It uses fuel when the engine is running and the player presses the gas, and stops the engine when the tank is empty.
 
 ### Game script (in our example: `transport_minigame.js`)
 
@@ -54,8 +54,8 @@ These scripts can't see each other's variables. So if a script wants to share so
 
 The scripts reach each other like this:
 
-- **Game script → vehicle:** the game script spawns the vehicles itself (with `ot::js::vehicle.create`). When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that the vehicle exposes.
-- **UI → game script:** when the game script opens a menu, Outerra gives the game script to the menu as a variable called `$module`. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.
+- **Game script → vehicle:** the game script spawns the vehicles itself (with `ot::js::vehicle.create`). When it spawns a vehicle, it gets back an object for that vehicle and keeps this object. With this object, through `script_interface()`, it can call the functions that this vehicle instance exposes.
+- **UI → game script:** when the game script opens a menu, Outerra gives the menu a variable called `$module`, which refers to the game script object. So the menu can call the functions that the game script exposes, like `$module.get_fuel_price()`.
 
 The code for each connection is in sections 3, 4 and 5.
 
@@ -67,7 +67,7 @@ The code for each connection is in sections 3, 4 and 5.
 
 The fuel is saved in 2 places:
 
-- **In the vehicle script.** This is the real value. The vehicle lowers the fuel while driving. The vehicle script also keeps the tank size (57 liters for the jeep).
+- **In the vehicle instance** (on its `this` object). This is the real value. The vehicle lowers the fuel while driving. The vehicle instance also keeps the tank size (57 liters for the jeep).
 - **In the game script.** This is a copy, one for every vehicle the player has. The game script reads it from the vehicle and uses the copy for the screen, the warnings and the menus, so these parts don't have to ask the vehicle themselves.
 
 ### 2.2 While driving
@@ -97,11 +97,11 @@ The fuel is saved in 2 places:
 Outerra calls 2 setup functions in every vehicle script by itself:
 
 - **`init_chassis()`** runs only one time for a vehicle model, when the model is loaded (and again if the model is reloaded). What it sets up is shared by all vehicles of this model, like wheels, sounds, lights and controls.
-- **`init_vehicle()`** runs again for every vehicle that is spawned. The code is the same for all jeeps, so they all start with the same values (for example 57 liters of fuel). But every vehicle gets its own copy of these values, so later they can be different: one jeep can have 10 liters left while another one is still full.
+- **`init_vehicle()`** runs again for every vehicle that is spawned. The code is the same for all jeeps, so they all start with the same values (for example 57 liters of fuel). But every vehicle instance has its own values, so later they can be different: one jeep can have 10 liters left while another one is still full.
 
-Every vehicle needs its own fuel tank, so the fuel code goes into `init_vehicle()`.
+Every vehicle instance needs its own fuel tank, so the fuel code goes into `init_vehicle()`.
 
-Inside `init_vehicle()`, `this` means the vehicle that is being created. If you put a function on `this`, the game script can call it:
+Inside `init_vehicle()`, `this` refers to the current vehicle instance being initialized. If you put a function on `this`, the game script can call it on that vehicle:
 
 ```js
 function init_vehicle() {
@@ -166,13 +166,13 @@ The jeep script also uses `this.remaining_fuel` in 2 other places:
 
 `ot::js::vehicle.create` **spawns a new vehicle** in the world and gives back an object for that vehicle. The game script keeps this object and uses it later to control the vehicle (get in, move it, get its position and so on).
 
-To call a function from the vehicle's `init_vehicle()`, like `get_remaining_fuel()`, first call `script_interface()` on that object:
+`script_interface()` gives back the script object of that vehicle instance, the same `this` that `init_vehicle()` set up. So to call a function like `get_remaining_fuel()`, first call `script_interface()` on the vehicle object:
 
 ```js
 // Spawn a vehicle and keep its object
 let vehicle = engine_module.$query_interface('ot::js::vehicle.create', path, pos, rot);
 
-// Later: call the functions from the vehicle script's init_vehicle()
+// Later: call the functions that init_vehicle() put on this vehicle instance
 let script_api = vehicle.script_interface();
 if (script_api && typeof script_api.get_remaining_fuel === 'function') {
     // Save the fuel in the game script's copy 
@@ -180,11 +180,11 @@ if (script_api && typeof script_api.get_remaining_fuel === 'function') {
 }
 ```
 
-> **Note: what is `engine_module`?** It is the game script itself. Inside `on_initialize()`, `this` means the game script, but in other functions like `new_game()` or `visual_update()`, `this` is something else. So at the start of `on_initialize()` the game script saves itself in a variable: `engine_module = this;`. After that, every function can use `engine_module` to reach the game script. You will see it in many examples.
+> **Note: what is `engine_module`?** It refers to the game script object. Inside `on_initialize()`, `this` refers to the game script object, but in other functions like `new_game()` or `visual_update()`, `this` is something else. So at the start of `on_initialize()` the game script saves itself in a variable: `engine_module = this;`. After that, every function can use `engine_module` to reach the game script. You will see it in many examples.
 
 In Transport Minigame all spawned vehicles are kept in `spawned_vehicles`, and the vehicle that the player drives is `current_vehicle`.
 
-The `typeof ... === 'function'` check is there because not every vehicle has the same functions. A vehicle from another mod maybe doesn't have `get_remaining_fuel`. Without this check the script gives an error.
+The `typeof ... === 'function'` check is there because not every vehicle script puts the same functions on its instance. A vehicle from another mod maybe doesn't have `get_remaining_fuel`. Without this check the script gives an error.
 
 ---
 
@@ -192,7 +192,7 @@ The `typeof ... === 'function'` check is there because not every vehicle has the
 
 ### 4.1 Exposing a function to the UI
 
-Outerra calls `on_initialize()` one time when the game starts. Here `this` means the game script itself. If you put a function on `this` here, every HTML menu can call it.
+Outerra calls `on_initialize()` one time when the game starts. Here `this` refers to the game script object.If you put a function on `this` here, every HTML menu can call it.
 
 ```js
 function on_initialize() {
@@ -252,7 +252,7 @@ Use these values for things that are calculated one time when the menu opens. If
 
 ### 5.1 Using `$module`
 
-In the HTML, the game script is `$module`. Write `var $module;` at the top of your script, Outerra fills it when it opens the menu. After that you can call every function that the game script exposes, like `$module.function_name()`:
+In the HTML, `$module` refers to the game script object, the same object as `this` in `on_initialize()`. Write `var $module;` at the top of your script, Outerra fills it when it opens the menu. After that you can call every function that the game script exposes, like `$module.function_name()`:
 
 ```html
 <script>
@@ -321,4 +321,4 @@ If you only call `window.close()`, the game script thinks the menu is still open
 |---|---|
 | After closing a menu, the zone prompt doesn't come back | `close_active_menu()` is not called before `window.close()` |
 | A button does nothing | A value from the URL is sent back as text (`"true"`), not as `true` |
-| A new vehicle always shows a full tank | The vehicle script doesn't have `get_remaining_fuel` / `set_remaining_fuel` / `get_fuel_capacity` |
+| A new vehicle always shows a full tank | The vehicle script doesn't put `get_remaining_fuel` / `set_remaining_fuel` / `get_fuel_capacity` on `this` in `init_vehicle()` |

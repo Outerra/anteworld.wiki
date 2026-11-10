@@ -43,3 +43,95 @@ There are 2 kinds of actions:
 The script decides which kind it uses.
 
 ---
+
+
+## 2. The config file
+
+### 2.1 Where the file goes
+
+A new mod doesn't have these folders and files, you need to create them yourself. Inside your mod, create a `defaults` folder, inside it an `iomap` folder, and inside that your config file:
+
+```
+game/mods/your_mod/
+└── defaults/
+    └── iomap/
+        └── ot.cfg
+```
+
+The file name is the first part of the action name. Outerra has one file for every area, for example `ot.cfg` for the player and general keys, `vehicle.cfg` for vehicles and `air.cfg` for aircraft. If you put your keys in `ot.cfg`, your actions start with `ot/`.
+
+You don't need to copy Outerra's default file. Your file only has your new actions, Outerra adds them to its own.
+
+### 2.2 What is inside
+
+The file is in JSON format. For example:
+
+```json
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "player",
+            "actions": [
+                {
+                    "name": "open_menu",
+                    "bindings": [
+                        { "event_name": "P" }
+                    ]
+                },
+                {
+                    "name": "show_info",
+                    "bindings": [
+                        { "event_name": "Z", "modifiers": "Ctrl" }
+                    ]
+                },
+                {
+                    "name": "reset_position",
+                    "bindings": [
+                        { "event_name": "X", "modifiers": "Alt Shift" }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
+| Field | What it is |
+|---|---|
+| `version` | version of the file format, it is `1` |
+| `groups` | list of groups. A group is the second part of the action name |
+| `name` (in a group) | group name, here `player` |
+| `actions` | list of actions in this group |
+| `name` (in an action) | action name, the last part of the full name |
+| `bindings` | the keys for this action, there can be more than one |
+| `event_name` | the key, for example `"P"` |
+| `modifiers` | optional, keys that must be held together. One key like `"Ctrl"`, or more with a space, like `"Alt Shift"` |
+| `mode` | optional, only for values: what the key does with the value (see 4.3) |
+
+So in this example:
+
+- `open_menu` becomes `ot/player/open_menu`, key P
+- `show_info` becomes `ot/player/show_info`, key Ctrl + Z
+- `reset_position` becomes `ot/player/reset_position`, key Alt + Shift + X
+
+### 2.3 Key names
+
+Some key names from Outerra's default file:
+
+| Kind | Names |
+|---|---|
+| letters and numbers | `"A"` … `"Z"`, `"0"` … `"9"` |
+| special keys | `"Space"`, `"Return"`, `"Tab"`, `"Home"`, `"End"`, `"PageUp"`, `"PageDown"`, `"Insert"`, `"Semicolon"`, `"~"` |
+| arrows | `"Up"`, `"Down"`, `"Left"`, `"Right"` |
+| function keys | `"F1"` … `"F12"` |
+| mouse | `"MouseBtn0"` (left), `"MouseBtn1"` (right), `"MouseBtn2"` (wheel click), `"MouseWheel0"`, `"MouseMoveX"`, `"MouseMoveY"` |
+| modifiers | `"Ctrl"`, `"Alt"`, `"Shift"` |
+
+---
+
+## 3. Events: keys that do something once
+
+### 3.1 register_event
+
+In the game script, in `on_initialize()`, call `this.register_event()` with the full action name and a function:

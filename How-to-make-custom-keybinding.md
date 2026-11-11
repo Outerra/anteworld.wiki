@@ -115,20 +115,32 @@ So in this example:
 - `show_info` becomes `ot/player/show_info`, key Ctrl + Z
 - `reset_position` becomes `ot/player/reset_position`, key Alt + Shift + X
 
-### 2.3 Key names
+### 2.3 Key modes
 
-Some key names from Outerra's default file:
+For values, every key can have a `mode` that says what the key does with the value:
 
-| Kind | Names |
+| Mode | What the key does |
 |---|---|
-| letters and numbers | `"A"` … `"Z"`, `"0"` … `"9"` |
-| special keys | `"Space"`, `"Return"`, `"Tab"`, `"Home"`, `"End"`, `"PageUp"`, `"PageDown"`, `"Insert"`, `"Semicolon"`, `"~"` |
-| arrows | `"Up"`, `"Down"`, `"Left"`, `"Right"` |
-| function keys | `"F1"` … `"F12"` |
-| mouse | `"MouseBtn0"` (left), `"MouseBtn1"` (right), `"MouseBtn2"` (wheel click), `"MouseWheel0"`, `"MouseMoveX"`, `"MouseMoveY"` |
-| modifiers | `"Ctrl"`, `"Alt"`, `"Shift"` |
+| `+` (or empty) | moves the value to +1 |
+| `-` | moves the value to -1 |
+| `0` | moves the value back to 0 |
+| `toggle` | switches between min and max |
+| `toggle+` | switches between 0 and max |
+| `toggle-` | switches between min and 0 |
 
----
+For example Outerra's `ot/player/move` has W with mode `+` (forward) and S with mode `-` (backward):
+
+```json
+{
+    "name": "move",
+    "bindings": [
+        { "event_name": "W", "mode": "+" },
+        { "event_name": "S", "mode": "-" }
+    ]
+}
+```
+
+The mode only sets where the value should go. How fast it gets there is set in the script.
 
 ## 3. Events: keys that do something once
 
@@ -204,6 +216,8 @@ The function gets these values:
 | `dt` | time since the last frame, in seconds |
 | `ch` | channel number, for actions that control more than one thing (for example engine 1 or engine 2). 0 means all |
 
+Channels: some actions can control more than one thing. For example, a plane with 2 engines can have one action to start the engines. The player can bind one key to engine 1, another key to engine 2, and a third key to both. When your function is called, ch tells you which one: 1 for engine 1, 2 for engine 2, and 0 for all of them. If your action controls only one thing, you can ignore ch.
+
 ### 4.2 Options
 
 The second argument of `register_axis` says how the value changes when it is controlled with keys:
@@ -218,38 +232,9 @@ The second argument of `register_axis` says how the value changes when it is con
 | `steps` | for keys that change the value in steps, how many steps there are between 0 and 1 (for example flaps) |
 | `channels` | how many extra channels the action supports, max 7 |
 
-If `vel` or `center` is negative, the speed also depends on how fast the vehicle drives. This is useful for steering: at high speed the steering is slower.
+Negative vel or center: normally vel: 0.8 means the value always changes 0.8 per second, at any speed. If you write it negative, like vel: -0.8, the minus doesn’t mean the other direction. It means “change with the speed of the vehicle”: when the vehicle stands, the value changes 0.8 per second and the faster the vehicle drives, the slower it changes. This is useful for steering: at low speed the wheels turn fast, at high speed they turn slowly, so the vehicle doesn’t turn too sharply on a highway. center works the same way for going back to 0.
 
 There is also `register_switch(action, function)`, a short way to make an action that switches between 2 values, like lights on and off.
-
-### 4.3 Key modes
-
-For values, every key in the config file can have a `mode` that says what the key does with the value:
-
-| Mode | What the key does |
-|---|---|
-| `+` (or empty) | moves the value to +1 |
-| `-` | moves the value to -1 |
-| `0` | moves the value back to 0 |
-| `toggle` | switches between min and max |
-| `toggle+` | switches between 0 and max |
-| `toggle-` | switches between min and 0 |
-
-For example Outerra's `ot/player/move` has W with mode `+` (forward) and S with mode `-` (backward):
-
-```json
-{
-    "name": "move",
-    "bindings": [
-        { "event_name": "W", "mode": "+" },
-        { "event_name": "S", "mode": "-" }
-    ]
-}
-```
-
-The mode only sets where the value should go. How fast it gets there comes from the options in the script (4.2).
-
----
 
 ## 5. Common problems
 

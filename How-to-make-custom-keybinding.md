@@ -179,3 +179,83 @@ You can find all existing actions and their keys in Outerra's default `iomap` fi
 ---
 
 ## 4. Values: keys that change a value
+
+Vehicles mostly use values, for example for the throttle or the steering.
+
+### 4.1 register_axis
+
+```js
+// Throttle: the value goes from 0 to 1 while the key is held
+this.register_axis("vehicle/controls/power", { vel: 0.5 }, throttle_action);
+
+// Steering: the value goes from -1 to 1, and back to the center when the key is released
+this.register_axis("vehicle/controls/steering", { vel: -0.8, acc: 50, center: -0.5 }, steering_action);
+
+function throttle_action(v, dt) {
+    this.engine_load = v;   // v is the current value of the action
+}
+```
+
+The function gets these values:
+
+| Parameter | What it is |
+|---|---|
+| `v` | the value of the action |
+| `dt` | time since the last frame, in seconds |
+| `ch` | channel number, for actions that control more than one thing (for example engine 1 or engine 2). 0 means all |
+
+### 4.2 Options
+
+The second argument of `register_axis` says how the value changes when it is controlled with keys:
+
+| Option | What it does |
+|---|---|
+| `vel` | how fast the value changes per second while the key is held |
+| `acc` | how fast it reaches that speed after the key is pressed |
+| `center` | how fast the value goes back to 0 after the key is released. 0 means it stays where it is |
+| `minval` | lowest value, should be -1 or more (to work with joysticks) |
+| `maxval` | highest value, should be 1 or less |
+| `steps` | for keys that change the value in steps, how many steps there are between 0 and 1 (for example flaps) |
+| `channels` | how many extra channels the action supports, max 7 |
+
+If `vel` or `center` is negative, the speed also depends on how fast the vehicle drives. This is useful for steering: at high speed the steering is slower.
+
+There is also `register_switch(action, function)`, a short way to make an action that switches between 2 values, like lights on and off.
+
+### 4.3 Key modes
+
+For values, every key in the config file can have a `mode` that says what the key does with the value:
+
+| Mode | What the key does |
+|---|---|
+| `+` (or empty) | moves the value to +1 |
+| `-` | moves the value to -1 |
+| `0` | moves the value back to 0 |
+| `toggle` | switches between min and max |
+| `toggle+` | switches between 0 and max |
+| `toggle-` | switches between min and 0 |
+
+For example Outerra's `ot/player/move` has W with mode `+` (forward) and S with mode `-` (backward):
+
+```json
+{
+    "name": "move",
+    "bindings": [
+        { "event_name": "W", "mode": "+" },
+        { "event_name": "S", "mode": "-" }
+    ]
+}
+```
+
+The mode only sets where the value should go. How fast it gets there comes from the options in the script (4.2).
+
+---
+
+## 5. Common problems
+
+| Problem | Reason |
+|---|---|
+| Pressing the key does nothing | The full name in the script is not the same as in the config file. Check all 3 parts: file name, group name and action name |
+| Pressing the key does nothing | The config file is not in `defaults/iomap` of your mod |
+| None of your keys work | The JSON has an error, for example a missing comma or bracket |
+| The key also does something else | Outerra already uses this key for another action. Check Outerra's default files before you choose a key. Sharing a key is ok if the other action is not used at the same time, for example G is also `ot/player/throw`. If both actions are needed at the same time, choose a free key |

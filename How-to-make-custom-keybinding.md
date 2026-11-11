@@ -44,7 +44,6 @@ The script decides which kind it uses.
 
 ---
 
-
 ## 2. The config file
 
 ### 2.1 Where the file goes
@@ -107,7 +106,9 @@ The file is in JSON format. For example:
 | `bindings` | the keys for this action, there can be more than one |
 | `event_name` | the key, for example `"P"` |
 | `modifiers` | optional, keys that must be held together. One key like `"Ctrl"`, or more with a space, like `"Alt Shift"` |
-| `mode` | optional, only for values: what the key does with the value  |
+| `mode` | optional, only for values: what the key does with the value |
+
+> For the names of other keys, like `"Space"` or `"F1"`, look at Outerra's default `iomap` files.
 
 So in this example:
 
@@ -140,7 +141,9 @@ For example Outerra's `ot/player/move` has W with mode `+` (forward) and S with 
 }
 ```
 
-The mode only sets where the value should go. How fast it gets there is set in the script.
+The mode only sets where the value should go. How fast it gets there, and the min and max values, are set in the script.
+
+---
 
 ## 3. Events: keys that do something once
 
@@ -168,7 +171,7 @@ function on_initialize() {
 
 When the player presses the key, Outerra calls the function. Inside the function, use `engine_module` to reach the game script, like in other functions outside `on_initialize()`.
 
-A vehicle script can register events the same way, in its init function.
+A vehicle script can register events the same way. In a vehicle script, put them in `init_chassis()`. This function runs one time for the vehicle model, so the keys are registered one time and work for every vehicle of that model.
 
 ### 3.2 Using actions that Outerra already has
 
@@ -197,14 +200,17 @@ Vehicles mostly use values, for example for the throttle or the steering.
 ### 4.1 register_axis
 
 ```js
-// Throttle: the value goes from 0 to 1 while the key is held
+// In the vehicle script, inside init_chassis()
+
+// Throttle: the value goes up while the key is held
 this.register_axis("vehicle/controls/power", { vel: 0.5 }, throttle_action);
 
 // Steering: the value goes from -1 to 1, and back to the center when the key is released
 this.register_axis("vehicle/controls/steering", { vel: -0.8, acc: 50, center: -0.5 }, steering_action);
 
 function throttle_action(v, dt) {
-    this.engine_load = v;   // v is the current value of the action
+    // this refers to the vehicle instance, v is the current value of the action
+    this.engine_load = v;
 }
 ```
 
@@ -214,9 +220,9 @@ The function gets these values:
 |---|---|
 | `v` | the value of the action |
 | `dt` | time since the last frame, in seconds |
-| `ch` | channel number, for actions that control more than one thing (for example engine 1 or engine 2). 0 means all |
+| `ch` | channel number, see below |
 
-Channels: some actions can control more than one thing. For example, a plane with 2 engines can have one action to start the engines. The player can bind one key to engine 1, another key to engine 2, and a third key to both. When your function is called, ch tells you which one: 1 for engine 1, 2 for engine 2, and 0 for all of them. If your action controls only one thing, you can ignore ch.
+**Channels:** some actions can control more than one thing. For example, a plane with 2 engines can have one action to start the engines. The player can bind one key to engine 1, another key to engine 2, and a third key to both. When your function is called, `ch` tells you which one: `1` for engine 1, `2` for engine 2, and `0` for all of them. If your action controls only one thing, you can ignore `ch`.
 
 ### 4.2 Options
 
@@ -232,9 +238,11 @@ The second argument of `register_axis` says how the value changes when it is con
 | `steps` | for keys that change the value in steps, how many steps there are between 0 and 1 (for example flaps) |
 | `channels` | how many extra channels the action supports, max 7 |
 
-Negative vel or center: normally vel: 0.8 means the value always changes 0.8 per second, at any speed. If you write it negative, like vel: -0.8, the minus doesn’t mean the other direction. It means “change with the speed of the vehicle”: when the vehicle stands, the value changes 0.8 per second and the faster the vehicle drives, the slower it changes. This is useful for steering: at low speed the wheels turn fast, at high speed they turn slowly, so the vehicle doesn’t turn too sharply on a highway. center works the same way for going back to 0.
+**Negative `vel` or `center`:** the minus doesn't mean the other direction. It means the speed depends on how fast the vehicle drives: when the vehicle stands, `vel: -0.8` works like `0.8`, and the faster the vehicle drives, the slower the value changes. This is useful for steering: at high speed the wheels turn slower, so the vehicle doesn't turn too sharply.
 
 There is also `register_switch(action, function)`, a short way to make an action that switches between 2 values, like lights on and off.
+
+---
 
 ## 5. Common problems
 

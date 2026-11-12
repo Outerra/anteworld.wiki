@@ -95,3 +95,20 @@ templates/
 A map is not only on Earth. `Moon_test` is a map on the Moon.
 
 Inside a map folder there are these files:
+
+```
+templates/Moon_test/
+├── mod.cfg                         the config file of the map
+├── game.cfg                        settings of the map, like the planet
+├── banner.jpg                      picture of the map
+├── cache/                          data Outerra needs to load the map
+├── campos/                         data Outerra needs to load the map
+└── transport_minigame_zones.js     a file only Transport Minigame uses (see 3.3)
+```
+
+| File | What it is |
+|---|---|
+| `mod.cfg` | name of the map and which game it belongs to (see 3.2) |
+| `game.cfg` | settings of the map. For example `planet = "moon"` for a map on the Moon |
+| `banner.jpg` | the picture the launcher shows when this map is selected |
+| `cache/`, `campos/` | data that Outerra uses to load the map |

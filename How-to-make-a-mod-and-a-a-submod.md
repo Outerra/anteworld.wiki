@@ -112,3 +112,35 @@ templates/Moon_test/
 | `game.cfg` | settings of the map. For example `planet = "moon"` for a map on the Moon |
 | `banner.jpg` | the picture the launcher shows when this map is selected |
 | `cache/`, `campos/` | data that Outerra uses to load the map |
+
+### 3.2 The mod.cfg of a template
+
+Every map folder has its own `mod.cfg`. This is the `mod.cfg` of `Moon_test`:
+
+```
+category = ".template",
+description = "Moon template for Outerra Transport Minigame",
+name = "Moon_test",
+unique_id = "yU+uNU7gQ9UOBkhD9cwR",
+template_game_uid = "C0r29oRNvQwn-R8R+dXU"
+```
+
+| Field | What it is |
+|---|---|
+| `category` | `".template"`, so Outerra knows this is a map |
+| `name`, `description` | name and text of the map |
+| `unique_id` | the ID of this map |
+| `template_game_uid` | the `unique_id` of the game this map belongs to. Here it is the ID of Transport Minigame |
+
+`template_game_uid` connects the map to the game. If it is not the same as the game's `unique_id`, the map doesn't belong to the game.
+
+### 3.3 Files that belong to the game
+
+A map folder can also have files that only your game uses. Transport Minigame keeps the zones of every map (gas stations, factories, the start position…) in a file called `transport_minigame_zones.js` inside the map folder. When the game starts, the game script reads this file from the active map:
+
+```js
+// In the game script: read the zones file of the active map
+let raw = this.get_file_content("transport_minigame_zones.js", 0);
+```
+
+This way every map has its own zones, but the game script is the same for all maps.

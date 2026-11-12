@@ -84,3 +84,14 @@ The file paths in `mod.cfg` are inside the mod's folder. So `"thumbnail.jpg"` me
 ### 3.1 What a template is
 
 A game mod can have its own maps. They are called templates and they go into the `templates` folder, one folder for every map. Transport Minigame has 3 maps:
+
+```
+templates/
+├── Kiyoska/
+├── Moon_test/
+└── Tatrolia/
+```
+
+A map is not only on Earth. `Moon_test` is a map on the Moon.
+
+Inside a map folder there are these files:

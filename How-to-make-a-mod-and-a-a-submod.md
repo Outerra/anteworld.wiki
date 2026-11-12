@@ -62,3 +62,25 @@ preview_images = ["preview_images\1.jpg", "preview_images\2.jpg", "preview_image
 ```
 
 Every line is `name = value`, and the lines are separated with commas.
+
+### 2.2 Fields
+
+| Field | What it is |
+|---|---|
+| `scripts` | list of script files Outerra runs when the mod starts. For a game mod, this is the game script |
+| `category` | what kind of mod it is. A game is `"game"`, a map of a game is `".template"` (section 3) |
+| `name` | the name of the mod |
+| `unique_id` | an ID that is different for every mod. Other files use it to point to this mod. Outerra creates it for you, you don't write it yourself |
+| `thumbnail_image` | the small picture of the mod |
+| `description` | a text about the mod |
+| `preview_images` | list of bigger pictures of the mod |
+
+The file paths in `mod.cfg` are inside the mod's folder. So `"thumbnail.jpg"` means `game/mods/your_mod/thumbnail.jpg`.
+
+---
+
+## 3. Maps (templates)
+
+### 3.1 What a template is
+
+A game mod can have its own maps. They are called templates and they go into the `templates` folder, one folder for every map. Transport Minigame has 3 maps:

@@ -207,3 +207,62 @@ var TRANSPORT_MINIGAME_MOD_DATA = {
     }
 };
 ```
+
+The object must be written like JSON: every name in quotes, and no comma after the last item. Comments with `//` are ok.
+
+### 5.4 Sections and required fields
+
+| Section | What it adds | Required fields |
+|---|---|---|
+| `vehicles` | vehicles | `id`, `name`, `price` |
+| `trailers` | trailers | `id`, `name`, `price`, `max_capacity`, `allowed_cargo` |
+| `vehicle_beds` | beds for vehicles | `id`, `name`, `price`, `compatible_vehicle`, `max_capacity`, `allowed_cargo` |
+| `cargos` | cargo types | `id`, `name`, `reward`, `type` |
+| `zone_presets` | presets for zones | `type`, `radius`, `input_capacity`, `output_capacity` |
+| `zones` | zones on the map | `id`, `lat`, `lon` |
+
+Rules the game checks:
+
+- The name of every item (like `"my_truck"`) must be the same as its `id`.
+- If an item with the same name already exists in the game, the new one is not added. A mod can't overwrite the game's content.
+- If a required field is missing, the item is not added.
+
+In all these cases the game writes a warning in the log with the reason, so check the log if something doesn't appear.
+
+### 5.5 How the game finds the file
+
+If you make your own game mod, you can let other mods add content to it in the same way. Transport Minigame uses 2 names to find the content:
+
+```js
+const MOD_CONFIG_FILENAME = "transport_minigame_mod.js";      // the file name to look for
+const MOD_DATA_MARKER = "TRANSPORT_MINIGAME_MOD_DATA";        // the name of the object in the file
+```
+
+In `on_initialize()`, the game script goes through the files of all mods that are turned on and looks for this file name:
+
+```js
+this.iterate_mod_files("", MOD_CONFIG_FILENAME, false, function (file, modname) {
+    // read the content of the file that was found
+    let raw = this.get_mod_file_content();
+
+    // ... remove the comments, find the object after MOD_DATA_MARKER,
+    //     read it with JSON.parse() and add its items to the game ...
+
+    return true;   // continue with the next mod
+});
+```
+
+- `modname` is the name of the mod where the file was found, useful for the log.
+- The game script only looks for the file name and the object name. So for your own game, choose your own names, for example `my_game_mod.js` and `MY_GAME_MOD_DATA`.
+- The content is read with `JSON.parse()`, that's why the object must be written like JSON (see 5.3).
+
+---
+
+## 6. Common problems
+
+| Problem | Reason |
+|---|---|
+| The mod doesn't appear in the mod menu | `mod.cfg` is missing or not directly in the mod folder |
+| The game starts but nothing happens | The game script is not in `scripts` in `mod.cfg`, or the file name is wrong |
+| A map doesn't appear for the game | `template_game_uid` of the map is not the same as the game's `unique_id` |
+| Added content doesn't appear | The other mod is turned off, the file name is wrong, the JSON has an error, or a required field is missing. Check the log |

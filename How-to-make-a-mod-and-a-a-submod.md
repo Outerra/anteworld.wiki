@@ -169,3 +169,41 @@ If the other mod is turned off, its content is not added. So the player can turn
 
 ### 5.2 The other mod's folder
 
+The other mod is a normal mod with its own folder in `game/mods` and its own `mod.cfg`:
+
+```
+game/mods/transport_minigame_mod/
+├── mod.cfg
+└── transport_minigame_mod.js
+```
+
+```
+scripts = ["transport_minigame_mod.js"],
+name = "transport_minigame_mod",
+unique_id = "39vvMl8UbT-I0KRVq4n3"
+```
+
+### 5.3 The file
+
+The file has one object called `TRANSPORT_MINIGAME_MOD_DATA`. Inside it there are sections for the things you want to add. For example, a mod that adds one new truck and one new cargo:
+
+```js
+var TRANSPORT_MINIGAME_MOD_DATA = {
+    "vehicles": {
+        "my_truck": {
+            "id": "my_truck",
+            "name": "My Truck",
+            "price": 20000,
+            "path": "my_mod/vehicles/my_truck/my_truck"
+        }
+    },
+    "cargos": {
+        "bricks": {
+            "id": "bricks",
+            "name": "Bricks",
+            "reward": 800,
+            "type": "crates"
+        }
+    }
+};
+```

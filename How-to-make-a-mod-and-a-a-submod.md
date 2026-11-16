@@ -144,3 +144,28 @@ let raw = this.get_file_content("transport_minigame_zones.js", 0);
 ```
 
 This way every map has its own zones, but the game script is the same for all maps.
+
+## 4. Starting the mod in the game
+
+1. Put your mod folder into `game/mods`.
+2. Start Outerra and open the mod menu.
+3. Select your mod. For a game mod, also select one of its maps.
+
+When the mod starts, Outerra runs the scripts from `scripts` in `mod.cfg`. For a game script, this is when `on_initialize()` is called.
+
+---
+
+## 5. Adding content to another mod
+
+A game mod can let other mods add content to it, without changing the game's files. Transport Minigame does this: another mod can add new vehicles, trailers, cargo or zones.
+
+### 5.1 How it works
+
+1. The other mod has a file with a special name, for Transport Minigame it is `transport_minigame_mod.js`.
+2. When the game starts, the game script looks for this file in all mods that are turned on.
+3. If it finds the file, it reads the content and adds it to the game.
+
+If the other mod is turned off, its content is not added. So the player can turn the extra content on and off like a normal mod.
+
+### 5.2 The other mod's folder
+

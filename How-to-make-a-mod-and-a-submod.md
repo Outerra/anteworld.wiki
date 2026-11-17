@@ -1,6 +1,6 @@
 In Outerra, a mod is a folder inside `game/mods`. Outerra reads a small config file in this folder, `mod.cfg`, and from it knows the name of the mod and which main script to run. Everything else, like HTML menus, key bindings and maps, goes into the same folder.
 
-A mod can be a whole game with its own maps, and other mods can add new content to it.
+A mod can be a whole game with its own maps. Other mods can add new content to such a game, on this page we call them submods.
 
 On this page you will see how to make a mod from zero. As an example we use Transport Minigame, a game mod where the player delivers cargo with trucks.
 
@@ -10,7 +10,7 @@ On this page you will see how to make a mod from zero. As an example we use Tran
 - [Section 2](#2-modcfg): mod.cfg
 - [Section 3](#3-maps-templates): maps (templates)
 - [Section 4](#4-starting-the-mod-in-the-game): starting the mod in the game
-- [Section 5](#5-adding-content-to-another-mod): adding content to another mod
+- [Section 5](#5-submods-adding-content-to-another-mod): submods, adding content to another mod
 - [Section 6](#6-common-problems): common problems
 
 ---
@@ -205,31 +205,31 @@ If you see the text on the screen after the game starts, your mod works.
 
 1. Outerra loads the selected map with the settings in its `game.cfg`, for example the planet. If the map has no `game.cfg`, Outerra uses the default settings. If the game has no template at all, Outerra loads the world by itself and saves it in the cache.
 2. Outerra runs the main script from `scripts` in `mod.cfg`. There is only one main script, and the other script files of the mod are included from it.
-3. Outerra calls `on_initialize()` of the game script. Here you register your actions, read the files of the map (section 3.3), read the content of other mods (section 5) and spawn the first vehicles.
+3. Outerra calls `on_initialize()` of the game script. Here you register your actions, read the files of the map (section 3.3), read the content of submods (section 5) and spawn the first vehicles.
 
 If the game script doesn't start, check the log for errors.
 
-### 4.4 Mods that only add content
+### 4.4 Submods
 
-A mod that only adds content to another mod, like the one in section 5, is not a game, so the player doesn't select it in the launcher. The player turns it on and then starts the game mod as normal. The game script finds the extra content when it starts.
+A submod is not a game, so the player doesn't select it in the launcher. The player turns it on when starts the game mod. The game script finds the extra content when it starts (detailed information down below).
 
 ---
 
-## 5. Adding content to another mod
+## 5. Submods: adding content to another mod
 
-A game mod can let other mods add content to it, without changing the game's files. Transport Minigame does this: another mod can add new vehicles, trailers, cargo or zones.
+A submod is a mod that adds content to another mod. A game mod can let submods add content to it, without changing the game's files. Transport Minigame does this: a submod can add new vehicles, trailers, cargo or zones.
 
 ### 5.1 How it works
 
-1. The other mod has a file with a special name, for Transport Minigame it is `transport_minigame_mod.js`.
+1. The submod has a file with a special name, for Transport Minigame it is `transport_minigame_mod.js`.
 2. When the game starts, the game script looks for this file in all mods that are turned on.
 3. If it finds the file, it reads the content and adds it to the game.
 
-If the other mod is turned off, its content is not added. So the player can turn the extra content on and off like a normal mod.
+If the submod is turned off, its content is not added. So the player can turn the extra content on and off like a normal mod.
 
-### 5.2 The other mod's folder
+### 5.2 The submod's folder
 
-The other mod is a normal mod with its own folder in `game/mods` and its own `mod.cfg`:
+The submod is a normal mod with its own folder in `game/mods` and its own `mod.cfg`:
 
 ```
 game/mods/transport_minigame_mod/
@@ -293,7 +293,7 @@ In all these cases the game writes a warning in the log with the reason, so chec
 
 ### 5.5 How the game finds the file
 
-If you make your own game mod, you can let other mods add content to it in the same way. Transport Minigame uses 2 names to find the content:
+If you make your own game mod, you can let submods add content to it in the same way. Transport Minigame uses 2 names to find the content:
 
 ```js
 const MOD_CONFIG_FILENAME = "transport_minigame_mod.js";      // the file name to look for
@@ -328,4 +328,4 @@ this.iterate_mod_files("", MOD_CONFIG_FILENAME, false, function (file, modname) 
 | The mod doesn't appear in the launcher | `mod.cfg` is missing or not directly in the mod folder |
 | The game starts but nothing happens | The game script is not in `scripts` in `mod.cfg`, or the file name is wrong |
 | A map doesn't appear for the game | `template_game_uid` of the map is not the same as the game's `unique_id` |
-| Added content doesn't appear | The other mod is turned off, the file name is wrong, the JSON has an error, or a required field is missing. Check the log |
+| Added content doesn't appear | The submod is turned off, the file name is wrong, the JSON has an error, or a required field is missing. Check the log |

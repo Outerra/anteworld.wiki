@@ -1,8 +1,14 @@
 In Outerra, a mod is a folder inside `game/mods`. Outerra reads a small config file in this folder, `mod.cfg`, and from it knows the name of the mod and which main script to run. Everything else, like HTML menus, key bindings and maps, goes into the same folder.
 
-A mod can be a whole game with its own maps. Other mods can add new content to such a game, on this page we call them submods.
+> Right now all mods are in `game/mods`. In the future, games and other mods will have separate folders.
 
-On this page you will see how to make a mod from zero. As an example we use Transport Minigame, a game mod where the player delivers cargo with trucks.
+There are 3 kinds of mods:
+
+- a **game mod** is a whole game, with its own scripts and maps. It is also called a game.
+- a **mod for a game** (also called a submod) is made for one specific game. It doesn't change the game, it only adds new content to it, for example new vehicles, new specific things for that game mod like zones.
+- a **content mod** is not made for one game, it works with every game mod. For example a UI mod: the player turns it on when starting a game, and it works in the sandbox, in Transport Minigame and in other games.
+
+This page is mostly about game mods, you will see how to make one from zero. Mods for a game are in section 5, and content mods are explained shortly in section 4.4. As an example we use Transport Minigame, a game mod where the player delivers cargo with trucks.
 
 **What is on this page:**
 
@@ -10,7 +16,7 @@ On this page you will see how to make a mod from zero. As an example we use Tran
 - [Section 2](#2-modcfg): mod.cfg
 - [Section 3](#3-maps-templates): maps (templates)
 - [Section 4](#4-starting-the-mod-in-the-game): starting the mod in the game
-- [Section 5](#5-submods-adding-content-to-another-mod): submods, adding content to another mod
+- [Section 5](#5-mods-for-a-game-adding-content-to-a-game): mods for a game, adding content to a game
 - [Section 6](#6-common-problems): common problems
 
 ---
@@ -205,31 +211,33 @@ If you see the text on the screen after the game starts, your mod works.
 
 1. Outerra loads the selected map with the settings in its `game.cfg`, for example the planet. If the map has no `game.cfg`, Outerra uses the default settings. If the game has no template at all, Outerra loads the world by itself and saves it in the cache.
 2. Outerra runs the main script from `scripts` in `mod.cfg`. There is only one main script, and the other script files of the mod are included from it.
-3. Outerra calls `on_initialize()` of the game script. Here you register your actions, read the files of the map (section 3.3), read the content of submods (section 5) and spawn the first vehicles.
+3. Outerra calls `on_initialize()` of the game script. Here you register your actions, read the files of the map (section 3.3), read the content that mods for the game add (section 5) and spawn the first vehicles.
 
 If the game script doesn't start, check the log for errors.
 
-### 4.4 Submods
+### 4.4 Mods for a game and content mods
 
-A submod is not a game, so the player doesn't select it in the launcher. The player turns it on when starts the game mod. The game script finds the extra content when it starts (detailed information down below).
+A mod for a game is not a game by itself, so the player doesn't select it in the launcher. The player turns it on and then starts the game as normal. The game script finds the extra content when it starts (see section 5).
+
+A content mod works the same way: the player turns it on when starting a game. The difference is that it is not made for one game, so it works with every game mod. That is why a UI mod can be used in the sandbox and also in Transport Minigame.
 
 ---
 
-## 5. Submods: adding content to another mod
+## 5. Mods for a game: adding content to a game
 
-A submod is a mod that adds content to another mod. A game mod can let submods add content to it, without changing the game's files. Transport Minigame does this: a submod can add new vehicles, trailers, cargo or zones.
+A mod for a game adds content to one specific game. A game can let other mods add content to it, without changing the game's files. Transport Minigame does this: a mod for it can add new vehicles, trailers, cargo or zones.
 
 ### 5.1 How it works
 
-1. The submod has a file with a special name, for Transport Minigame it is `transport_minigame_mod.js`.
+1. The mod for the game has a file with a special name, for Transport Minigame it is `transport_minigame_mod.js`.
 2. When the game starts, the game script looks for this file in all mods that are turned on.
 3. If it finds the file, it reads the content and adds it to the game.
 
-If the submod is turned off, its content is not added. So the player can turn the extra content on and off like a normal mod.
+If the mod is turned off, its content is not added. So the player can turn the extra content on and off like a normal mod.
 
-### 5.2 The submod's folder
+### 5.2 The folder of the mod
 
-The submod is a normal mod with its own folder in `game/mods` and its own `mod.cfg`:
+A mod for a game is a normal mod with its own folder in `game/mods` and its own `mod.cfg`. It has no `category = "game"`, because it is not a game:
 
 ```
 game/mods/transport_minigame_mod/
@@ -293,7 +301,7 @@ In all these cases the game writes a warning in the log with the reason, so chec
 
 ### 5.5 How the game finds the file
 
-If you make your own game mod, you can let submods add content to it in the same way. Transport Minigame uses 2 names to find the content:
+If you make your own game mod, you can let other mods add content to it in the same way. Transport Minigame uses 2 names to find the content:
 
 ```js
 const MOD_CONFIG_FILENAME = "transport_minigame_mod.js";      // the file name to look for
@@ -328,4 +336,4 @@ this.iterate_mod_files("", MOD_CONFIG_FILENAME, false, function (file, modname) 
 | The mod doesn't appear in the launcher | `mod.cfg` is missing or not directly in the mod folder |
 | The game starts but nothing happens | The game script is not in `scripts` in `mod.cfg`, or the file name is wrong |
 | A map doesn't appear for the game | `template_game_uid` of the map is not the same as the game's `unique_id` |
-| Added content doesn't appear | The submod is turned off, the file name is wrong, the JSON has an error, or a required field is missing. Check the log |
+| Added content doesn't appear | The mod is turned off, the file name is wrong, the JSON has an error, or a required field is missing. Check the log |
